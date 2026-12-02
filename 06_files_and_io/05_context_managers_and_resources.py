@@ -20,6 +20,9 @@ from pathlib import Path
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. What `with` actually does
+# ===========================================================================
 section("1. What `with` actually does")
 
 # with EXPR as NAME:            is roughly:
@@ -50,6 +53,9 @@ demo("first, f.closed")
 note("Any object with __enter__/__exit__ is a *context manager*: files, locks,",
      "sockets, database transactions, TemporaryDirectory, and your own (ch 12).")
 
+# ===========================================================================
+# 2. Several contexts in one with
+# ===========================================================================
 section("2. Several contexts in one with")
 
 q = tmp / "b.txt"
@@ -65,6 +71,9 @@ with (
 demo("q.read_text(encoding='utf-8')")
 note("Contexts exit in REVERSE order (dst closes before src), like nested withs.")
 
+# ===========================================================================
+# 3. contextlib.suppress: 'ignore this one error' without try/except
+# ===========================================================================
 section("3. contextlib.suppress: 'ignore this one error' without try/except")
 
 demo("(tmp / 'nope').unlink()")                  # FileNotFoundError
@@ -75,6 +84,9 @@ print("    after suppress")
 note("suppress is for errors you truly do not care about. If you would log",
      "it, use try/except (chapter 07). Never suppress Exception.")
 
+# ===========================================================================
+# 4. tempfile: scratch space that cleans itself
+# ===========================================================================
 section("4. tempfile: scratch space that cleans itself")
 
 with tempfile.TemporaryDirectory(prefix="scratch_") as d:
@@ -97,6 +109,9 @@ keep = tempfile.mkdtemp()                         # mkdtemp/mkstemp: YOU clean u
 demo("Path(keep).is_dir()")
 shutil.rmtree(keep)
 
+# ===========================================================================
+# 5. shutil: copy, move, delete trees, disk usage
+# ===========================================================================
 section("5. shutil: copy, move, delete trees, disk usage")
 
 src = tmp / "conf"
@@ -116,6 +131,9 @@ demo("shutil.which('python3') is not None")      # locate an executable on PATH
 note("rmtree deletes everything under a path. Build the path from a variable",
      "you have printed first. Never rmtree(Path.home()) by accident.")
 
+# ===========================================================================
+# 6. os.scandir: fast directory walks
+# ===========================================================================
 section("6. os.scandir: fast directory walks")
 
 # Path.iterdir() gives Paths; os.scandir() gives DirEntry objects that CACHE
@@ -132,6 +150,9 @@ demo("sum(f.stat().st_size for f in tmp.rglob('*') if f.is_file()) == total")
 note("Path.rglob reads nicest; os.scandir/os.walk are the fast path when a",
      "tree has 100k files. Both appear in real code.")
 
+# ===========================================================================
+# 7. Atomic writes, and the word on locks
+# ===========================================================================
 section("7. Atomic writes, and the word on locks")
 
 # Writing config with 'w' leaves a half-written file if the process dies
@@ -164,9 +185,14 @@ def _with_dir(fn):
     finally:
         shutil.rmtree(d)
 
-
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_read_or_default(path, default: str) -> str:
     """
@@ -204,6 +230,9 @@ def ex_backup_copy(path):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _read_or_default_check(d):
     (d / "present.txt").write_text("here", encoding="utf-8")

@@ -13,6 +13,9 @@ import ast
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. eval / exec with explicit namespaces
+# ===========================================================================
 section("1. eval / exec with explicit namespaces")
 
 # eval: ONE expression -> value.  exec: statements -> None (side effects).
@@ -30,6 +33,9 @@ g, loc = {"base": 10}, {}
 exec("result = base + 1", g, loc)
 demo("loc, 'result' in g")
 
+# ===========================================================================
+# 2. Why eval of untrusted input is game over
+# ===========================================================================
 section("2. Why eval of untrusted input is game over")
 
 # Even with builtins removed, Python's object graph leads back to everything.
@@ -42,6 +48,9 @@ note("From object.__subclasses__() an attacker walks to os/subprocess.",
 demo("ast.literal_eval('[1, 2.5, \"x\", (3, None)]')")
 demo("ast.literal_eval('__import__(\"os\")')")      # only literals allowed
 
+# ===========================================================================
+# 3. compile() and code objects
+# ===========================================================================
 section("3. compile() and code objects")
 
 code = compile("a * b + 1", "<calc>", "eval")       # modes: 'eval', 'exec', 'single'
@@ -65,6 +74,9 @@ demo("tally.__code__.co_filename.rsplit('/', 1)[-1]")
 note("co_varnames is what debuggers show as 'Locals'. Chapter 18 lesson 05",
      "uses dis to read the bytecode inside co_code.")
 
+# ===========================================================================
+# 4. ast: parse, dump, walk, NodeVisitor
+# ===========================================================================
 section("4. ast: parse, dump, walk, NodeVisitor")
 
 src = "total = price * qty + shipping(qty)"
@@ -91,6 +103,9 @@ nc.visit(tree)
 demo("sorted(nc.loaded), sorted(nc.stored)")
 demo("ast.unparse(tree)")                           # tree -> source (3.9+)
 
+# ===========================================================================
+# 5. NodeTransformer: rewriting an expression
+# ===========================================================================
 section("5. NodeTransformer: rewriting an expression")
 
 
@@ -111,6 +126,9 @@ demo("eval(compile(new, '<rewritten>', 'eval'), {'a': 3, 'b': 4})")
 note("Return a node to replace, the same node to keep, None to delete.",
      "pytest rewrites `assert a == b` this way to print both sides.")
 
+# ===========================================================================
+# 6. A safe calculator via ast whitelisting
+# ===========================================================================
 section("6. A safe calculator via ast whitelisting")
 
 ALLOWED = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Constant, ast.Name,
@@ -139,8 +157,14 @@ note("Whitelist node types, reject everything else, and STILL cap sizes",
      "and time: a whitelist stops code injection, not resource exhaustion.",
      "Real calculators limit Pow exponents for exactly this reason.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_names_used(src: str) -> list[str]:
     """
@@ -183,6 +207,9 @@ def ex_safe_eval_with_funcs(expr: str, funcs: dict, **variables):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _raises_value_error(fn, *a, **kw):
     try:

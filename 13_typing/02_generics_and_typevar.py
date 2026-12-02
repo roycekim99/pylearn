@@ -13,6 +13,9 @@ from typing import TypeVar, Generic
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. The problem a TypeVar solves
+# ===========================================================================
 section("1. The problem a TypeVar solves")
 
 # `-> object` loses information: a checker can't tell first_bad([1,2]) is int.
@@ -31,6 +34,9 @@ demo("first_old('abc')")              # a str is a Sequence[str] -> returns str
 demo("T")
 demo("type(T).__name__")
 
+# ===========================================================================
+# 2. Python 3.12: type parameters in square brackets
+# ===========================================================================
 section("2. Python 3.12: type parameters in square brackets")
 
 # Same meaning, no TypeVar import, T is scoped to the function. (3.12+)
@@ -65,6 +71,9 @@ class OldBox(Generic[T]):
 demo("OldBox[str]('x').item")
 demo("OldBox.__parameters__")
 
+# ===========================================================================
+# 3. Bounds and constraints
+# ===========================================================================
 section("3. Bounds and constraints")
 
 # Unbounded T accepts anything -- but then you can't call methods on it.
@@ -95,6 +104,9 @@ demo("concat(b'10.', b'47')")
 demo("concat.__type_params__[0].__constraints__")
 demo("concat('a', b'b')")             # runtime: TypeError; checker: rejects at write time
 
+# ===========================================================================
+# 4. Sequence vs list in signatures (accept wide, return narrow)
+# ===========================================================================
 section("4. Sequence vs list in signatures (accept wide, return narrow)")
 
 # `list[int]` as a PARAMETER rejects tuples, ranges, and -- for a checker --
@@ -112,6 +124,9 @@ demo("total({5, 6})")
 note("Runtime accepts all of these for total_list too, but a checker would",
      "reject tuple/range/set for list[int]. Be liberal in what you accept.")
 
+# ===========================================================================
+# 5. Variance, the intuition
+# ===========================================================================
 section("5. Variance, the intuition")
 
 # Is a list[Host] a list[Named]? Your gut says yes (every Host is Named).
@@ -128,8 +143,14 @@ note("That is why list is INVARIANT: list[Host] is not a list[Named].",
      "Sequence[Named]. Another reason to accept Sequence/Iterable, not list.",
      "Callable is contravariant in its arguments -- same idea, mirrored.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_last[T](items: Sequence[T], default: T) -> T:
     """
@@ -167,6 +188,9 @@ def ex_longest[S: Sequence](seqs: Iterable[S]) -> S | None:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _stack_ok():
     Stack = ex_make_stack()

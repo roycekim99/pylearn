@@ -7,6 +7,11 @@ change something, run it again. Every lesson ends with exercises you solve
 
 No notebooks, no videos, no dependencies. Just Python 3.12+ and a text editor.
 
+> **Python version matters.** The lessons use 3.12+ syntax. `learn.py` will
+> re-launch itself under `python3.12`/`python3.13` if your default `python3` is
+> older, and both the runner and `toolkit.py` stop with a clear message if no
+> supported interpreter is found. On macOS: `brew install python@3.13`.
+
 ## Quick start
 
 ```bash
@@ -29,7 +34,9 @@ PYTHONPATH=. python3 03_collections/02_dicts.py
 
 1. Open the `.py` file in your editor and read it top to bottom. The comments
    are the textbook.
-2. Run it. Match each printed line to the code that produced it.
+2. Run it. Match each printed line to the code that produced it. Lines that
+   start with `>` are the lesson's own statements, echoed as they run, so the
+   output reads like a transcript (`PYLEARN_ECHO=0` turns that off).
 3. Break it. Change a value, add a `demo("...")`, re-run. Curiosity is the point.
 4. Scroll to `EXERCISES`. Replace each `todo()` with your code. Re-run until the
    scoreboard says all passing.
@@ -46,20 +53,20 @@ PYTHONPATH=. python3 03_collections/02_dicts.py
 | 04 | Functions | args/kwargs, scope, closures, lambdas, recursion |
 | 05 | Strings & text | methods, formatting, regex, bytes vs str |
 | 06 | Files & I/O | pathlib, json, csv, `with`, encodings |
-| 07 | Errors | exceptions, custom errors, EAFP, tracebacks |
+| 07 | Errors | exceptions, custom errors, EAFP, tracebacks *(2 lessons so far)* |
 | 08 | Modules & packages | imports, `__main__`, venv, pip, pyproject |
-| 09 | OOP | classes, dunders, properties, dataclasses, ABCs |
-| 10 | Iterators & generators | the iterator protocol, `yield`, lazy pipelines |
+| 09 | OOP | classes, dunders, properties, dataclasses, ABCs *(4 of 6 lessons written)* |
+| 10 | Iterators & generators | the iterator protocol, `yield`, lazy pipelines *(not yet written)* |
 | 11 | Functional tools | map/filter, functools, partial, caching |
 | 12 | Decorators & context managers | write your own, with arguments, stacking |
 | 13 | Typing | hints, generics, Protocol, TypedDict, mypy |
 | 14 | Stdlib tour | collections, itertools, datetime, enum, logging, argparse |
 | 15 | Testing | pytest, doctest, mocking, test design |
-| 16 | Concurrency | threads, processes, asyncio, the GIL |
+| 16 | Concurrency | threads, processes, asyncio, the GIL *(not yet written)* |
 | 17 | Metaprogramming | descriptors, metaclasses, introspection, `__getattr__` |
 | 18 | Performance | timeit, cProfile, memory, when to reach for C |
-| 19 | Idioms & hacks | the tricks experienced Pythonistas actually use |
-| 20 | Capstone | build a small homelab monitor CLI, step by step |
+| 19 | Idioms & hacks | the tricks experienced Pythonistas actually use *(not yet written)* |
+| 20 | Capstone | build a small homelab monitor CLI, step by step *(1 lesson written)* |
 
 Chapters 00–08 are the foundation. 09–13 make you fluent. 14–19 make you
 dangerous. 20 proves it.

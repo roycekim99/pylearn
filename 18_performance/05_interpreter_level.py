@@ -17,6 +17,9 @@ import timeit
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Local vs global vs attribute lookup
+# ===========================================================================
 section("1. Local vs global vs attribute lookup")
 
 LIMIT = 50
@@ -43,6 +46,9 @@ note("Locals live in an array indexed by position (LOAD_FAST); globals and",
      "builtins are dict lookups (LOAD_GLOBAL). Attributes (self.x, math.sqrt)",
      "are slower still. The gap is small per op; it matters in a hot loop.")
 
+# ===========================================================================
+# 2. Bound-method caching in hot loops
+# ===========================================================================
 section("2. Bound-method caching in hot loops")
 
 def collect_attr(n):
@@ -68,6 +74,9 @@ note("Since 3.11 the specialising interpreter caches attribute lookups",
      "inline, so the bound-method trick gains less than it used to.",
      "A comprehension or a builtin (list(range(n))) is usually the real win.")
 
+# ===========================================================================
+# 3. Function call overhead
+# ===========================================================================
 section("3. Function call overhead")
 
 def add(a, b):
@@ -91,6 +100,9 @@ demo("round(timeit.timeit(lambda: sum(range(200_000)), number=1), 5)")
 note("A Python-level call costs ~50-100 ns (frame, args). Pushing the loop",
      "into C (sum, map, str.join, sorted) removes BOTH the call and the loop.")
 
+# ===========================================================================
+# 4. Comprehension vs loop vs map
+# ===========================================================================
 section("4. Comprehension vs loop vs map")
 
 words = ["nas", "raspi", "jetson", "hp2"] * 25_000
@@ -107,6 +119,9 @@ demo("round(timeit.timeit(lambda: list(map(str.upper, words)), number=1), 4)")
 note("map with a C function (str.upper) avoids any Python frame per item.",
      "map with a lambda loses that edge; then the comprehension is as good.")
 
+# ===========================================================================
+# 5. dis: look at the bytecode of two equivalent snippets
+# ===========================================================================
 section("5. dis: look at the bytecode of two equivalent snippets")
 
 def square_pow(x):
@@ -132,6 +147,9 @@ note("Both are one BINARY_OP; ** must handle negative/float exponents so it",
      "is slower. Opcode names change between versions (3.11 renamed many,",
      "3.14 added LOAD_FAST_BORROW); read dis for the SHAPE, not the names.")
 
+# ===========================================================================
+# 6. The compiler already folds constants
+# ===========================================================================
 section("6. The compiler already folds constants")
 
 def seconds_per_day():
@@ -144,6 +162,9 @@ note("Constant folding, constant tuples, `in {...}` -> frozenset: the",
      "compiler's optimiser does these. Don't hand-fold constants for speed;",
      "do name them for readability.")
 
+# ===========================================================================
+# 7. What the modern interpreter does for you (3.11+ / 3.13+)
+# ===========================================================================
 section("7. What the modern interpreter does for you (3.11+ / 3.13+)")
 
 note("3.11: specialising adaptive interpreter. Hot bytecodes rewrite",
@@ -161,8 +182,14 @@ demo("jit_api.is_enabled() if jit_api else 'no sys._jit on this build/version'")
 note("Takeaway: the interpreter is getting better at exactly the things",
      "this lesson hand-tunes. Measure on YOUR version before 'optimising'.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_opnames(fn) -> list[str]:
     """
@@ -196,6 +223,9 @@ def ex_hot_loop_sum(n: int) -> int:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _reads_param(a):
     return a + 1

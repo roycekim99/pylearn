@@ -13,6 +13,9 @@ from dataclasses import dataclass
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. A class decorator receives the class, returns a class
+# ===========================================================================
 section("1. A class decorator receives the class, returns a class")
 
 # Adding a __repr__ built from the instance's attributes. The decorator
@@ -33,6 +36,9 @@ class Sensor:
 demo("Sensor('cpu', 71.5)")
 # `@auto_repr class Sensor` == `Sensor = auto_repr(Sensor)`. Same as functions.
 
+# ===========================================================================
+# 2. A plugin registry
+# ===========================================================================
 section("2. A plugin registry")
 
 # The decorator stores the class in a dict and returns it UNCHANGED. The
@@ -63,6 +69,9 @@ demo("run_plugin('reboot', 'raspi')")
 demo("run_plugin('dance', 'raspi')")
 # With arguments (@plugin_named("status")) it's the factory pattern of lesson 03.
 
+# ===========================================================================
+# 3. Memoising instances (a singleton / flyweight)
+# ===========================================================================
 section("3. Memoising instances (a singleton / flyweight)")
 
 # Return the same instance for the same constructor arguments. Replacing
@@ -90,6 +99,9 @@ demo("isinstance(Connection('nas'), Connection)")   # TypeError: not a class
 note("To keep a real class, override cls.__new__ or use a metaclass (Ch 17).",
      "For most code, functools.cache on a factory FUNCTION is simpler still.")
 
+# ===========================================================================
+# 4. @dataclass is 'just' a class decorator
+# ===========================================================================
 section("4. @dataclass is 'just' a class decorator")
 
 # dataclass reads the class's annotations and WRITES methods onto it.
@@ -108,6 +120,9 @@ demo("Host('nas', 2049)")
 demo("[f.name for f in dataclasses.fields(Host)]")
 note("Being a plain function, you can write your own that reads __annotations__.")
 
+# ===========================================================================
+# 5. Adding methods to a class dynamically
+# ===========================================================================
 section("5. Adding methods to a class dynamically")
 
 # setattr on a class adds a method visible to all instances, existing or
@@ -134,8 +149,14 @@ demo("Sensor('cpu', 71.5).hot()")
 note("This is 'monkey patching'. Fine for tests and plugins, confusing in",
      "production code -- readers can't see the method in the class body.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_add_str(cls):
     """
@@ -174,6 +195,9 @@ def ex_singleton(cls):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _add_str_ok():
     @ex_add_str

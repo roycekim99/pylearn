@@ -13,6 +13,9 @@ import operator
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. lambda: a function with no name and one expression
+# ===========================================================================
 section("1. lambda: a function with no name and one expression")
 
 # lambda params: expression   — the expression's value is returned.
@@ -30,6 +33,9 @@ demo("square_def.__name__")
 note("lambda == def with one expression and no name. Use it INLINE as an",
      "argument; the moment you want to name it or add logic, write def.")
 
+# ===========================================================================
+# 2. Functions are arguments like any other
+# ===========================================================================
 section("2. Functions are arguments like any other")
 
 def apply_twice(fn, x):
@@ -44,6 +50,9 @@ demo("list(map(len, hosts))")               # map(fn, iterable): apply to each
 demo("list(filter(lambda h: 'a' in h, hosts))")   # keep where fn is truthy
 demo("[len(h) for h in hosts]")             # the comprehension form is usually clearer
 
+# ===========================================================================
+# 3. key= functions for sorted / min / max
+# ===========================================================================
 section("3. key= functions for sorted / min / max")
 
 # key= is called ONCE per item and the RESULTS are compared, not the items.
@@ -60,6 +69,9 @@ demo("sorted(['B', 'a', 'C'], key=str.lower)")
 demo("sorted(['B', 'a', 'C'])")             # without key: uppercase first (ASCII)
 note("Sorts are stable: items with equal keys keep their input order.")
 
+# ===========================================================================
+# 4. Returning functions
+# ===========================================================================
 section("4. Returning functions")
 
 def make_validator(lo, hi):
@@ -78,6 +90,9 @@ def compose(f, g):
 shout = compose(str.upper, str.strip)
 demo("shout('  nas ')")
 
+# ===========================================================================
+# 5. The operator module (preview)
+# ===========================================================================
 section("5. The operator module (preview)")
 
 # operator provides function versions of the operators and item access,
@@ -91,6 +106,9 @@ demo("sorted(['b', 'A'], key=operator.methodcaller('lower'))")
 note("itemgetter(1) ~ lambda x: x[1]; attrgetter('name') ~ lambda x: x.name.",
      "functools.reduce/partial join the party in chapter 11.")
 
+# ===========================================================================
+# 6. Pitfalls
+# ===========================================================================
 section("6. Pitfalls")
 
 # Lambdas capture variables late, exactly like def (lesson 03):
@@ -104,8 +122,14 @@ demo("compile('lambda x: return x', '<s>', 'eval')")   # SyntaxError
 # But a conditional EXPRESSION is fine:
 demo("(lambda t: 'hot' if t > 70 else 'ok')(75)")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_sort_by_last_char(words: list) -> list:
     """New list sorted by each word's LAST character (stable).
@@ -139,6 +163,9 @@ def ex_sort_hosts(hosts: list) -> list:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("sort_by_last_char", ex_sort_by_last_char, ["hp2", "pve", "nas"], ["nas", "pve", "hp2"])
 check("sort_by_last_char empty", ex_sort_by_last_char, [], [])

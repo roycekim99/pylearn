@@ -17,6 +17,9 @@ from string import Template
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Expressions, conversions and the = specifier
+# ===========================================================================
 section("1. Expressions, conversions and the = specifier")
 
 host, load = "jetson", 1.8375
@@ -28,6 +31,9 @@ demo("f'{load * 2 = }'")        # spaces around = are preserved
 demo("f'{host = !r:>10}'")      # = combines with conversions and specs
 demo("f'{{literal braces}}'")   # double braces to print braces
 
+# ===========================================================================
+# 2. The format spec: [[fill]align][sign][0][width][,][.precision][type]
+# ===========================================================================
 section("2. The format spec: [[fill]align][sign][0][width][,][.precision][type]")
 
 n = 1234567.891
@@ -43,6 +49,9 @@ demo("f'{42:#x} {42:#010b}'")   # alternate form: 0x / 0b prefix, counts in the 
 demo("f'{3.14159:.3g}'")        # g: 'general' — significant digits, trims zeros
 demo("f'{1/3}'")                # no spec: repr-like shortest round-trip form
 
+# ===========================================================================
+# 3. Width, alignment and fill — building tables
+# ===========================================================================
 section("3. Width, alignment and fill — building tables")
 
 demo("f'[{host:>10}]'")         # right-align in 10
@@ -57,6 +66,9 @@ print(f"{'host':<12} {'load':>6} {'disk%':>7}")
 for name, ld, disk in rows:
     print(f"{name:<12} {ld:>6.2f} {disk:>6.1f}%")
 
+# ===========================================================================
+# 4. Nested fields: width and precision from variables
+# ===========================================================================
 section("4. Nested fields: width and precision from variables")
 
 width, prec = 9, 3
@@ -65,6 +77,9 @@ demo("f'{host:{\"<\" if len(host) < 8 else \">\"}{width}}'")
 note("Nested fields let you build column widths from the data:",
      "  w = max(len(h) for h in hosts); f'{h:<{w}}'")
 
+# ===========================================================================
+# 5. Objects decide how they format: datetime and __format__
+# ===========================================================================
 section("5. Objects decide how they format: datetime and __format__")
 
 when = datetime(2026, 12, 2, 9, 5, 30)
@@ -75,6 +90,9 @@ demo("f'{when:%Y%m%d_%H%M%S}.log'")     # a timestamped filename
 note("Any class can implement __format__(self, spec) to accept its own",
      "mini-language. Chapter 09 shows how.")
 
+# ===========================================================================
+# 6. Reading old code: str.format and %-formatting
+# ===========================================================================
 section("6. Reading old code: str.format and %-formatting")
 
 # str.format (2008-2016 style). Same spec language, braces filled by position
@@ -97,6 +115,9 @@ demo("'%s' % 'solo'")                              # one value: no tuple needed
 demo("'%s' % ('a', 'b')")                          # TypeError: too many values
 demo("'%s' % ((1, 2),)")                           # to print a tuple, wrap it in a tuple
 
+# ===========================================================================
+# 7. string.Template: safe for templates you did not write
+# ===========================================================================
 section("7. string.Template: safe for templates you did not write")
 
 # f-strings evaluate ARBITRARY code, so never build one from user input.
@@ -107,6 +128,9 @@ demo("t.substitute(user='Royce')")                 # KeyError: missing names
 demo("t.safe_substitute(user='Royce')")            # leaves unknown placeholders alone
 demo("Template('cost: $$5').substitute()")         # $$ is a literal dollar
 
+# ===========================================================================
+# 8. Template strings (t-strings) — Python 3.14+
+# ===========================================================================
 section("8. Template strings (t-strings) — Python 3.14+")
 
 # PEP 750: t"..." looks like an f-string but produces a Template OBJECT
@@ -132,8 +156,14 @@ else:
     demo("out")
     note("You rarely render t-strings by hand; libraries consume them.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_money(amount: float) -> str:
     """
@@ -180,6 +210,9 @@ def ex_stamp(when: datetime, label: str) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("money", ex_money, "$1,234.50", 1234.5)
 check("money: zero", ex_money, "$0.00", 0)

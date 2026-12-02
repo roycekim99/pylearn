@@ -30,7 +30,9 @@ def run(*args, **kwargs):
     sys.stdout.flush()
     return subprocess.run(list(args), **kwargs)
 
-
+# ===========================================================================
+# 1. __name__ depends on how the file was started
+# ===========================================================================
 section("1. __name__ depends on how the file was started")
 
 # The script you launch is christened "__main__". Anything it imports keeps
@@ -65,6 +67,9 @@ print("-- running greeter as a script (python greeter.py raspi):")
 # subprocess.run launches a brand-new interpreter, exactly like your shell would.
 run(PY, str(greeter_py), "raspi")
 
+# ===========================================================================
+# 2. python -m module  vs  python path/to/file.py
+# ===========================================================================
 section("2. python -m module  vs  python path/to/file.py")
 
 # `python -m name` asks the IMPORT SYSTEM to find `name` (via sys.path), then
@@ -89,6 +94,9 @@ probe.write_text("print('    __name__ =', __name__, '| __spec__.name =', __spec_
 print("-- python probe.py:");  run(PY, str(probe))
 print("-- python -m probe:");  run(PY, "-m", "probe", cwd=tmp)
 
+# ===========================================================================
+# 3. The main() convention
+# ===========================================================================
 section("3. The main() convention")
 
 # Put the script logic in a function. Benefits: testable (call main([...])
@@ -123,6 +131,9 @@ demo("tool.main(['hp2'])")
 note("sys.exit(int) sets the process exit status your shell sees in $?.",
      "sys.exit('message') prints the message to stderr and exits with 1.")
 
+# ===========================================================================
+# 4. __file__ — where am I?
+# ===========================================================================
 section("4. __file__ — where am I?")
 
 # Every module loaded from disk gets __file__. The idiom for "the folder
@@ -136,6 +147,9 @@ demo("sys.__file__")
 note("Build data paths from __file__, never from the current directory:",
      "the cwd is wherever the USER ran you from, not where your code is.")
 
+# ===========================================================================
+# 5. The shebang
+# ===========================================================================
 section("5. The shebang")
 
 # The first line of learn.py is a *shebang*. On Unix, if the file is marked
@@ -153,8 +167,14 @@ for name in ("greeter", "tool"):
 sys.path.remove(str(tmp))
 shutil.rmtree(tmp)
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_run_source(source: str) -> str:
     """
@@ -197,6 +217,9 @@ def ex_has_python_shebang(text: str) -> bool:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("run_source prints", ex_run_source, "hi",
       "print('hi')")

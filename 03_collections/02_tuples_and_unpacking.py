@@ -12,6 +12,9 @@ from collections import namedtuple
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Tuples are immutable sequences
+# ===========================================================================
 section("1. Tuples are immutable sequences")
 
 endpoint = ("nas", 22)
@@ -34,6 +37,9 @@ demo("record")
 note("A tuple is a fixed-length record; a list is a growable collection.",
      "Use tuples for 'these N things belong together', lists for 'many of the same'.")
 
+# ===========================================================================
+# 2. The single-element tuple comma
+# ===========================================================================
 section("2. The single-element tuple comma")
 
 # Parentheses don't make a tuple — the COMMA does.
@@ -45,6 +51,9 @@ demo("1,")                           # also a tuple; parens are just for groupin
 demo("()")                           # the empty tuple is the exception
 demo("tuple('ab')")                  # tuple() converts any iterable
 
+# ===========================================================================
+# 3. Packing and unpacking
+# ===========================================================================
 section("3. Packing and unpacking")
 
 pair = "jetson", "10.47.1.31"        # packing: commas build a tuple
@@ -68,6 +77,9 @@ demo("(first, second, third)")
 k, v = {"cpu": 0.4}.popitem()
 demo("(k, v)")
 
+# ===========================================================================
+# 4. Star unpacking
+# ===========================================================================
 section("4. Star unpacking")
 
 readings = [0.4, 1.7, 0.9, 3.2, 2.1]
@@ -83,6 +95,9 @@ demo("[*readings, 9.9]")             # star also SPLATS inside a new list/tuple
 demo("(*'ab', *'cd')")
 note("Only ONE starred name per assignment target.")
 
+# ===========================================================================
+# 5. Nested unpacking
+# ===========================================================================
 section("5. Nested unpacking")
 
 sensors = [("nas", ("10.47.1.5", 22)), ("raspi", ("10.47.1.3", 22))]
@@ -92,6 +107,9 @@ for name, (addr, port) in sensors:       # the shape mirrors the data
 for i, (name, _) in enumerate(sensors, start=1):   # `_` = "I don't need this"
     print(f"  #{i} {name}")
 
+# ===========================================================================
+# 6. Tuples as dict keys, and namedtuple
+# ===========================================================================
 section("6. Tuples as dict keys, and namedtuple")
 
 # Tuples are hashable (if their contents are), so they can be dict keys
@@ -110,6 +128,9 @@ demo("ep[1]")                        # still a tuple
 demo("ep")
 h, p = ep                            # still unpacks
 
+# ===========================================================================
+# 7. Tuple methods and comparison
+# ===========================================================================
 section("7. Tuple methods and comparison")
 
 t = (3, 1, 3, 2)
@@ -118,10 +139,16 @@ demo("t.index(2)")
 demo("(1, 2, 3) < (1, 2, 4)")        # lexicographic: compare item by item
 demo("('b', 0) < ('a', 99)")
 demo("sorted([('nas', 3), ('hp2', 3), ('hp2', 1)])")
-note("Lexicographic comparison is why `key=lambda x: (x.len, x.name)` works.")
+note("Lexicographic comparison is why `key=lambda h: (h.priority, h.name)` works.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_min_max(nums: list) -> tuple:
     """Return (smallest, largest) of a non-empty list. ex_min_max([4, 1, 9])
@@ -162,6 +189,9 @@ def ex_column_sums(rows: list) -> tuple:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("min_max", ex_min_max, (1, 9), [4, 1, 9])
 check("min_max single", ex_min_max, (7, 7), [7])

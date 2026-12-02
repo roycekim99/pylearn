@@ -16,6 +16,9 @@ from unittest.mock import MagicMock, Mock, call, patch
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Mock: an object that accepts anything and remembers everything
+# ===========================================================================
 section("1. Mock: an object that accepts anything and remembers everything")
 
 m = Mock()
@@ -33,6 +36,9 @@ fetch = Mock(return_value={"ok": True})
 demo("fetch('http://nas/health')")
 demo("fetch.return_value")
 
+# ===========================================================================
+# 2. side_effect: raise, iterate, or compute
+# ===========================================================================
 section("2. side_effect: raise, iterate, or compute")
 
 flaky = Mock(side_effect=[ConnectionError("down"), ConnectionError("down"), "pong"])
@@ -50,6 +56,9 @@ demo("square(7)")
 demo("flaky.mock_calls")                # the full history, as `call(...)` objects
 demo("flaky.mock_calls == [call(), call(), call(), call()]")
 
+# ===========================================================================
+# 3. MagicMock and spec=
+# ===========================================================================
 section("3. MagicMock and spec=")
 
 # MagicMock also implements the dunder protocols (len, iter, with, ...).
@@ -74,6 +83,9 @@ demo("Mock().assert_caled_once()")      # typos in assert_* names raise too (3.5
 note("Use spec=TheRealClass (or autospec=True in patch) so a renamed method",
      "breaks the test instead of silently passing.")
 
+# ===========================================================================
+# 4. patch: swap a name for the duration of a test
+# ===========================================================================
 section("4. patch: swap a name for the duration of a test")
 
 # Code under test that depends on time and randomness:
@@ -103,6 +115,9 @@ with patch.object(random, "randint", return_value=4) as fake_randint:
 note("If your module did `from time import time`, you must patch",
      "`yourmodule.time`, not `time.time`. Patch the name the code reads.")
 
+# ===========================================================================
+# 5. Stubs, fakes, mocks — and where to put them
+# ===========================================================================
 section("5. Stubs, fakes, mocks — and where to put them")
 
 # stub: returns canned answers (Mock(return_value=...)).
@@ -128,8 +143,14 @@ note("Prefer fakes at the boundaries you own (pass a clock/fetcher IN as a",
      "reaches out to a global you can't inject. Never mock what you don't own",
      "deeper than one layer: fake `requests.get`, not the socket.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_fetch_status(fetch, host: str) -> str:
     """
@@ -153,7 +174,9 @@ def ex_with_fixed_time(fn, fixed: float):
     """
     Call fn() while time.time() is patched to return `fixed`, and return
     fn's result. time.time must be back to normal afterwards.
-    ex_with_fixed_time(time.time, 1234.5) -> 1234.5
+    ex_with_fixed_time(lambda: time.time(), 1234.5) -> 1234.5
+    (the lambda matters: it looks up time.time at CALL time, after the patch;
+    passing the bare `time.time` object would capture the real clock first).
     """
     todo()
 
@@ -166,6 +189,9 @@ def ex_make_fake_clock(start: int):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _fetch_status_check():
     fetch = Mock(return_value={"ok": True})
@@ -192,7 +218,7 @@ check("fetch_status UP and called once", _fetch_status_check, "UP")
 check("fetch_status DOWN", ex_fetch_status, "DOWN", Mock(return_value={"ok": False}), "raspi")
 check("retry succeeds on third call", _retry_counts, ("ok", 3))
 check("retry re-raises after attempts", _retry_exhausted, ("always", 3))
-check("with_fixed_time", ex_with_fixed_time, 1234.5, time.time, 1234.5)
+check("with_fixed_time", ex_with_fixed_time, 1234.5, lambda: time.time(), 1234.5)
 check("with_fixed_time restores", lambda: (ex_with_fixed_time(time.time, 1.0), time.time() > 1e9)[1], True)
 check("fake_clock ticks", lambda: (lambda c: [c.now(), c.now(), c.now()])(ex_make_fake_clock(100)), [100, 101, 102])
 check("fake_clock is not a Mock", lambda: isinstance(ex_make_fake_clock(0), Mock), False)

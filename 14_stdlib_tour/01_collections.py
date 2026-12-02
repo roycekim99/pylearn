@@ -12,6 +12,9 @@ from collections import ChainMap, Counter, OrderedDict, defaultdict, deque, name
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Counter: a dict that counts
+# ===========================================================================
 section("1. Counter: a dict that counts")
 
 # Counter takes any iterable and tallies it. It IS a dict subclass.
@@ -31,6 +34,9 @@ demo("counts & yesterday")              # min of each
 demo("counts | yesterday")              # max of each
 note("most_common() breaks ties by first insertion — handy for deterministic output.")
 
+# ===========================================================================
+# 2. defaultdict and the factory trap
+# ===========================================================================
 section("2. defaultdict and the factory trap")
 
 # The argument is a FACTORY: a zero-arg callable that builds the default.
@@ -48,6 +54,9 @@ demo("hits['nas']")                     # 0 ... and now 'nas' is in the dict
 demo("'nas' in hits")
 note("Use d.get(key) or 'key in d' BEFORE touching d[key] if you only want to peek.")
 
+# ===========================================================================
+# 3. deque: fast at both ends
+# ===========================================================================
 section("3. deque: fast at both ends")
 
 # list.pop(0) is O(n) — every element shifts. deque does it in O(1).
@@ -67,6 +76,9 @@ demo("dq")
 demo("dq[1]")                           # indexing works, but is O(n) in the middle
 note("deque = 'double-ended queue', pronounced 'deck'. Perfect for sliding windows.")
 
+# ===========================================================================
+# 4. namedtuple: tuples with names
+# ===========================================================================
 section("4. namedtuple: tuples with names")
 
 # A lightweight record: immutable, indexable, unpackable, with attribute access.
@@ -81,6 +93,9 @@ demo("setattr(s, 'celsius', 20)")       # AttributeError: tuples are immutable
 note("Prefer @dataclass (Chapter 09) when you need mutation or methods;",
      "namedtuple when you want a tuple that documents itself.")
 
+# ===========================================================================
+# 5. ChainMap: layered lookup
+# ===========================================================================
 section("5. ChainMap: layered lookup")
 
 # Lookup walks the maps left to right; the first hit wins. No copying happens.
@@ -94,6 +109,9 @@ demo("cli_args")
 demo("defaults['timeout']")             # untouched
 demo("cfg.new_child({'user': 'pi'})['user']")
 
+# ===========================================================================
+# 6. OrderedDict: still useful for move_to_end
+# ===========================================================================
 section("6. OrderedDict: still useful for move_to_end")
 
 # Since 3.7 plain dicts keep insertion order, so OrderedDict is rarely needed.
@@ -107,8 +125,14 @@ demo("od.popitem(last=False)")          # pop from the front
 demo("OrderedDict(x=1, y=2) == OrderedDict(y=2, x=1)")   # order-sensitive
 demo("dict(x=1, y=2) == dict(y=2, x=1)")                 # plain dict: order-blind
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_top_words(text: str, n: int) -> list:
     """
@@ -157,6 +181,9 @@ def ex_merge_settings(defaults: dict, user: dict) -> dict:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("top_words", ex_top_words, [("a", 3), ("b", 2)], "a b A c b a", 2)
 check("top_words empty", ex_top_words, [], "", 3)

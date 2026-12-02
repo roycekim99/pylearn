@@ -23,6 +23,9 @@ from unittest import mock
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Monkeypatching: swap an attribute, then PUT IT BACK
+# ===========================================================================
 section("1. Monkeypatching: swap an attribute, then PUT IT BACK")
 
 # A module attribute is just a name in a dict. Reassign it and every caller
@@ -48,6 +51,9 @@ with mock.patch.object(Path, "home", return_value=Path("/srv/fake")):
 note("Patch where the name is LOOKED UP, not where it is defined: if",
      "mymod does `from time import time`, patch 'mymod.time'.")
 
+# ===========================================================================
+# 2. importlib.reload: pick up edits to a module file
+# ===========================================================================
 section("2. importlib.reload: pick up edits to a module file")
 
 tmp = tempfile.TemporaryDirectory()
@@ -68,6 +74,9 @@ note("reload re-runs the module body in the existing namespace: old names",
      "that were removed from the file survive, and classes already",
      "instantiated keep pointing at the OLD class object. Prefer restarting.")
 
+# ===========================================================================
+# 3. sys.modules: the import cache you can edit
+# ===========================================================================
 section("3. sys.modules: the import cache you can edit")
 
 demo("'hot' in sys.modules")
@@ -86,6 +95,9 @@ del sys.modules["hot"]
 import hot                                   # noqa: E402
 demo("hot.VERSION")
 
+# ===========================================================================
+# 4. __import__ and importlib.import_module
+# ===========================================================================
 section("4. __import__ and importlib.import_module")
 
 demo("__import__('json').dumps([1])")        # what the import statement calls
@@ -94,6 +106,9 @@ demo("__import__('os.path').__name__")       # gotcha: returns the TOP package
 note("Use importlib.import_module('pkg.mod') for dynamic imports; __import__",
      "is low-level and returns the top-level package for dotted names.")
 
+# ===========================================================================
+# 5. A meta_path finder that serves modules from strings
+# ===========================================================================
 section("5. A meta_path finder that serves modules from strings")
 
 SOURCES = {
@@ -130,6 +145,9 @@ note("sys.meta_path is a list of finders consulted in order. The standard",
      "ones handle builtins, frozen modules, and sys.path. Yours can serve",
      "code from a database, a zip, a URL, or encrypted bytes.")
 
+# ===========================================================================
+# 6. Why plugins use entry points instead of this
+# ===========================================================================
 section("6. Why plugins use entry points instead of this")
 
 note("Import hooks are for the import SYSTEM. For 'load whatever plugins are",
@@ -146,8 +164,14 @@ sys.modules.pop("hot", None)
 tmp.cleanup()
 demo("root.exists()")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_import_attr(ref: str):
     """
@@ -193,6 +217,9 @@ def ex_string_importer(sources: dict) -> object:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _patched_checks():
     sentinel = time.time

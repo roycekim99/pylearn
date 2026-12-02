@@ -10,6 +10,9 @@ you read library documentation.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. def creates a function object
+# ===========================================================================
 section("1. def creates a function object")
 
 # `def` binds a name to a function object. Nothing inside runs until you
@@ -22,6 +25,9 @@ demo("ping('nas')")                  # calling it
 demo("type(ping)")
 demo("ping.__name__")
 
+# ===========================================================================
+# 2. return vs print
+# ===========================================================================
 section("2. return vs print")
 
 # print() shows something on screen. return hands a value BACK to the
@@ -52,6 +58,9 @@ demo("classify(3)")
 demo("classify(0.1)")
 note("Rule: compute in functions, print at the edges (main program / CLI).")
 
+# ===========================================================================
+# 3. Returning several values
+# ===========================================================================
 section("3. Returning several values")
 
 # `return a, b` returns ONE tuple; the caller usually unpacks it.
@@ -62,6 +71,9 @@ demo("min_max([3, 9, 1])")
 lo, hi = min_max([3, 9, 1])
 demo("hi - lo")
 
+# ===========================================================================
+# 4. Docstrings
+# ===========================================================================
 section("4. Docstrings")
 
 # A string as the FIRST statement in the body is the docstring. help() and
@@ -77,6 +89,9 @@ demo("uptime_percent.__doc__.splitlines()[0]")
 demo("uptime_percent(90, 100)")
 note("Every exercise in this course is specified by its docstring — same idea.")
 
+# ===========================================================================
+# 5. Positional and keyword arguments
+# ===========================================================================
 section("5. Positional and keyword arguments")
 
 def connect(host, port, user):
@@ -91,6 +106,9 @@ demo("connect('nas', 22, usr='royce')")             # typo -> TypeError
 # connect(host='nas', 22, 'royce') is a SyntaxError: positional after keyword.
 note("Keywords make calls self-documenting: open(path, 'r', encoding='utf-8').")
 
+# ===========================================================================
+# 6. Default values
+# ===========================================================================
 section("6. Default values")
 
 # Parameters with defaults are optional at the call site. Defaults must
@@ -120,8 +138,14 @@ def tags_for(host, extra=None):
 demo("tags_for('nas')")
 demo("tags_for('nas', ['nfs'])")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_c_to_f(celsius: float) -> float:
     """Convert Celsius to Fahrenheit: F = C * 9/5 + 32. ex_c_to_f(100) -> 212.0.
@@ -153,6 +177,9 @@ def ex_make_url(host: str, port: int = 80, scheme: str = "http") -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("c_to_f 100", ex_c_to_f, 212.0, 100)
 check("c_to_f -40", ex_c_to_f, -40.0, -40)

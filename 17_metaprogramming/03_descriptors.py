@@ -14,6 +14,9 @@ from functools import cached_property
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. The protocol: __get__ / __set__ / __set_name__
+# ===========================================================================
 section("1. The protocol: __get__ / __set__ / __set_name__")
 
 
@@ -50,6 +53,9 @@ note("The descriptor is shared by all instances; per-instance state must",
      "go in instance.__dict__ (or a WeakKeyDictionary). Storing on self",
      "is the #1 descriptor bug: every Host would share one port.")
 
+# ===========================================================================
+# 2. Data vs non-data descriptors (lookup precedence)
+# ===========================================================================
 section("2. Data vs non-data descriptors (lookup precedence)")
 
 # data descriptor     = has __set__ (or __delete__)   -> wins over instance dict
@@ -84,6 +90,9 @@ demo("b.d")
 note("Full order for obj.x: data descriptor on type -> obj.__dict__ ->",
      "non-data descriptor / plain class attr -> __getattr__.")
 
+# ===========================================================================
+# 3. Functions, property, classmethod, staticmethod are descriptors
+# ===========================================================================
 section("3. Functions, property, classmethod, staticmethod are descriptors")
 
 
@@ -126,6 +135,9 @@ demo("Playlist.valid_title('  ')")
 note("'Methods' are not a separate kind of thing in Python. They are",
      "functions that got bound by the descriptor protocol on access.")
 
+# ===========================================================================
+# 4. A validated field descriptor (what ORMs and pydantic do)
+# ===========================================================================
 section("4. A validated field descriptor (what ORMs and pydantic do)")
 
 
@@ -168,6 +180,9 @@ demo("vars(r)")
 note("One descriptor class, reused for every field. That reuse is the",
      "whole point: validation logic lives in one place, not in 20 setters.")
 
+# ===========================================================================
+# 5. cached_property: a non-data descriptor that caches
+# ===========================================================================
 section("5. cached_property: a non-data descriptor that caches")
 
 
@@ -191,8 +206,14 @@ note("cached_property has only __get__, so after the first access the",
      "instance dict wins (section 2) and the descriptor is never asked again.",
      "That is the non-data rule used as a feature.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_make_positive_descriptor():
     """
@@ -235,6 +256,9 @@ def ex_make_logged_method():
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _positive_checks():
     D = ex_make_positive_descriptor()

@@ -15,6 +15,9 @@ import unittest
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. assert: the smallest possible test
+# ===========================================================================
 section("1. assert: the smallest possible test")
 
 # `assert expr, message` raises AssertionError when expr is falsy.
@@ -43,6 +46,9 @@ except AssertionError as exc:
 note("Caveat: `python -O` strips asserts entirely. Fine for tests, which never",
      "run with -O; never use assert for input validation in production code.")
 
+# ===========================================================================
+# 2. Arrange, act, assert
+# ===========================================================================
 section("2. Arrange, act, assert")
 
 # Every good test has three parts, in this order, often separated by a blank
@@ -58,6 +64,9 @@ test_parse_duration_hours_and_minutes()
 print("  test_parse_duration_hours_and_minutes passed")
 note("If you need two 'act' lines you probably have two tests.")
 
+# ===========================================================================
+# 3. Naming and one behaviour per test
+# ===========================================================================
 section("3. Naming and one behaviour per test")
 
 # Name = test_<unit>_<scenario>_<expected>. When it fails at 3am, the name
@@ -87,6 +96,9 @@ for fn in (test_parse_duration_empty_string_is_zero,
 note("Each test checks ONE behaviour, so one failure points at one cause.",
      "The 'raises' test also documents a decision: unknown units are an error.")
 
+# ===========================================================================
+# 4. What to test
+# ===========================================================================
 section("4. What to test")
 
 note("1. the happy path (the example in the docstring)",
@@ -95,6 +107,9 @@ note("1. the happy path (the example in the docstring)",
      "4. every bug you ever fix — write the failing test first, then fix",
      "Don't test: the language, the stdlib, private helpers, or exact log text.")
 
+# ===========================================================================
+# 5. The same tests, run by unittest
+# ===========================================================================
 section("5. The same tests, run by unittest")
 
 # unittest (built in) finds methods named test_* in TestCase subclasses, runs
@@ -121,8 +136,14 @@ unittest.main(argv=["lesson"], exit=False, defaultTest="TestParseDuration", test
 note("Read the FAIL block above: test name, the assertion, expected vs actual.",
      "'Ran 4 tests ... FAILED (failures=1)' is the summary. Lesson 02 goes deeper.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_is_leap(year: int) -> bool:
     """
@@ -153,6 +174,9 @@ def ex_slugify(title: str) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _covers_all_cases(cases) -> bool:
     import calendar

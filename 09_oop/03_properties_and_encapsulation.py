@@ -15,6 +15,9 @@ from types import MappingProxyType
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. public, _protected, __private
+# ===========================================================================
 section("1. public, _protected, __private")
 
 
@@ -38,6 +41,9 @@ note("Mangling exists to avoid CLASHES between a base class and a subclass",
      "that both want an attribute called __x — not for secrecy. Default to",
      "a single underscore for 'internal'.")
 
+# ===========================================================================
+# 2. @property: a method that looks like an attribute
+# ===========================================================================
 section("2. @property: a method that looks like an attribute")
 
 
@@ -80,6 +86,9 @@ note("Start with plain attributes. Switch to a property when you need",
      "For an expensive computed value, functools.cached_property stores the",
      "result in the instance after the first access.")
 
+# ===========================================================================
+# 3. __slots__: fixed attributes, less memory
+# ===========================================================================
 section("3. __slots__: fixed attributes, less memory")
 
 
@@ -105,6 +114,9 @@ note("Use __slots__ for classes you create by the million (points, records,",
      "tree nodes). Costs: no dynamic attributes, and subclasses must declare",
      "__slots__ too or they get a __dict__ back. dataclass(slots=True) does it for you.")
 
+# ===========================================================================
+# 4. Read-only patterns
+# ===========================================================================
 section("4. Read-only patterns")
 
 
@@ -121,13 +133,19 @@ class Config:
 
 cfg = Config(host="nas", port=22)
 demo("cfg.values['host']")
-demo("cfg.values.__setitem__('port', 2222)")  # i.e. cfg.values['port'] = 2222 -> TypeError
+demo("cfg.values['port'] = 2222")   # TypeError: a mappingproxy is read-only
 demo("dict(cfg.values)")              # want a mutable copy? make one explicitly
 note("(c) frozen dataclasses and NamedTuple (lesson 05) make the WHOLE object",
      "read-only. (d) return tuple(self._items) instead of the list itself.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 class Celsius:
     """Temperature with validation and a two-way Fahrenheit view."""
@@ -200,6 +218,9 @@ def ex_mangled(cls_name: str, attr: str) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("to_f boiling", ex_to_f, 212.0, 100)
 check("set_f freezing", ex_set_f, 0.0, 32)

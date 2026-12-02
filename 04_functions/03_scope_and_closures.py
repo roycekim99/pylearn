@@ -10,6 +10,9 @@ every "Python gotchas" list because they bite real projects.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. LEGB: Local, Enclosing, Global, Builtins
+# ===========================================================================
 section("1. LEGB: Local, Enclosing, Global, Builtins")
 
 # When you USE a name, Python searches these scopes in order and takes the
@@ -33,6 +36,9 @@ demo("len('abc')")                   # TypeError: 'int' object is not callable
 del len                              # remove our global; the builtin is visible again
 demo("len('abc')")
 
+# ===========================================================================
+# 2. Assignment makes a name local — UnboundLocalError
+# ===========================================================================
 section("2. Assignment makes a name local — UnboundLocalError")
 
 counter = 0
@@ -53,6 +59,9 @@ demo("counter")
 note("`global` works but hides data flow. Prefer: return the new value,",
      "or keep state in an object (chapter 09).")
 
+# ===========================================================================
+# 3. nonlocal: write to an enclosing scope
+# ===========================================================================
 section("3. nonlocal: write to an enclosing scope")
 
 def make_counter():
@@ -69,6 +78,9 @@ other = make_counter()               # each call to make_counter gets a fresh `c
 demo("other()")
 demo("tick()")                       # the first counter kept its own state
 
+# ===========================================================================
+# 4. Closures remember their enclosing variables
+# ===========================================================================
 section("4. Closures remember their enclosing variables")
 
 # `tick` above is a CLOSURE: a function plus the variables it captured.
@@ -93,6 +105,9 @@ def make_greeter():
 demo("make_greeter()('nas')")        # sees 'hello': looked up at CALL time
 note("A closure captures the VARIABLE, not the value it had at def time.")
 
+# ===========================================================================
+# 5. The late-binding closure bug
+# ===========================================================================
 section("5. The late-binding closure bug")
 
 # Build three functions in a loop, each meant to return its own i:
@@ -113,6 +128,9 @@ funcs = [make_returner(i) for i in range(3)]
 demo("[f() for f in funcs]")
 note("Fix 3 is functools.partial — lesson 04 and chapter 11.")
 
+# ===========================================================================
+# 6. The mutable default argument trap
+# ===========================================================================
 section("6. The mutable default argument trap")
 
 # Defaults are created ONCE at def time (lesson 01). A list default is
@@ -136,8 +154,14 @@ demo("add_tag('wifi')")
 note("Same rule for dict and set defaults. Tuples/str/int defaults are safe",
      "because they can't be mutated.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_make_counter(start: int = 0):
     """
@@ -173,6 +197,9 @@ def ex_make_accumulator(start: float):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _counter_sequence():
     c = ex_make_counter()

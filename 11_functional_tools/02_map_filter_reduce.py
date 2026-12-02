@@ -16,6 +16,9 @@ from operator import itemgetter, attrgetter, methodcaller
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. map() is lazy
+# ===========================================================================
 section("1. map() is lazy")
 
 hosts = ["nas", "raspi", "jetson"]
@@ -35,6 +38,9 @@ note("A map object is an iterator: one pass only. Wrap in list() if you",
 # map can take several iterables; it stops at the shortest.
 demo("list(map(operator.add, [1, 2, 3], [10, 20]))")
 
+# ===========================================================================
+# 2. filter() keeps items where fn(item) is truthy
+# ===========================================================================
 section("2. filter() keeps items where fn(item) is truthy")
 
 temps = [21.5, 0.0, 19.0, 23.8, None, 18.2]
@@ -45,6 +51,9 @@ demo("list(filter(lambda t: t is not None and t > 20, temps))")
 demo("list(filter(None, temps))")
 note("Note how filter(None, ...) also removed the 0.0 reading. Falsy != missing.")
 
+# ===========================================================================
+# 3. map/filter vs comprehensions
+# ===========================================================================
 section("3. map/filter vs comprehensions")
 
 # Same job, three spellings. Pick the one that reads best:
@@ -60,6 +69,9 @@ note("Rule of thumb: map(existing_function, xs) is fine.",
      "map(lambda ..., xs) or map+filter together -> write a comprehension.",
      "Need laziness? A generator expression (x for x in ...) is lazy too.")
 
+# ===========================================================================
+# 4. functools.reduce folds a sequence into one value
+# ===========================================================================
 section("4. functools.reduce folds a sequence into one value")
 
 # reduce(fn, seq) calls fn(acc, item) repeatedly: ((1+2)+3)+4
@@ -90,6 +102,9 @@ demo("totals")
 note("Guido removed reduce from builtins in Python 3 on purpose.",
      "Use it when the fold IS the idea (e.g. composing functions); else loop.")
 
+# ===========================================================================
+# 5. The better reduce: sum / min / max / any / all / math.prod
+# ===========================================================================
 section("5. The better reduce: sum / min / max / any / all / math.prod")
 
 values = [3, 9, 1, 12, 5]
@@ -109,6 +124,9 @@ demo("max([], default='none')")
 demo("sum([])")
 demo("any([]), all([])")                     # vacuous truth: all([]) is True!
 
+# ===========================================================================
+# 6. The operator module: functions for the operators
+# ===========================================================================
 section("6. The operator module: functions for the operators")
 
 # Instead of lambda a, b: a + b, use operator.add. Faster and named.
@@ -139,8 +157,14 @@ demo("list(map(methodcaller('label'), sensors))")
 demo("list(map(methodcaller('label', unit='F'), sensors))")
 demo("list(map(methodcaller('strip', '.'), ['.nas.', 'raspi.']))")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_lengths(words: list[str]) -> list[int]:
     """Return the length of each word, using map (not a comprehension).
@@ -174,6 +198,9 @@ def ex_hottest(readings: list[tuple[str, float]]) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("lengths", ex_lengths, [3, 6], ["nas", "jetson"])
 check("lengths empty", ex_lengths, [], [])

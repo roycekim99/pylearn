@@ -8,6 +8,9 @@ built-in types, and learn the naming rules that every Python codebase uses.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. print and comments
+# ===========================================================================
 section("1. print and comments")
 
 # Anything after a # on a line is a comment. Python ignores it. You should not.
@@ -15,6 +18,9 @@ print("Hello from pylearn")          # this is a call to the built-in print()
 print("one", "two", "three")         # several values -> separated by spaces
 print()                              # empty call -> blank line
 
+# ===========================================================================
+# 2. Assignment
+# ===========================================================================
 section("2. Assignment")
 
 # name = expression. Python evaluates the right side first, then binds the name.
@@ -36,6 +42,9 @@ demo("cpu_cores")
 cpu_cores += 2                       # augmented assignment: shorthand for the above
 demo("cpu_cores")
 
+# ===========================================================================
+# 3. The core types
+# ===========================================================================
 section("3. The core types")
 
 # type() tells you what kind of object a name points at.
@@ -57,6 +66,9 @@ demo("str(3) + '4'")
 demo("float('2.5')")
 demo("int('abc')")                   # conversion can fail -> ValueError
 
+# ===========================================================================
+# 4. Multiple assignment and swapping
+# ===========================================================================
 section("4. Multiple assignment and swapping")
 
 # Bind several names at once (this is tuple unpacking; chapter 03 goes deep):
@@ -68,6 +80,9 @@ demo("x, y")
 a = b = c = 0                        # chained: all three names -> the same 0
 demo("a, b, c")
 
+# ===========================================================================
+# 5. Naming rules and conventions
+# ===========================================================================
 section("5. Naming rules and conventions")
 
 # Rules (Python enforces): letters, digits, underscores; can't start with a
@@ -87,14 +102,23 @@ demo("len(keyword.kwlist)")
 note("Shadowing built-ins is legal but painful: never name a variable",
      "list, str, id, input, max, sum, type ... you lose the built-in.")
 
+# ===========================================================================
+# 6. Deleting names
+# ===========================================================================
 section("6. Deleting names")
 
 temp = 123
 del temp                             # remove the NAME (the object is freed if unreferenced)
 demo("temp")                         # NameError: the name no longer exists
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_describe(value) -> str:
     """
@@ -120,6 +144,9 @@ def ex_parse_and_add(a: str, b: str) -> int:
     ex_parse_and_add('40', '2') -> 42   (not '402'!)"""
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("describe int", ex_describe, "3 is a int", 3)
 check("describe str", ex_describe, "hi is a str", "hi")

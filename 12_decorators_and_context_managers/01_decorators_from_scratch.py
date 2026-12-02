@@ -12,6 +12,9 @@ import time
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Wrapping by hand, no @ in sight
+# ===========================================================================
 section("1. Wrapping by hand, no @ in sight")
 
 def say_hi(name):
@@ -34,6 +37,9 @@ demo("shout_hi.__name__")          # it's `wrapper` -- lesson 02 fixes that
 say_hi = loud(say_hi)
 demo("say_hi('nas')")
 
+# ===========================================================================
+# 2. The @ syntax
+# ===========================================================================
 section("2. The @ syntax")
 
 # These two are IDENTICAL:
@@ -47,6 +53,9 @@ demo("greet('jetson')")
 note("'decorate' = pass the function through the decorator at def time",
      "and bind the result to the same name. Nothing else happens.")
 
+# ===========================================================================
+# 3. A general wrapper: *args, **kwargs, and the return value
+# ===========================================================================
 section("3. A general wrapper: *args, **kwargs, and the return value")
 
 # `loud` only works for one-argument functions. A reusable decorator
@@ -78,6 +87,9 @@ def mul(a, b):
 
 demo("mul(6, 7)")                  # None! The decorator ate the value.
 
+# ===========================================================================
+# 4. A timing decorator
+# ===========================================================================
 section("4. A timing decorator")
 
 def timed(fn):
@@ -96,6 +108,9 @@ def busy(n):
 
 demo("busy(50_000)")
 
+# ===========================================================================
+# 5. A logging decorator with testable output
+# ===========================================================================
 section("5. A logging decorator with testable output")
 
 # Printing is hard to assert on. Collect calls into a list instead.
@@ -115,6 +130,9 @@ restart("docker")
 restart("nfs", force=True)
 demo("CALLS")
 
+# ===========================================================================
+# 6. Decorators run at definition time, once
+# ===========================================================================
 section("6. Decorators run at definition time, once")
 
 # The decorator body executes when `def` is reached -- not when you call
@@ -131,8 +149,14 @@ print("  after def, before call")
 demo("ping.__name__")              # unchanged: announce returned the original
 note("Returning fn unchanged is how registration decorators work (lesson 04).")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_uppercase_result(fn):
     """
@@ -169,6 +193,9 @@ def ex_retry(fn):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _upper_ok():
     w = ex_uppercase_result(lambda a, b="": a + b)

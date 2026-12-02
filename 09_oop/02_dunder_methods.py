@@ -13,6 +13,9 @@ from functools import total_ordering
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. __repr__ is for you, __str__ is for users
+# ===========================================================================
 section("1. __repr__ is for you, __str__ is for users")
 
 
@@ -36,6 +39,9 @@ demo("f'{r}  {r!r}'")          # f-strings/print use __str__ unless you ask for 
 demo("[r]")                    # containers ALWAYS use repr of their elements
 note("Always write __repr__; without it logs show <Reading object at 0x...>.")
 
+# ===========================================================================
+# 2. __eq__ and __hash__ come as a pair
+# ===========================================================================
 section("2. __eq__ and __hash__ come as a pair")
 
 
@@ -64,6 +70,9 @@ class HashableIPv4(IPv4):
 
 demo("len({HashableIPv4('1.1.1.1'), HashableIPv4('1.1.1.1')})")
 
+# ===========================================================================
+# 3. __len__, __getitem__, __contains__, __bool__
+# ===========================================================================
 section("3. __len__, __getitem__, __contains__, __bool__")
 
 
@@ -91,6 +100,9 @@ demo("bool(p), bool(Playlist())")  # no __bool__ -> uses __len__ -> empty is fal
 note("Define __contains__ when membership can beat a scan (sets, ranges);",
      "define __bool__ when truthiness is not simply 'non-empty'.")
 
+# ===========================================================================
+# 4. Arithmetic: __add__, __radd__, and NotImplemented
+# ===========================================================================
 section("4. Arithmetic: __add__, __radd__, and NotImplemented")
 
 
@@ -119,6 +131,9 @@ demo("sum([Bytes(1), Bytes(2)])")  # sum starts at 0: 0 + Bytes(1) needs __radd_
 note("Return NotImplemented (don't raise) for types you don't handle.",
      "Siblings: __sub__, __mul__/__rmul__, __iadd__ for +=, __neg__, __matmul__.")
 
+# ===========================================================================
+# 5. Ordering with total_ordering, and __call__
+# ===========================================================================
 section("5. Ordering with total_ordering, and __call__")
 
 
@@ -153,8 +168,14 @@ allow = RateLimiter(2)
 demo("[allow('r1'), allow('r2'), allow('r3')]")
 demo("callable(allow)")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 @total_ordering
 class Money:
@@ -184,7 +205,8 @@ class Money:
 
 def ex_money_total(cents: list[int]) -> int:
     """Build Money objects and add them with the BUILT-IN sum() (no start
-    argument); return total cents. ex_money_total([150, 250]) -> 400; [] -> 0."""
+    argument); return total cents. ex_money_total([150, 250]) -> 400; [] -> 0.
+    Note: sum([]) is the plain int 0, not a Money, so handle that case."""
     todo()
 
 
@@ -224,6 +246,9 @@ def ex_deck_has(card: str) -> bool:
     works). ex_deck_has('AS') -> True, ex_deck_has('1S') -> False."""
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("money_total", ex_money_total, 400, [150, 250])
 check("money_total empty", ex_money_total, 0, [])

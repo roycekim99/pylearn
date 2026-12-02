@@ -10,6 +10,9 @@ without a single loop.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. The three numbers
+# ===========================================================================
 section("1. The three numbers")
 
 s = "0123456789"
@@ -22,6 +25,9 @@ demo("s[1::2]")                      # odd positions
 demo("len(s[2:5]) == 5 - 2")         # handy: stop - start = length
 note("Half-open ranges mean s[:k] + s[k:] == s for any k. No off-by-one.")
 
+# ===========================================================================
+# 2. Negative indexes and out-of-range forgiveness
+# ===========================================================================
 section("2. Negative indexes and out-of-range forgiveness")
 
 demo("s[-3:]")                       # last three
@@ -33,6 +39,9 @@ demo("s[5:2]")                       # start after stop -> empty
 demo("s[100]")                       # plain INDEXING is NOT forgiving
 note("Slices clamp; indexes raise. s[:1] is the safe spelling of s[0].")
 
+# ===========================================================================
+# 3. Negative steps
+# ===========================================================================
 section("3. Negative steps")
 
 demo("s[::-1]")                      # the reverse idiom
@@ -48,6 +57,9 @@ demo("s[:6:-1]")
 demo("'racecar' == 'racecar'[::-1]")
 demo("' '.join('nas is up'.split()[::-1])")
 
+# ===========================================================================
+# 4. slice objects
+# ===========================================================================
 section("4. slice objects")
 
 # s[a:b:c] is sugar for s[slice(a, b, c)]. A slice is a real object you can
@@ -63,6 +75,9 @@ demo("slice(None, None, -1)")        # what s[::-1] passes under the hood
 demo("slice(-3, None).indices(10)")  # normalise against a length: real (start, stop, step)
 demo("slice(2, 100).indices(5)")     # shows the clamping explicitly
 
+# ===========================================================================
+# 5. Slice assignment (lists only)
+# ===========================================================================
 section("5. Slice assignment (lists only)")
 
 nums = list(range(8))
@@ -88,6 +103,9 @@ demo("view")
 shared = [7]
 demo("view")
 
+# ===========================================================================
+# 6. Deleting with slices
+# ===========================================================================
 section("6. Deleting with slices")
 
 nums = list(range(10))
@@ -98,6 +116,9 @@ demo("nums")
 del nums[:]                          # empty it in place (same as nums.clear())
 demo("nums")
 
+# ===========================================================================
+# 7. Slices copy (shallowly) and work on any sequence
+# ===========================================================================
 section("7. Slices copy (shallowly) and work on any sequence")
 
 matrix = [[1, 2], [3, 4]]
@@ -109,8 +130,14 @@ demo("range(10)[2:8:2]")             # ranges slice to ranges (lazily!)
 demo("b'bytes'[1:3]")
 note("Chapter 09 shows how your own classes accept slices via __getitem__.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_every_other(items: list) -> list:
     """Items at even positions (0, 2, 4, ...). ex_every_other('abcdef')
@@ -152,6 +179,9 @@ def ex_parse_fixed(line: str) -> dict:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("every_other list", ex_every_other, [0, 2, 4], [0, 1, 2, 3, 4])
 check("every_other str", ex_every_other, "ace", "abcdef")

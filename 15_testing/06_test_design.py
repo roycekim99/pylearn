@@ -19,6 +19,9 @@ from pathlib import Path
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. The edge-case checklist
+# ===========================================================================
 section("1. The edge-case checklist")
 
 note("For every input ask: empty? one item? many? the boundary value and one",
@@ -33,6 +36,9 @@ demo("first_word('nas raspi')")
 demo("first_word('')")                  # IndexError: the empty case was never considered
 demo("first_word('   ')")               # same bug, less obvious input
 
+# ===========================================================================
+# 2. Properties: random inputs + invariants
+# ===========================================================================
 section("2. Properties: random inputs + invariants")
 
 # Instead of hand-picking (input, output) pairs, state what must ALWAYS hold
@@ -63,6 +69,9 @@ note("Classic properties: round-trip (decode(encode(x)) == x), idempotence",
      "(f(f(x)) == f(x)), oracle (fast_f(x) == slow_but_obvious_f(x)), size.",
      "Small random values (-5..5) find duplicate bugs; huge ranges rarely do.")
 
+# ===========================================================================
+# 3. Doubles for files: StringIO and tempfile
+# ===========================================================================
 section("3. Doubles for files: StringIO and tempfile")
 
 # Code that accepts a FILE-LIKE object instead of a path is trivial to test.
@@ -82,6 +91,9 @@ demo("p.exists()")                      # gone with the directory
 note("Design for testability: take `lines_source` (any iterable of str), not",
      "`path: str`. Then production passes an open file and tests pass a list.")
 
+# ===========================================================================
+# 4. Asserting on exceptions and on logging
+# ===========================================================================
 section("4. Asserting on exceptions and on logging")
 
 log = logging.getLogger("pylearn.disk")
@@ -114,6 +126,9 @@ demo("result.testsRun, result.wasSuccessful()")
 note("Assert on the LEVEL and a key fact in the message, not the exact text —",
      "exact-text assertions break every time someone fixes a typo.")
 
+# ===========================================================================
+# 5. Coverage: what did the tests even execute?
+# ===========================================================================
 section("5. Coverage: what did the tests even execute?")
 
 note("Coverage measures which lines ran during the tests. Untested lines are",
@@ -123,6 +138,9 @@ note("Coverage measures which lines ran during the tests. Untested lines are",
      "    python -m coverage report -m            (-m lists Missing line numbers)",
      "Aim to cover branches you care about, not to hit a number.")
 
+# ===========================================================================
+# 6. TDD: red, green, refactor
+# ===========================================================================
 section("6. TDD: red, green, refactor")
 
 # Goal: parse_size("10K") -> 10240. Write the test FIRST and watch it fail.
@@ -171,8 +189,14 @@ note("The loop: write a failing test (red), make it pass as cheaply as possible"
      "(green), clean up without changing behaviour (refactor). Repeat. Tests",
      "written first describe behaviour; tests written after describe the code.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_properties_hold(sort_fn, trials: int = 200) -> bool:
     """
@@ -214,6 +238,9 @@ def ex_warns(fn) -> bool:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _crashes_on_empty(xs):
     return sorted(xs) if xs else None

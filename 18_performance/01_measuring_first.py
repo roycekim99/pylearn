@@ -15,6 +15,9 @@ import timeit
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. timeit: the right tool for small snippets
+# ===========================================================================
 section("1. timeit: the right tool for small snippets")
 
 # timeit runs a statement many times in a clean namespace, disables the
@@ -29,6 +32,9 @@ demo("round(timeit.timeit('playlist.index(\"Nude\")', globals=globals(), number=
 note("From a shell: python3 -m timeit -s 'xs = list(range(1000))' 'sum(xs)'",
      "It picks `number` for you and prints per-loop time. No magic needed.")
 
+# ===========================================================================
+# 2. Repeat and take the MIN, not the mean
+# ===========================================================================
 section("2. Repeat and take the MIN, not the mean")
 
 # One measurement includes whatever else your machine was doing (a browser
@@ -40,6 +46,9 @@ demo("round(min(runs), 4) <= round(sum(runs) / len(runs), 4)")
 note("Report min for 'how fast CAN this be', but look at the spread too:",
      "a huge spread means your benchmark is dominated by noise.")
 
+# ===========================================================================
+# 3. time.perf_counter for anything bigger
+# ===========================================================================
 section("3. time.perf_counter for anything bigger")
 
 # time.time() is wall-clock and can jump (NTP). perf_counter is monotonic
@@ -58,6 +67,9 @@ demo("time.get_clock_info('perf_counter').monotonic")
 note("Pattern: t0 = perf_counter(); ...work...; dt = perf_counter() - t0.",
      "Chapter 12 showed how to wrap that in a context manager or decorator.")
 
+# ===========================================================================
+# 4. Micro vs macro benchmarks
+# ===========================================================================
 section("4. Micro vs macro benchmarks")
 
 note("MICRO: 'is a list comp faster than map()?' -> timeit, millions of runs,",
@@ -78,6 +90,9 @@ line = "nas,10.47.1.5,up"
 demo("round(timeit.timeit(lambda: parse_fast(line), number=50_000), 4)")
 demo("round(timeit.timeit(lambda: parse_slow(line), number=50_000), 4)")
 
+# ===========================================================================
+# 5. Big-O you can feel: list vs set membership
+# ===========================================================================
 section("5. Big-O you can feel: list vs set membership")
 
 # `x in list` scans every element: O(n). `x in set` hashes x: O(1).
@@ -95,8 +110,14 @@ note("10x more data -> ~10x more list time, same set time. That is the",
      "Converting a list you search repeatedly into a set is the single",
      "most common 100x speedup in everyday Python.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_best_of(fn, repeat: int = 5) -> float:
     """
@@ -118,7 +139,7 @@ def ex_fastest(candidates: dict, number: int = 2000) -> str:
 
 def ex_fast_lookup(haystack: list):
     """
-    Return a zero-arg-free callable `contains(x) -> bool` that answers
+    Return a one-argument callable `contains(x) -> bool` that answers
     membership in `haystack` in O(1) time. The check builds a 200_000-item
     haystack and calls contains() 20_000 times with misses; the whole thing
     must finish in under 0.5 s (a list scan would take many seconds).
@@ -137,6 +158,9 @@ def ex_growth_ratio(fn, small: int, big: int) -> float:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _fast_lookup_checks():
     hay = list(range(200_000))

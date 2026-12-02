@@ -161,6 +161,9 @@ demo("cfg.host('nas').tags")
 demo("cfg.checks[0]")
 demo("cfg.checks[1].label")
 
+# ===========================================================================
+# 2. Why frozen + slots
+# ===========================================================================
 section("2. Why frozen + slots")
 
 nas = cfg.host("nas")
@@ -171,6 +174,9 @@ demo("{nas, Host('nas', tags=('storage', 'nfs'))}")              # value semanti
 note("Mutable state (counters, caches, connections) lives in *services*,",
      "never in model objects. That rule makes threads (step 03) boring.")
 
+# ===========================================================================
+# 3. Validation fails loudly, early, with a location
+# ===========================================================================
 section("3. Validation fails loudly, early, with a location")
 
 (WORK / "dup.toml").write_text('[[hosts]]\nname="a"\n[[hosts]]\nname="a"\n')
@@ -183,6 +189,9 @@ demo("load_config(WORK / 'missing.toml').name")
 note("Four different root causes, one exception type for callers to handle.",
      "`raise ... from exc` keeps the original in __cause__ for the log.")
 
+# ===========================================================================
+# 4. Status is ordered by severity
+# ===========================================================================
 section("4. Status is ordered by severity")
 
 demo("[s.rank for s in Status]")
@@ -191,8 +200,14 @@ demo("Status('warn')")                    # round-trips from the string a DB wil
 demo("f'{Status.FAIL}'")                  # StrEnum formats as its value
 demo("Result('nas', 'tcp(port=22)', Status.OK, 'open').ran_at.tzinfo")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_worst(statuses: list[Status]) -> Status:
     """
@@ -229,6 +244,9 @@ def ex_to_dict(result: Result) -> dict:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def raises(exc_type: type[BaseException], fn, *args) -> bool:
     """True when fn(*args) raises exc_type. Other exceptions propagate (so TODO still shows)."""
@@ -251,9 +269,13 @@ check("strict: port too big", raises, True, ConfigError, ex_load_strict, WORK / 
 check("strict: good config passes", lambda: ex_load_strict(cfg_path).name, "roycelab")
 
 fixed = datetime(2026, 1, 1, tzinfo=UTC)
+# Status is a StrEnum, so Status.OK == "ok"; the type() test makes sure you
+# really converted it to a plain str (json.dumps would accept either, but a
+# round-trip through a non-JSON serializer would not).
 check("to_dict", ex_to_dict,
-      {"host": "nas", "check": "tcp(port=22)", "status": "ok", "message": "open",
-       "duration_ms": 0.0, "ran_at": "2026-01-01T00:00:00+00:00"},
+      lambda d: type(d["status"]) is str and d == {
+          "host": "nas", "check": "tcp(port=22)", "status": "ok", "message": "open",
+          "duration_ms": 0.0, "ran_at": "2026-01-01T00:00:00+00:00"},
       Result("nas", "tcp(port=22)", Status.OK, "open", ran_at=fixed))
 
 summary()

@@ -19,6 +19,9 @@ from pathlib import Path
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Building paths with / and taking them apart
+# ===========================================================================
 section("1. Building paths with / and taking them apart")
 
 p = Path("/mnt/vault/logs") / "butler" / "2026-12-02.log"
@@ -39,6 +42,9 @@ demo("Path('/mnt/vault') / '/etc/hosts'")
 demo("Path('a') / 'b' == 'a/b'")      # Paths never equal strings
 demo("Path('a') / 'b' == Path('a/b')")  # Paths equal Paths
 
+# ===========================================================================
+# 2. Where am I? home, cwd, absolute, resolve
+# ===========================================================================
 section("2. Where am I? home, cwd, absolute, resolve")
 
 demo("Path.home().name")
@@ -50,6 +56,9 @@ note("A relative Path is relative to the process's cwd, not to your script.",
      "To find files next to your script use Path(__file__).parent.")
 demo("Path(__file__).parent.name")
 
+# ===========================================================================
+# 3. Create, test, read, write
+# ===========================================================================
 section("3. Create, test, read, write")
 
 # Everything written in this lesson goes in a temporary directory that is
@@ -73,6 +82,9 @@ demo("(logs / 'missing.log').read_text()")            # FileNotFoundError
 note("read_text/write_text open and close the file for you. For line-by-line",
      "or streaming work use open() — next lesson.")
 
+# ===========================================================================
+# 4. Listing: iterdir, glob, rglob
+# ===========================================================================
 section("4. Listing: iterdir, glob, rglob")
 
 for name in ["2026-12-01.log", "2026-11-30.log", "notes.txt"]:
@@ -89,6 +101,9 @@ demo("max(logs.glob('*.log'), key=lambda f: f.stat().st_size).name")
 note("glob returns a generator in arbitrary order — always sorted() it when",
      "order matters (and it usually does for reproducible output).")
 
+# ===========================================================================
+# 5. Rename, delete
+# ===========================================================================
 section("5. Rename, delete")
 
 moved = today.rename(logs / "latest.log")             # returns the new Path
@@ -100,6 +115,9 @@ demo("logs.rmdir()")                                  # only works on EMPTY dirs
 shutil.rmtree(tmp)                                    # recursive delete; lesson 05
 demo("tmp.exists()")
 
+# ===========================================================================
+# 6. Reading old code: os.path equivalents
+# ===========================================================================
 section("6. Reading old code: os.path equivalents")
 
 note("os.path.join(a, b)         ->  Path(a) / b",
@@ -136,9 +154,14 @@ def _with_tree(files: dict, fn):
     finally:
         shutil.rmtree(root)
 
-
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_change_ext(path: str, new_ext: str) -> str:
     """
@@ -174,6 +197,9 @@ def ex_ensure_dir(path) -> bool:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("change_ext", ex_change_ext, "logs/app.txt", "logs/app.log", "txt")
 check("change_ext: double suffix", ex_change_ext, "a/archive.tar.zst", "a/archive.tar.gz", "zst")

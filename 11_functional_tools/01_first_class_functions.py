@@ -10,6 +10,9 @@ if/elif chains, build plugin systems, and write code that adapts at runtime.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. A function is just an object with a name
+# ===========================================================================
 section("1. A function is just an object with a name")
 
 def celsius_to_f(c: float) -> float:
@@ -26,6 +29,9 @@ demo("convert(0)")
 demo("convert is celsius_to_f")
 demo("convert.__name__")          # the object remembers its ORIGINAL name
 
+# ===========================================================================
+# 2. Passing functions in
+# ===========================================================================
 section("2. Passing functions in")
 
 readings = [21.5, 19.0, 23.8, 18.2]
@@ -43,6 +49,9 @@ demo("transform_all(celsius_to_f, readings)")
 demo("transform_all(round, readings)")
 demo("transform_all(lambda x: x > 20, readings)")
 
+# ===========================================================================
+# 3. Dispatch tables: a dict of functions replaces if/elif
+# ===========================================================================
 section("3. Dispatch tables: a dict of functions replaces if/elif")
 
 # The if/elif way. Every new command means editing this function.
@@ -76,6 +85,9 @@ demo("sorted(COMMANDS)")            # bonus: you get the list of commands for fr
 note("Look up `match` (Chapter 02) for the third option; dispatch tables",
      "win when the set of handlers grows or is built at runtime.")
 
+# ===========================================================================
+# 4. Returning functions
+# ===========================================================================
 section("4. Returning functions")
 
 # A function that builds and returns another function. The returned function
@@ -90,6 +102,9 @@ demo("lan('jetson')")
 demo("make_suffixer('.local')('nas')")   # build and call in one go
 demo("lan.__name__")                     # it's the inner def's name
 
+# ===========================================================================
+# 5. Function attributes
+# ===========================================================================
 section("5. Function attributes")
 
 # Functions have a __dict__ like most objects, so you can attach metadata.
@@ -115,6 +130,9 @@ demo("greet.__doc__")
 demo("greet.__defaults__")
 demo("greet.__code__.co_varnames")
 
+# ===========================================================================
+# 6. callable(): can I put parentheses after it?
+# ===========================================================================
 section("6. callable(): can I put parentheses after it?")
 
 demo("callable(greet)")
@@ -135,8 +153,14 @@ twice = Repeater(2)
 demo("callable(twice)")
 demo("twice('ab')")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_apply_n(fn, n: int, x):
     """
@@ -172,6 +196,9 @@ def ex_count_callables(items: list) -> int:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("apply_n doubles thrice", ex_apply_n, 8, lambda v: v * 2, 3, 1)
 check("apply_n zero times", ex_apply_n, "same", lambda v: v + "!", 0, "same")

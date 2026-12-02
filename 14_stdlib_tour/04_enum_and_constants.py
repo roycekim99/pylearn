@@ -14,6 +14,9 @@ from enum import Enum, Flag, IntEnum, StrEnum, auto, unique
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. A basic Enum
+# ===========================================================================
 section("1. A basic Enum")
 
 class Status(Enum):
@@ -36,6 +39,9 @@ demo("list(Status)")                    # iteration, in definition order
 demo("len(Status)")
 demo("Status.RUNNING in Status")
 
+# ===========================================================================
+# 2. auto(), aliases and @unique
+# ===========================================================================
 section("2. auto(), aliases and @unique")
 
 # auto() hands out 1, 2, 3... so you don't maintain numbers by hand.
@@ -58,6 +64,9 @@ try:
 except ValueError as exc:
     print(f"  @unique refused the class: {exc}")
 
+# ===========================================================================
+# 3. IntEnum and StrEnum: enums that also act like their value
+# ===========================================================================
 section("3. IntEnum and StrEnum: enums that also act like their value")
 
 class Priority(IntEnum):                # compares and sorts like an int
@@ -80,6 +89,9 @@ demo("f'{Status.RUNNING}'")             # plain Enum formats as Class.NAME
 demo("Color.RED.upper()")               # str methods work
 note("StrEnum/IntEnum are perfect for values that get serialised (JSON, DB, argv).")
 
+# ===========================================================================
+# 4. Flag: combinable bit flags
+# ===========================================================================
 section("4. Flag: combinable bit flags")
 
 class Perm(Flag):
@@ -99,6 +111,9 @@ demo("bool(Perm(0))")
 demo("list(rw)")                        # 3.11+: iterate the set bits
 demo("Perm(7)")                         # value -> combined member
 
+# ===========================================================================
+# 5. Enums with behaviour, and lookups in practice
+# ===========================================================================
 section("5. Enums with behaviour, and lookups in practice")
 
 class Unit(Enum):
@@ -139,8 +154,14 @@ note("Why not strings? 1) typos fail loudly at import, not silently at 3am;",
      "2) IDEs autocomplete members; 3) the set of values is closed and iterable;",
      "4) members can carry methods and extra data.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 class Weekday(Enum):
     MON = 1
@@ -187,6 +208,9 @@ def ex_make_enum(name: str, members: list):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("status_name", ex_status_name, "RUNNING", 2)
 check("status_name unknown", ex_status_name, "UNKNOWN", 42)

@@ -17,6 +17,9 @@ import sys
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. A parser, a positional, an option
+# ===========================================================================
 section("1. A parser, a positional, an option")
 
 # NOTE: every parse below passes an explicit LIST. In a real script you call
@@ -40,6 +43,9 @@ try:
 except SystemExit as exc:
     print(f"  (argparse printed its usage error to stderr and raised SystemExit({exc.code}))")
 
+# ===========================================================================
+# 2. types, choices, nargs, counting
+# ===========================================================================
 section("2. types, choices, nargs, counting")
 
 p2 = argparse.ArgumentParser(prog="sensor")
@@ -53,11 +59,17 @@ demo("p2.parse_args(['21.5']).digits")
 note("Common actions: store (default), store_true/store_false, count, append,",
      "'extend', and BooleanOptionalAction which gives you --flag / --no-flag.")
 
+# ===========================================================================
+# 3. --help is generated for you
+# ===========================================================================
 section("3. --help is generated for you")
 
 print(parser.format_help())             # what the user sees with -h / --help
 demo("parser.format_usage().strip()")
 
+# ===========================================================================
+# 4. Subcommands (git-style)
+# ===========================================================================
 section("4. Subcommands (git-style)")
 
 p3 = argparse.ArgumentParser(prog="svc")
@@ -77,6 +89,9 @@ demo("a.command")
 demo("a.func(a)")                       # dispatch without an if/elif chain
 demo("p3.parse_args(['start', 'gitea']).func(p3.parse_args(['start', 'gitea']))")
 
+# ===========================================================================
+# 5. Errors and exit codes
+# ===========================================================================
 section("5. Errors and exit codes")
 
 # Bad input -> parser.error() -> prints usage to stderr -> sys.exit(2).
@@ -105,8 +120,14 @@ demo("p4.parse_args(['--n', 'zz'])")    # argparse.ArgumentError -> caught by de
 note("Your main() should `return` an int and the script should end with",
      "sys.exit(main()). Then shells and cron can tell success from failure.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_build_parser() -> argparse.ArgumentParser:
     """
@@ -145,6 +166,9 @@ def ex_exit_code(argv: list) -> int:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("build_parser defaults", lambda: vars(ex_build_parser().parse_args(["nas"])),
       {"host": "nas", "port": 22, "verbose": False})

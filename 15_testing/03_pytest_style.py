@@ -18,6 +18,9 @@ from pathlib import Path
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. The conventions
+# ===========================================================================
 section("1. The conventions")
 
 note("files:      test_*.py or *_test.py, usually under tests/",
@@ -30,6 +33,9 @@ note("files:      test_*.py or *_test.py, usually under tests/",
      "tmp_path:   a built-in fixture giving a fresh pathlib.Path per test",
      "run:        python -m pytest  (add -q quiet, -v verbose, -k name, -x stop at first)")
 
+# ===========================================================================
+# 2. What a pytest file looks like
+# ===========================================================================
 section("2. What a pytest file looks like")
 
 # This is a real pytest file, kept as a string so the lesson doesn't need
@@ -74,6 +80,9 @@ def test_this_one_fails_on_purpose():
 '''
 print(PYTEST_FILE)
 
+# ===========================================================================
+# 3. Run it, if pytest is installed
+# ===========================================================================
 section("3. Run it, if pytest is installed")
 
 # importlib.util.find_spec tells us whether a module is importable WITHOUT
@@ -113,6 +122,9 @@ test_duration.py:33: AssertionError
 ========================= 1 failed, 7 passed in 0.03s ==========================
 """)
 
+# ===========================================================================
+# 4. No magic: a 30-line pytest
+# ===========================================================================
 section("4. No magic: a 30-line pytest")
 
 # pytest's core loop is: import the module, find callables named test_*, call
@@ -146,8 +158,14 @@ demo("tiny_pytest(globals())")
 note("Real pytest adds: discovery across files, fixtures by parameter name,",
      "assert rewriting, parametrize, markers, plugins. The loop is the same.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_module_available(name: str) -> bool:
     """
@@ -185,6 +203,9 @@ def ex_parametrize(cases: list):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _t_ok():
     assert True

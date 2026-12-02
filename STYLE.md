@@ -24,6 +24,16 @@ Chapter folders: `NN_snake_case`. Lesson files: `NN_snake_case.py`. Two digits.
 2. `from toolkit import section, note, demo, todo, check, summary, exercises_block`
    (import only what is used; `summary` is always used if there are exercises).
 3. **Teaching part**, split into `section("...")` blocks. Rules:
+   - Put a comment banner directly above every `section(...)` call and above
+     `exercises_block()`, so the source is visually chunked the same way the
+     output is:
+
+     ```python
+     # ===========================================================================
+     # 2. Two names, one object
+     # ===========================================================================
+     section("2. Two names, one object")
+     ```
    - Explain in comments *right above* the code they describe. The learner reads
      the source first, then runs it. Comments carry the teaching; prints show proof.
    - Use `demo("expr")` to show expression → value. Use `note(...)` for one-line
@@ -36,15 +46,30 @@ Chapter folders: `NN_snake_case`. Lesson files: `NN_snake_case.py`. Two digits.
    used for exercises; instead the whole file runs top to bottom and ends with:
 
    ```python
+   # ===========================================================================
+   # EXERCISES
+   # ===========================================================================
    exercises_block()
+
+   # --- YOUR CODE -------------------------------------------------------------
+   # Replace each todo() with a real implementation; the docstring is the spec.
+   # Everything above the CHECKS line is yours to edit.
 
    def ex_reverse_words(s: str) -> str:
        """Return the words of s in reverse order: 'a b c' -> 'c b a'."""
        todo()
 
+   # --- CHECKS (read, don't edit) ---------------------------------------------
+   # check(name, fn, expected, *args) calls fn(*args) and compares the result with
+   # expected (a value, or a predicate function). summary() prints the score.
+
    check("reverse_words", ex_reverse_words, "c b a", "a b c")
    summary()
    ```
+
+   Helpers that only the checks use (fixtures, `_driver` functions, temp
+   files) go below the CHECKS divider, so the learner's area holds nothing
+   but `ex_` functions (and any class the docstrings tell them to edit).
 
    - 2–5 exercises per lesson, each a function starting with `ex_`, with a
      docstring that fully specifies the task and gives one example.

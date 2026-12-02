@@ -17,6 +17,9 @@ from itertools import accumulate
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. lru_cache: pay once per distinct argument
+# ===========================================================================
 section("1. lru_cache: pay once per distinct argument")
 
 calls = 0
@@ -43,6 +46,9 @@ note("Arguments must be hashable (no lists/dicts). @cache (3.9+) is",
      "lru_cache(maxsize=None): unbounded, slightly faster. Caching a method",
      "keeps `self` alive forever; prefer cached_property or a module function.")
 
+# ===========================================================================
+# 2. Memoisation vs tabulation: fibonacci three ways
+# ===========================================================================
 section("2. Memoisation vs tabulation: fibonacci three ways")
 
 def fib_naive(n):
@@ -67,6 +73,9 @@ demo("fib_memo.cache_clear() or fib_memo(5000)")   # cold deep recursion -> hits
 note("Naive is O(2^n): exponential. Memo and table are O(n). Tabulation",
      "wins when recursion depth is a risk (Python's limit is ~1000 frames).")
 
+# ===========================================================================
+# 3. Quadratic patterns hiding in plain sight
+# ===========================================================================
 section("3. Quadratic patterns hiding in plain sight")
 
 seen_list = []
@@ -109,6 +118,9 @@ demo("round(timeit.timeit(join_indexed, number=1), 4)")
 note("Smell test: a loop whose body does `in list`, list.index, list.remove,",
      "list.insert(0), or another loop over the same data -> quadratic.")
 
+# ===========================================================================
+# 4. Generators: don't materialise what you only stream
+# ===========================================================================
 section("4. Generators: don't materialise what you only stream")
 
 def squares_list(n):
@@ -123,6 +135,9 @@ demo("round(timeit.timeit(lambda: squares_gen(200_000), number=1), 4)")
 note("Time is similar; MEMORY is not: the list holds 200k ints at once.",
      "Pipelines of generators (chapter 10) keep peak memory flat for any n.")
 
+# ===========================================================================
+# 5. Early exit: stop when you know the answer
+# ===========================================================================
 section("5. Early exit: stop when you know the answer")
 
 def has_bad_reading(readings):
@@ -137,6 +152,9 @@ demo("round(timeit.timeit(lambda: has_bad_reading_slow(readings), number=10), 5)
 note("any()/all() with a generator, `return` inside a loop, `break`,",
      "and next(gen, default) are all early exits. Sort-then-break too.")
 
+# ===========================================================================
+# 6. Precomputation: do the work once, answer many times
+# ===========================================================================
 section("6. Precomputation: do the work once, answer many times")
 
 temps = [40 + (i * 37) % 23 for i in range(5000)]
@@ -155,8 +173,14 @@ demo("round(timeit.timeit(lambda: [avg_prefix(i, j) for i, j in queries], number
 note("Prefix sums, lookup tables, compiled regexes (re.compile), sorted",
      "copies for bisect: all 'spend O(n) once to make each query cheap'.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_dedupe_keep_order(items: list) -> list:
     """
@@ -197,6 +221,9 @@ def ex_cached_slow_square(n: int) -> int:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _dedupe_timing():
     data = [i % 1000 for i in range(200_000)]

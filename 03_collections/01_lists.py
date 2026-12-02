@@ -9,6 +9,9 @@ are the workhorse container — most data you touch arrives as one.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Creating lists
+# ===========================================================================
 section("1. Creating lists")
 
 demo("[1, 2, 3]")
@@ -18,6 +21,9 @@ demo("list(range(4))")
 demo("[0] * 4")                      # repetition (careful with nested lists — see 6)
 demo("['nas', 3.2, True, None]")     # mixed types are allowed, usually unwise
 
+# ===========================================================================
+# 2. Indexing and slicing
+# ===========================================================================
 section("2. Indexing and slicing")
 
 hosts = ["nas", "raspi", "hp2", "jetson", "tcon"]
@@ -32,6 +38,9 @@ demo("hosts[5]")                     # index out of range -> IndexError
 demo("hosts[5:99]")                  # slices never raise; they just shrink
 note("Lesson 06 is a whole deep dive on slicing.")
 
+# ===========================================================================
+# 3. Mutating
+# ===========================================================================
 section("3. Mutating")
 
 # Lists are mutable: these methods change the list IN PLACE and return None.
@@ -60,6 +69,9 @@ demo("alias")
 a = a + [4]                          # NEW list; alias is left behind
 demo("alias, a")
 
+# ===========================================================================
+# 4. sort() vs sorted()
+# ===========================================================================
 section("4. sort() vs sorted()")
 
 loads = [3.2, 0.4, 1.7]
@@ -74,6 +86,9 @@ demo("sorted(names, key=len, reverse=True)")
 demo("sorted([3, 'a', 1])")          # mixed types can't be ordered -> TypeError
 note("Both sorts are *stable*: equal keys keep their original order.")
 
+# ===========================================================================
+# 5. Copies vs aliases
+# ===========================================================================
 section("5. Copies vs aliases")
 
 original = ["nas", "raspi"]
@@ -93,6 +108,9 @@ deep = copy.deepcopy(config)
 deep[1][1] = 2222
 demo("config[1]")                    # unaffected: deepcopy copied the inner lists too
 
+# ===========================================================================
+# 6. The list-of-lists aliasing bug
+# ===========================================================================
 section("6. The list-of-lists aliasing bug")
 
 # [[0] * 3] * 3 looks like a 3x3 grid, but it's ONE row referenced 3 times.
@@ -105,6 +123,9 @@ grid = [[0] * 3 for _ in range(3)]
 grid[0][0] = 1
 demo("grid")
 
+# ===========================================================================
+# 7. Searching and counting
+# ===========================================================================
 section("7. Searching and counting")
 
 tags = ["lan", "wifi", "lan", "iot"]
@@ -114,8 +135,14 @@ demo("tags.index('iot')")
 demo("tags.index('vpn')")            # ValueError if missing — check `in` first
 demo("len(tags), min(tags), max(tags)")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_middle(items: list) -> list:
     """
@@ -152,6 +179,9 @@ def ex_make_grid(rows: int, cols: int) -> list:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _rows_independent(g):
     if not g:

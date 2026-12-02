@@ -10,6 +10,9 @@ Comprehensions are the most Pythonic thing in Python; writing them well
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. List comprehensions: loop -> expression
+# ===========================================================================
 section("1. List comprehensions: loop -> expression")
 
 readings = [0.4, 1.7, 0.9, 3.2, 2.1]
@@ -32,6 +35,9 @@ demo("[r for r in readings if r > 1]")
 demo("['high' if r > 1 else 'low' for r in readings]")
 demo("[round(r) for r in readings if r > 1 if r < 3]")   # two filters = `and`
 
+# ===========================================================================
+# 2. Dict and set comprehensions
+# ===========================================================================
 section("2. Dict and set comprehensions")
 
 hosts = ["nas", "raspi", "jetson"]
@@ -43,6 +49,9 @@ demo("{len(h) for h in hosts}")                        # set: no duplicates
 demo("{h[0] for h in hosts}")
 note("Braces + colon = dict comp. Braces, no colon = set comp.")
 
+# ===========================================================================
+# 3. Nested comprehensions
+# ===========================================================================
 section("3. Nested comprehensions")
 
 # Multiple `for` clauses read in the SAME order as nested loops:
@@ -62,6 +71,9 @@ demo("[[0] * 3 for _ in range(2)]")                   # safe 2x3 grid (no aliasi
 demo("[[r * c for c in range(1, 4)] for r in range(1, 3)]")
 demo("list(zip(*grid))")                               # transpose, for comparison
 
+# ===========================================================================
+# 4. Generator expressions (preview)
+# ===========================================================================
 section("4. Generator expressions (preview)")
 
 # Drop the brackets and you get a GENERATOR: it produces items one at a
@@ -77,6 +89,9 @@ demo("list(gen)")                                      # exhausted: one pass onl
 note("Chapter 10 covers generators fully. For now: use () when the result",
      "is consumed once, [] when you need to index, reuse or print it.")
 
+# ===========================================================================
+# 5. Scope: the loop variable doesn't leak
+# ===========================================================================
 section("5. Scope: the loop variable doesn't leak")
 
 for leaky in range(3):
@@ -85,6 +100,9 @@ demo("leaky")                        # a for statement leaves its variable behin
 demo("[tidy for tidy in range(3)]")
 demo("tidy")                         # a comprehension doesn't -> NameError
 
+# ===========================================================================
+# 6. When NOT to use a comprehension
+# ===========================================================================
 section("6. When NOT to use a comprehension")
 
 # 1. For side effects. This builds a useless list of Nones:
@@ -103,8 +121,14 @@ demo("{k: [] for k in hosts}")       # fresh list per key (vs dict.fromkeys)
 note("Rules: one transform + one filter = comprehension. Anything that",
      "needs a comment to explain = loop. Nesting deeper than two = loop.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_squares_of_evens(nums: list) -> list:
     """Squares of the even numbers only, in order, as one list comprehension.
@@ -138,6 +162,9 @@ def ex_pairs_summing_to(nums: list, target: int) -> set:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("squares_of_evens", ex_squares_of_evens, [4, 16], [1, 2, 3, 4])
 check("squares_of_evens empty", ex_squares_of_evens, [], [])

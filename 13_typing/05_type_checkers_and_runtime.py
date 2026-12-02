@@ -19,6 +19,9 @@ from typing import TYPE_CHECKING, cast, get_type_hints, reveal_type
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. What a type checker does
+# ===========================================================================
 section("1. What a type checker does")
 
 # This function has a bug a checker finds and the interpreter does not:
@@ -37,6 +40,9 @@ note("Nothing is installed by these lessons. If you want a checker:",
 demo("shutil.which('mypy') is not None")      # is one on PATH right now?
 demo("shutil.which('pyright') is not None")
 
+# ===========================================================================
+# 2. Reading hints back: __annotations__ vs get_type_hints
+# ===========================================================================
 section("2. Reading hints back: __annotations__ vs get_type_hints")
 
 class Host:
@@ -66,6 +72,9 @@ demo("inspect.get_annotations(clone)")
 note("Rule: for tooling use get_type_hints() (or inspect.get_annotations with",
      "eval_str=True). Only touch __annotations__ directly if you want strings.")
 
+# ===========================================================================
+# 3. cast: tell the checker, change nothing
+# ===========================================================================
 section("3. cast: tell the checker, change nothing")
 
 # cast(T, value) returns value unchanged. It exists only to override what
@@ -77,6 +86,9 @@ demo("cast(list[str], None)")
 note("Use cast when YOU know more than the checker (after a validation it",
      "can't follow). If you find yourself casting a lot, fix the types instead.")
 
+# ===========================================================================
+# 4. TYPE_CHECKING and reveal_type
+# ===========================================================================
 section("4. TYPE_CHECKING and reveal_type")
 
 # TYPE_CHECKING is False at runtime and True inside a checker. Use it to
@@ -96,6 +108,9 @@ with redirect_stderr(sys.stdout):          # only so the message lands in order 
     value = reveal_type(port_of({"port": 22}))
 demo("value")
 
+# ===========================================================================
+# 5. Gradual typing: a strategy, and common false positives
+# ===========================================================================
 section("5. Gradual typing: a strategy, and common false positives")
 
 note("Strategy: 1) hint new code and public signatures first;",
@@ -121,6 +136,9 @@ false_positives()
 note("Also: list[bool] passed to list[int] (invariance, lesson 02); and",
      "optional attributes set in __init__ as None then assigned later.")
 
+# ===========================================================================
+# 6. dataclass + typing: annotations become fields
+# ===========================================================================
 section("6. dataclass + typing: annotations become fields")
 
 # dataclass reads the class annotations to create fields, so the hints do
@@ -139,8 +157,14 @@ demo("Reading('nas', 'hot')")              # no enforcement -- a checker would c
 note("Tip: frozen=True + slots=True gives you immutable, memory-light records",
      "whose typed fields a checker can verify at every construction site.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_resolve_hints(fn) -> dict:
     """
@@ -179,6 +203,9 @@ def ex_checker_command(tool: str, path: str) -> list[str]:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _f(a, b: int, c, *, d: str = "x"):
     return a

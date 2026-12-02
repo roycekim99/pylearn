@@ -17,12 +17,18 @@ from pathlib import Path
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Why not print()?
+# ===========================================================================
 section("1. Why not print()?")
 
 note("print() cannot be: switched off per module, filtered by severity,",
      "timestamped for free, or sent to a file AND the terminal at once.",
      "logging does all of that with one call to basicConfig().")
 
+# ===========================================================================
+# 2. basicConfig, levels and format
+# ===========================================================================
 section("2. basicConfig, levels and format")
 
 # basicConfig configures the ROOT logger once; later calls are ignored unless
@@ -46,6 +52,9 @@ demo("log.isEnabledFor(logging.DEBUG)")
 demo("logging.getLevelName(30)")
 demo("log.getEffectiveLevel()")         # inherited from root: 20
 
+# ===========================================================================
+# 3. One logger per module: getLogger(__name__)
+# ===========================================================================
 section("3. One logger per module: getLogger(__name__)")
 
 # Logger names form a dotted tree. 'app.net' is a child of 'app', which is a
@@ -63,6 +72,9 @@ app.setLevel(logging.NOTSET)            # back to inheriting
 note("In a real module write: log = logging.getLogger(__name__) at the top.",
      "Libraries log; only the application configures handlers.")
 
+# ===========================================================================
+# 4. Handlers: the same record to a file
+# ===========================================================================
 section("4. Handlers: the same record to a file")
 
 # A logger can have many handlers; each can have its own level and format.
@@ -83,6 +95,9 @@ demo("logfile.exists()")
 note("Other handlers: RotatingFileHandler, TimedRotatingFileHandler,",
      "SysLogHandler, SMTPHandler, QueueHandler (for threads), NullHandler.")
 
+# ===========================================================================
+# 5. Logging exceptions
+# ===========================================================================
 section("5. Logging exceptions")
 
 # Inside an except block, log.exception() = log.error(..., exc_info=True):
@@ -97,6 +112,9 @@ except ZeroDivisionError:
     log.warning("division trouble", exc_info=True)   # any level can carry exc_info
 note("Those tracebacks were PRINTED BY LOGGING on purpose; the lesson didn't crash.")
 
+# ===========================================================================
+# 6. Lazy %-formatting of arguments
+# ===========================================================================
 section("6. Lazy %-formatting of arguments")
 
 # Pass arguments separately: logging formats them ONLY if the record is emitted.
@@ -118,8 +136,14 @@ note("Bonus: with %-args, tools like Sentry group identical messages together.",
 
 logging.getLogger().handlers.clear()   # tidy up so the exercises start neutral
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_level_name(level: int) -> str:
     """
@@ -140,7 +164,8 @@ def ex_make_logger(name: str, level: int) -> logging.Logger:
 
 def ex_log_to_string(messages: list) -> str:
     """
-    Create a fresh logger (any unique name, level INFO, propagate False) with
+    Create a fresh logger (any unique name, e.g. f'ex{id(messages)}', so
+    repeated calls don't pile handlers onto one logger; level INFO, propagate False) with
     a StreamHandler writing to an io.StringIO using format
     '%(levelname)s:%(message)s'. Emit each (level_name, text) pair via
     logger.log(...), then return the captured text.
@@ -160,6 +185,9 @@ def ex_log_exception(fn) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("level_name INFO", ex_level_name, "INFO", 20)
 check("level_name custom", ex_level_name, "Level 25", 25)

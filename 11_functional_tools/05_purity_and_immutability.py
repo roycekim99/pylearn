@@ -16,6 +16,9 @@ from types import MappingProxyType
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Pure vs impure
+# ===========================================================================
 section("1. Pure vs impure")
 
 # IMPURE: mutates its argument. The caller's list changes behind their back,
@@ -35,6 +38,9 @@ demo("add_tag(mine, 'jetson')")
 demo("mine")                               # unchanged
 demo("add_tag(mine, 'x') == add_tag(mine, 'x')")
 
+# ===========================================================================
+# 2. Hidden side effects make tests flaky
+# ===========================================================================
 section("2. Hidden side effects make tests flaky")
 
 import random
@@ -60,6 +66,9 @@ def stamp_pure(now=None):
 demo("stamp_pure(now=1700000000)")          # deterministic -> easy to test
 note("Keep I/O, clocks and randomness at the edges; pass results inward.")
 
+# ===========================================================================
+# 3. Immutable containers
+# ===========================================================================
 section("3. Immutable containers")
 
 # tuple: an immutable sequence. frozenset: an immutable set (so it can be a
@@ -86,6 +95,9 @@ demo("frozen['port']")
 note("MappingProxyType is how class.__dict__ is exposed. To get a truly",
      "frozen snapshot: MappingProxyType(dict(config)) -- copy, then wrap.")
 
+# ===========================================================================
+# 4. Copying vs sharing
+# ===========================================================================
 section("4. Copying vs sharing")
 
 # 'Immutable' tuple containing a mutable list: the tuple can't rebind its
@@ -104,6 +116,9 @@ demo("shallow['nas']")                      # saw the change: shared inner list
 demo("deep['nas']")                         # independent
 demo("shallow['nas'] is inventory['nas']")
 
+# ===========================================================================
+# 5. Functional pipelines with generators
+# ===========================================================================
 section("5. Functional pipelines with generators")
 
 # Pure stages, chained lazily. Nothing runs until something consumes the
@@ -129,6 +144,9 @@ demo("sum(temps(parse(lines))) / sum(1 for _ in parse(lines))")
 note("Compare with a loop that mutates `total` and `count` -- the pipeline",
      "version has no state to get wrong and each piece has one job.")
 
+# ===========================================================================
+# 6. Python is not a pure functional language. That's fine.
+# ===========================================================================
 section("6. Python is not a pure functional language. That's fine.")
 
 note("No tail-call optimisation: deep recursion hits RecursionError (~1000).",
@@ -141,8 +159,14 @@ note("No tail-call optimisation: deep recursion hits RecursionError (~1000).",
 demo("(lambda: (x := 1))()")                # even lambda allows a walrus (3.8+)...
 demo("sum(range(10**6))")                   # ...but a C-speed builtin beats recursion
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_with_tag(tags: tuple, tag: str) -> tuple:
     """
@@ -182,6 +206,9 @@ def ex_deep_freeze(obj):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("with_tag appends", ex_with_tag, ("a", "b", "c"), ("a", "b"), "c")
 check("with_tag no duplicate", ex_with_tag, ("a", "b"), ("a", "b"), "a")

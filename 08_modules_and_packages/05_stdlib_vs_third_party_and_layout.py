@@ -28,6 +28,9 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # the cache off for this process is the honest fix (equivalent to `python -B`).
 sys.dont_write_bytecode = True
 
+# ===========================================================================
+# 1. Where does a module come from?
+# ===========================================================================
 section("1. Where does a module come from?")
 
 import json, tempfile as tf  # noqa: E401
@@ -52,6 +55,9 @@ demo("out.stdout.strip().endswith('json/__init__.py')")
 note("Also useful:  python -m site   (prints sys.path and site-packages dirs)",
      "              python -X importtime -c 'import x'   (who is slow to import)")
 
+# ===========================================================================
+# 2. Project layout: flat vs src
+# ===========================================================================
 section("2. Project layout: flat vs src")
 
 note("FLAT layout                 SRC layout (recommended for anything you install)",
@@ -70,6 +76,9 @@ note("Why src/: with the flat layout, running tests from the repo root puts",
      "exercise exactly what a user would get. Tests live in tests/, named",
      "test_*.py, run with `python -m pytest` (Chapter 15).")
 
+# ===========================================================================
+# 3. __init__.py re-exports: the public face of a package
+# ===========================================================================
 section("3. __init__.py re-exports: the public face of a package")
 
 root = Path(tempfile.mkdtemp(prefix="pylearn_layout_"))
@@ -90,6 +99,9 @@ demo("labmon.__all__")
 note("Keep __init__.py small: re-exports, __version__, maybe a docstring.",
      "Heavy work there slows down EVERY import of any submodule.")
 
+# ===========================================================================
+# 4. Lazy imports: import inside the function
+# ===========================================================================
 section("4. Lazy imports: import inside the function")
 
 # A top-level import runs at startup whether or not the feature is used.
@@ -113,6 +125,9 @@ note("Use lazy imports for heavy optional deps (numpy, matplotlib), CLI",
      "subcommands, and to break import cycles. Don't use them to hide",
      "missing dependencies: fail early at startup when the dep is required.")
 
+# ===========================================================================
+# 5. Dynamic imports and the reload trap
+# ===========================================================================
 section("5. Dynamic imports and the reload trap")
 
 # importlib.import_module takes a STRING: plugin tables, config-driven backends.
@@ -145,12 +160,18 @@ for name in ("labmon", "labmon._core", "live"):
 sys.path.remove(str(root))
 shutil.rmtree(root)
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
 EX_DIR = Path(tempfile.mkdtemp(prefix="pylearn_layout_ex_"))
 atexit.register(shutil.rmtree, EX_DIR, ignore_errors=True)
 sys.path.insert(0, str(EX_DIR))
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_origin(name: str) -> str:
     """
@@ -185,6 +206,9 @@ def ex_fresh_value(mod_name: str, source: str) -> object:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("origin builtin", ex_origin, "builtin", "sys")
 check("origin stdlib", ex_origin, "stdlib", "json")

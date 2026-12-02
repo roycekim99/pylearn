@@ -19,6 +19,9 @@ from contextlib import redirect_stderr, redirect_stdout
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. sys.argv: the command line as a list of strings
+# ===========================================================================
 section("1. sys.argv: the command line as a list of strings")
 
 demo("sys.argv[0].rsplit('/', 1)[-1]")     # argv[0] is the script path
@@ -42,6 +45,9 @@ def parse(argv):
 demo("parse(['-v', '--host', 'nas', 'a.log', 'b.log'])")
 demo("parse([])")
 
+# ===========================================================================
+# 2. stdout is for data, stderr is for humans
+# ===========================================================================
 section("2. stdout is for data, stderr is for humans")
 
 # Both are file objects. print() writes to sys.stdout unless told otherwise.
@@ -61,6 +67,9 @@ note("stdout is line-buffered on a terminal but BLOCK-buffered into a pipe or",
      "file. Without flush=True a crashed script can lose its last prints.",
      "`python3 -u` or PYTHONUNBUFFERED=1 disables buffering globally.")
 
+# ===========================================================================
+# 3. stdin: read it only when something is piped in
+# ===========================================================================
 section("3. stdin: read it only when something is piped in")
 
 # sys.stdin is a text file object. When you run `cat hosts.txt | python3 x.py`
@@ -76,6 +85,9 @@ else:
 note("Idiom:  for line in sys.stdin:  — streams line by line like any file.",
      "Idiom:  sys.stdin.buffer.read()  — raw bytes instead of decoded text.")
 
+# ===========================================================================
+# 4. input() that cannot hang
+# ===========================================================================
 section("4. input() that cannot hang")
 
 # input() reads one line from stdin. On /dev/null it raises EOFError at once;
@@ -94,6 +106,9 @@ demo("ask('host? ', 'nas')")
 note("Set PYLEARN_ASK=1 when running this file by hand to actually be asked.",
      "input() returns a str; convert and validate it yourself.")
 
+# ===========================================================================
+# 5. Capturing output: redirect_stdout and StringIO
+# ===========================================================================
 section("5. Capturing output: redirect_stdout and StringIO")
 
 buf = io.StringIO()                             # an in-memory text file
@@ -109,6 +124,9 @@ demo("err.getvalue()")
 note("Tests use this to assert on what a CLI prints (chapter 15).",
      "It only redirects Python-level sys.stdout, not child processes.")
 
+# ===========================================================================
+# 6. Exit codes: how the shell knows you failed
+# ===========================================================================
 section("6. Exit codes: how the shell knows you failed")
 
 # sys.exit(n) raises SystemExit; the interpreter exits with status n.
@@ -131,6 +149,9 @@ note("Convention: 0 success, 1 generic failure, 2 bad usage (argparse uses it),"
      "64-78 are the BSD sysexits (EX_USAGE=64, EX_NOINPUT=66, EX_CONFIG=78).",
      "In a shell: `python3 x.py; echo $?` shows the code.")
 
+# ===========================================================================
+# 7. The shape of a real script
+# ===========================================================================
 section("7. The shape of a real script")
 
 note("def main(argv: list[str]) -> int:",
@@ -144,8 +165,14 @@ note("def main(argv: list[str]) -> int:",
      "main() takes argv as a parameter so tests can call main(['--host', 'nas'])",
      "without touching the real command line. Chapter 08 covers __main__.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_parse_args(argv: list) -> dict:
     """
@@ -182,6 +209,9 @@ def ex_warn(msg: str) -> None:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("parse_args", ex_parse_args, {"host": "nas", "verbose": True, "files": ["a.log"]},
       ["--host", "nas", "-v", "a.log"])

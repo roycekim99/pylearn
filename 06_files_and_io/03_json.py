@@ -21,6 +21,9 @@ from pathlib import Path
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. dumps and loads: Python <-> text
+# ===========================================================================
 section("1. dumps and loads: Python <-> text")
 
 host = {"name": "nas", "ip": "10.47.1.5", "up": True, "load": 0.42, "tags": ["nfs", "vault"], "gpu": None}
@@ -32,6 +35,9 @@ demo("json.loads('[1, 2.5, \"x\", null, true]')")
 note("Mapping: dict<->object, list/tuple->array, str<->string, int/float<->number,",
      "True/False<->true/false, None<->null. Everything else needs help (section 4).")
 
+# ===========================================================================
+# 2. Pretty printing and compact output
+# ===========================================================================
 section("2. Pretty printing and compact output")
 
 print(json.dumps(host, indent=2))             # human-friendly; what you write to config files
@@ -42,6 +48,9 @@ demo("json.dumps({'city': 'Zürich', 'k': '日本'}, ensure_ascii=False)") # kee
 note("ensure_ascii=False + encoding='utf-8' on the file is the modern combo.",
      "The escaped form is still valid JSON — just harder to read in an editor.")
 
+# ===========================================================================
+# 3. dump and load: files
+# ===========================================================================
 section("3. dump and load: files")
 
 tmp = Path(tempfile.mkdtemp(prefix="pylearn_"))
@@ -56,6 +65,9 @@ demo("hosts[0]['tags']")
 demo("json.loads(path.read_text(encoding='utf-8'))[0]['name']")
 note("dump/load = file object. dumps/loads = string. The s is for 'string'.")
 
+# ===========================================================================
+# 4. What JSON cannot represent
+# ===========================================================================
 section("4. What JSON cannot represent")
 
 demo("json.loads(json.dumps((1, 2)))")            # tuple goes in, LIST comes out
@@ -69,6 +81,9 @@ demo("json.dumps({'a': 1, 'a': 2})")              # duplicate keys: Python alrea
 note("JSON has no comments, no trailing commas, no single quotes, no tuples,",
      "no dates, no sets, no bytes, no int keys. Design your data around that.")
 
+# ===========================================================================
+# 5. default= on the way out, object_hook on the way back
+# ===========================================================================
 section("5. default= on the way out, object_hook on the way back")
 
 @dataclass
@@ -106,6 +121,9 @@ demo("Reading(**back) == r")
 note("default= makes dumping work; the shape you get back is still plain dicts.",
      "Reconstructing objects is YOUR code (object_hook or a from_dict method).")
 
+# ===========================================================================
+# 6. Reading errors: JSONDecodeError tells you where
+# ===========================================================================
 section("6. Reading errors: JSONDecodeError tells you where")
 
 demo("json.loads(\"{'name': 'nas'}\")")           # single quotes: invalid
@@ -117,6 +135,9 @@ except json.JSONDecodeError as e:
     demo("e.msg, e.lineno, e.colno, e.pos")        # exact position of the problem
 demo("issubclass(json.JSONDecodeError, ValueError)")   # so `except ValueError` also works
 
+# ===========================================================================
+# 7. Navigating nested JSON safely
+# ===========================================================================
 section("7. Navigating nested JSON safely")
 
 payload = json.loads("""
@@ -138,9 +159,14 @@ def _with_dir(fn):
     finally:
         shutil.rmtree(d)
 
-
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_pretty(obj) -> str:
     """
@@ -184,6 +210,9 @@ def ex_safe_loads(text: str, fallback):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("pretty", ex_pretty, '{\n  "a": [\n    1,\n    2\n  ],\n  "b": 1\n}', {"b": 1, "a": [1, 2]})
 check("pretty: empty", ex_pretty, "{}", {})

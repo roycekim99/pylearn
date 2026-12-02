@@ -11,6 +11,9 @@ pays off every day.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. for walks a collection
+# ===========================================================================
 section("1. for walks a collection")
 
 # No index, no counter. The loop variable is bound to each item in turn.
@@ -31,6 +34,9 @@ for name, load in loads.items():          # this is tuple *unpacking* per item
     print(f"  {name:<8} load {load}")
 demo("list(loads.values())")
 
+# ===========================================================================
+# 2. range
+# ===========================================================================
 section("2. range")
 
 # range(stop) / range(start, stop) / range(start, stop, step). The stop is
@@ -47,6 +53,9 @@ for i in range(3):
 for i in range(len(playlist)):
     pass                                      # (don't do this)
 
+# ===========================================================================
+# 3. enumerate and zip
+# ===========================================================================
 section("3. enumerate and zip")
 
 # enumerate gives (index, item) pairs. `start=` sets the first index.
@@ -62,6 +71,9 @@ demo("len(list(zip(names, ips)))")            # hp2 silently dropped!
 demo("list(zip(names, ips, strict=True))")    # 3.10+: raise instead of drop
 demo("dict(zip(names, ips))")                 # the classic way to build a dict
 
+# ===========================================================================
+# 4. reversed and sorted
+# ===========================================================================
 section("4. reversed and sorted")
 
 demo("list(reversed(playlist))")
@@ -71,6 +83,9 @@ demo("sorted(loads, key=loads.get, reverse=True)")   # keys ordered by value
 for name in sorted(loads, key=loads.get, reverse=True):
     print(f"  {name} ({loads[name]})")
 
+# ===========================================================================
+# 5. Nested loops
+# ===========================================================================
 section("5. Nested loops")
 
 # The inner loop runs completely for every single pass of the outer loop.
@@ -84,6 +99,9 @@ for row in range(1, 4):
 # function and `return`, or use a flag (lesson 05 shows nicer options).
 note("itertools.product(a, b) flattens two nested loops into one — chapter 14.")
 
+# ===========================================================================
+# 6. for ... else
+# ===========================================================================
 section("6. for ... else")
 
 # Same rule as while: `else` runs if the loop was NOT ended by `break`.
@@ -98,6 +116,9 @@ def is_prime(n):
 
 demo("[n for n in range(20) if is_prime(n)]")
 
+# ===========================================================================
+# 7. Don't modify a list while iterating it
+# ===========================================================================
 section("7. Don't modify a list while iterating it")
 
 # Removing items shifts everything left, so the loop skips the next one.
@@ -109,8 +130,14 @@ demo("readings")                   # -3 survived! It was skipped.
 note("Build a NEW list instead: [r for r in readings if r >= 0]",
      "or iterate over a copy: for r in readings[:]")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_total_load(loads: dict) -> float:
     """Sum all the values of a dict with a for loop. ex_total_load({'a': 1.5,
@@ -153,6 +180,9 @@ def ex_transpose(grid: list) -> list:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("total_load", ex_total_load, 3.5, {"a": 1.5, "b": 2.0})
 check("total_load empty", ex_total_load, 0, {})

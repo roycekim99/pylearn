@@ -18,6 +18,9 @@ import sys
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. numpy / pandas / polars: vectorise instead of loop
+# ===========================================================================
 section("1. numpy / pandas / polars: vectorise instead of loop")
 
 for name in ("numpy", "pandas", "polars"):
@@ -37,6 +40,9 @@ temps_c = [20.0 + (i % 50) / 10 for i in range(100_000)]
 temps_f = [c * 9 / 5 + 32 for c in temps_c]           # numpy: temps_c * 9 / 5 + 32
 demo("temps_f[:3]")
 
+# ===========================================================================
+# 2. ctypes: call C from the stdlib, no compiler needed
+# ===========================================================================
 section("2. ctypes: call C from the stdlib, no compiler needed")
 
 # libc is already loaded in every process. ctypes can reach its functions.
@@ -57,6 +63,9 @@ note("ctypes is for calling EXISTING shared libraries (.so/.dylib/.dll):",
      "itself, and every wrong argtype is a potential crash, not an exception.",
      "cffi (third party) is the friendlier cousin.")
 
+# ===========================================================================
+# 3. multiprocessing: CPU-bound work across cores
+# ===========================================================================
 section("3. multiprocessing: CPU-bound work across cores")
 
 demo("os.cpu_count()")
@@ -76,6 +85,9 @@ print("""  from concurrent.futures import ProcessPoolExecutor
       with ProcessPoolExecutor() as pool:
           results = list(pool.map(cpu_heavy, chunks))""")
 
+# ===========================================================================
+# 4. Compile it: Cython, mypyc, Rust + PyO3
+# ===========================================================================
 section("4. Compile it: Cython, mypyc, Rust + PyO3")
 
 note("Cython: Python-superset -> C. Add `cdef int i` type declarations to",
@@ -89,6 +101,9 @@ note("Cython: Python-superset -> C. Add `cdef int i` type declarations to",
      "numba: a JIT for numeric functions (@njit); shines with numpy arrays.",
      "All of them: keep the Python API, replace the INSIDE of the hot path.")
 
+# ===========================================================================
+# 5. The rule: measure, then optimise the hot 3%
+# ===========================================================================
 section("5. The rule: measure, then optimise the hot 3%")
 
 note("Knuth: 'premature optimization is the root of all evil (or at least",
@@ -115,8 +130,14 @@ demo("covered")
 note("Two functions out of seven cover 83% of the time. Optimising `banner`",
      "cannot gain more than 1% no matter how brilliantly you do it.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_c_strlen(data: bytes) -> int:
     """
@@ -152,6 +173,9 @@ def ex_choose_tool(workload: str) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("c_strlen", ex_c_strlen, 7, b"homelab")
 check("c_strlen: stops at NUL", ex_c_strlen, 2, b"ab\x00cd")

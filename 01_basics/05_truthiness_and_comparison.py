@@ -9,6 +9,9 @@ operands rather than True/False — which powers several common idioms.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Truthy and falsy
+# ===========================================================================
 section("1. Truthy and falsy")
 
 # bool(x) is what `if x:` really evaluates. The falsy values are few:
@@ -24,6 +27,9 @@ hosts = []
 if not hosts:                          # idiomatic emptiness check, not len(hosts) == 0
     print("  no hosts configured")
 
+# ===========================================================================
+# 2. Comparison operators
+# ===========================================================================
 section("2. Comparison operators")
 
 demo("3 < 5, 3 <= 3, 3 == 3.0, 3 != '3'")
@@ -38,6 +44,9 @@ temp = 42
 demo("0 <= temp < 100")               # same as (0 <= temp) and (temp < 100)
 demo("1 < 2 < 3 > 2")                 # legal, if odd
 
+# ===========================================================================
+# 3. == versus is
+# ===========================================================================
 section("3. == versus is")
 
 # == asks "equal VALUE?" (calls __eq__). `is` asks "same OBJECT?" (identity).
@@ -59,6 +68,9 @@ demo("x == y")
 note("`x is y` for larger ints is implementation-defined. Never rely on it;",
      "Python even emits a SyntaxWarning if you write `x is 1000` literally.")
 
+# ===========================================================================
+# 4. and / or / not return OPERANDS, and short-circuit
+# ===========================================================================
 section("4. and / or / not return OPERANDS, and short-circuit")
 
 # `a or b`  -> a if a is truthy, else b.   (stops as soon as the answer is known)
@@ -82,6 +94,9 @@ demo("name")
 note("Careful: `x or default` also replaces 0, '', [] — maybe you wanted",
      "`x if x is not None else default`. Choose on purpose.")
 
+# ===========================================================================
+# 5. Conditional expression (ternary)
+# ===========================================================================
 section("5. Conditional expression (ternary)")
 
 uptime = 99.95
@@ -89,6 +104,9 @@ label = "healthy" if uptime > 99.9 else "degraded"
 demo("label")
 demo("'even' if 7 % 2 == 0 else 'odd'")
 
+# ===========================================================================
+# 6. Comparing floats and None
+# ===========================================================================
 section("6. Comparing floats and None")
 
 demo("0.1 + 0.2 == 0.3")
@@ -97,8 +115,14 @@ demo("math.isclose(0.1 + 0.2, 0.3)")
 demo("None == 0, None == '', None == False")   # None equals only None
 demo("None < 1")                                # ordering None: TypeError
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_truthy_count(values: list) -> int:
     """Return how many items in values are truthy. ex_truthy_count([0, 1, '', 'a', None, []]) -> 2"""
@@ -127,6 +151,9 @@ def ex_coalesce(value, default):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("truthy_count", ex_truthy_count, 2, [0, 1, "", "a", None, []])
 check("truthy_count all falsy", ex_truthy_count, 0, [0, "", None])

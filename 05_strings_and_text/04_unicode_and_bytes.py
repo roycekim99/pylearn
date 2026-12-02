@@ -18,6 +18,9 @@ from pathlib import Path
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. A str is code points; len counts code points, not glyphs
+# ===========================================================================
 section("1. A str is code points; len counts code points, not glyphs")
 
 demo("ord('A'), ord('é'), ord('€')")     # ord: character -> code point (an int)
@@ -36,6 +39,9 @@ note("What a human calls 'one character' (a grapheme cluster) can be several",
 demo("unicodedata.name('é')")
 demo("unicodedata.category('é'), unicodedata.category('\\u0301')")   # Ll letter, Mn mark
 
+# ===========================================================================
+# 2. bytes: integers 0-255, immutable; bytearray is the mutable twin
+# ===========================================================================
 section("2. bytes: integers 0-255, immutable; bytearray is the mutable twin")
 
 b = b"nas\n"
@@ -58,6 +64,9 @@ ba.extend(b"-01")
 demo("ba, bytes(ba)")
 demo("bytes.fromhex('6e 61 73'), b'nas'.hex(), b'nas'.hex(':')")
 
+# ===========================================================================
+# 3. encode and decode: the bridge, and why UTF-8
+# ===========================================================================
 section("3. encode and decode: the bridge, and why UTF-8")
 
 s = "café €5"
@@ -75,6 +84,9 @@ raw = "café".encode("utf-8")
 demo("raw.decode('latin-1')")
 demo("raw.decode('ascii')")      # UnicodeDecodeError: byte 0xc3 in position 3
 
+# ===========================================================================
+# 4. errors= handlers: decide what happens to bad bytes
+# ===========================================================================
 section("4. errors= handlers: decide what happens to bad bytes")
 
 bad = b"caf\xe9 au lait"         # latin-1 é where UTF-8 was promised
@@ -87,6 +99,9 @@ demo("'日本'.encode('ascii', errors='namereplace')")
 note("errors='surrogateescape' round-trips undecodable bytes losslessly; it is",
      "what Python uses for filenames and sys.argv on POSIX systems.")
 
+# ===========================================================================
+# 5. Normalization: make 'equal-looking' text compare equal
+# ===========================================================================
 section("5. Normalization: make 'equal-looking' text compare equal")
 
 a, b2 = "café", "café"
@@ -101,6 +116,9 @@ note("For case-insensitive, accent-tolerant comparison of user input:",
 decomposed = unicodedata.normalize("NFD", "crème brûlée")
 demo("''.join(c for c in decomposed if unicodedata.category(c) != 'Mn')")
 
+# ===========================================================================
+# 6. Files: text mode needs an encoding; binary mode gives you bytes
+# ===========================================================================
 section("6. Files: text mode needs an encoding; binary mode gives you bytes")
 
 # open() in text mode decodes for you, using locale.getencoding() unless you
@@ -122,8 +140,14 @@ with tempfile.TemporaryDirectory() as tmp:
 note("Rule of thumb: bytes at the edges (files, sockets, subprocess), str",
      "inside your program. Decode as early and encode as late as possible.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_utf8_size(s: str) -> int:
     """
@@ -169,6 +193,9 @@ def ex_strip_accents(s: str) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("utf8_size", ex_utf8_size, 6, "héllo")
 check("utf8_size: empty", ex_utf8_size, 0, "")

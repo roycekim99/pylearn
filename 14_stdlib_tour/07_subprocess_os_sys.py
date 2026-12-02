@@ -18,6 +18,9 @@ import sys
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. subprocess.run with a LIST of arguments
+# ===========================================================================
 section("1. subprocess.run with a LIST of arguments")
 
 # We run a child *Python* so this lesson works on every OS. sys.executable is
@@ -34,6 +37,9 @@ subprocess.run([PY, "-c", "print('  (this line came from a child process)')"])
 # Feed stdin with input=:
 demo("subprocess.run([PY, '-c', 'print(input().upper())'], input='nas', capture_output=True, text=True).stdout")
 
+# ===========================================================================
+# 2. Exit codes, check=, timeout=
+# ===========================================================================
 section("2. Exit codes, check=, timeout=")
 
 failing = subprocess.run([PY, "-c", "import sys; sys.exit(3)"])
@@ -43,6 +49,9 @@ demo("subprocess.run([PY, '-c', 'import time; time.sleep(5)'], timeout=0.3)")  #
 note("Always pass check=True unless you inspect returncode yourself.",
      "Always pass a timeout for anything that talks to a network or a disk.")
 
+# ===========================================================================
+# 3. shell=True is a loaded gun
+# ===========================================================================
 section("3. shell=True is a loaded gun")
 
 # With a list, each element is ONE argument, no matter what characters it has.
@@ -56,6 +65,9 @@ note("The second call executed the attacker's 'echo INJECTED'. With rm -rf",
 import shlex
 demo("shlex.split('ssh -p 2222 royce@nas \"ls -la\"')")   # the reverse: string -> safe list
 
+# ===========================================================================
+# 4. os: environment and directories
+# ===========================================================================
 section("4. os: environment and directories")
 
 demo("os.environ.get('HOME') is not None")
@@ -71,6 +83,9 @@ demo("os.name")                         # 'posix' or 'nt' — coarse; prefer sys
 demo("os.sep, os.pathsep, os.linesep")
 note("For paths use pathlib (Chapter 06). os.path is the older function-based API.")
 
+# ===========================================================================
+# 5. sys: facts about this interpreter
+# ===========================================================================
 section("5. sys: facts about this interpreter")
 
 demo("sys.platform")                    # 'darwin', 'linux', 'win32'
@@ -84,6 +99,9 @@ demo("sys.maxsize > 2**32")             # 64-bit build?
 demo("sys.stdout.isatty()")             # False when piped/redirected
 note("sys.exit(n) raises SystemExit(n); it's how a script sets its exit code.")
 
+# ===========================================================================
+# 6. shutil.which and platform
+# ===========================================================================
 section("6. shutil.which and platform")
 
 demo("shutil.which('python3') is not None")
@@ -95,8 +113,14 @@ demo("platform.python_version()")
 demo("platform.python_implementation()")
 note("shutil also has copy/copytree/rmtree/move/disk_usage/get_terminal_size.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_python_says(text: str) -> str:
     """
@@ -138,6 +162,9 @@ def ex_version_at_least(major: int, minor: int) -> bool:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("python_says", ex_python_says, "hello world", "hello world")
 check("python_says with quotes", ex_python_says, "it's \"quoted\"", "it's \"quoted\"")

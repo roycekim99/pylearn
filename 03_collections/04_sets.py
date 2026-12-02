@@ -12,6 +12,9 @@ import time
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Creating sets and deduplicating
+# ===========================================================================
 section("1. Creating sets and deduplicating")
 
 demo("{3, 1, 2, 3, 1}")              # duplicates vanish
@@ -32,6 +35,9 @@ hosts = ["nas", "raspi", "nas", "hp2", "raspi"]
 demo("list(set(hosts))")             # order lost (may even look right by luck)
 demo("list(dict.fromkeys(hosts))")   # order kept
 
+# ===========================================================================
+# 2. Membership is the point
+# ===========================================================================
 section("2. Membership is the point")
 
 # `in` on a list scans every item. `in` on a set hashes the item and looks
@@ -52,6 +58,9 @@ print(f"  20 lookups: list {list_time * 1000:.1f} ms, set {set_time * 1000:.3f} 
 note("The gap grows with size. Checking many items against a big list is",
      "the #1 accidental O(n^2) in beginner code — convert to a set first.")
 
+# ===========================================================================
+# 3. Set algebra
+# ===========================================================================
 section("3. Set algebra")
 
 lan = {"nas", "raspi", "hp2", "jetson"}
@@ -66,6 +75,9 @@ demo("lan.intersection(['nas', 'x'])")   # ... and accept ANY iterable
 demo("lan & ['nas', 'x']")           # operators require both sides to be sets
 note("Operators: readable, strict. Methods: accept lists/tuples/generators.")
 
+# ===========================================================================
+# 4. Subset, superset, disjoint
+# ===========================================================================
 section("4. Subset, superset, disjoint")
 
 core = {"nas", "jetson"}
@@ -76,6 +88,9 @@ demo("core.issubset(lan)")
 demo("lan.isdisjoint({'pve', 'kvm'})")   # no elements in common
 demo("{1, 2} == {2, 1}")             # equality ignores order
 
+# ===========================================================================
+# 5. Mutating a set
+# ===========================================================================
 section("5. Mutating a set")
 
 s = {"nas"}
@@ -90,6 +105,9 @@ demo("s.pop() in s")                 # pop removes an ARBITRARY element
 s -= {"a", "b"}                      # in-place difference (also |=, &=, ^=)
 demo("sorted(s)")
 
+# ===========================================================================
+# 6. What can go in a set: hashable things only
+# ===========================================================================
 section("6. What can go in a set: hashable things only")
 
 demo("{(0, 0), (0, 1), (0, 0)}")     # tuples: fine
@@ -101,6 +119,9 @@ demo("fs | {'pve'}")                 # all the read-only operations work
 demo("fs.add('pve')")                # but no mutation: AttributeError
 note("frozenset = immutable set. Use it for dict keys and set members.")
 
+# ===========================================================================
+# 7. Common bugs
+# ===========================================================================
 section("7. Common bugs")
 
 # 1. {} is a dict. 2. Order isn't stable across runs for strings.
@@ -113,8 +134,14 @@ demo("grow_while_iterating({1, 2})")  # RuntimeError
 demo("set('nas')")                   # characters, not the word
 demo("{'nas'}")                      # what you meant
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_common(a: list, b: list) -> list:
     """Return the sorted list of items present in BOTH lists, no duplicates.
@@ -152,6 +179,9 @@ def ex_first_seen_dupe(items: list):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("common", ex_common, ["hp2", "nas"], ["nas", "hp2", "nas"], ["hp2", "pve", "nas"])
 check("common none", ex_common, [], ["a"], ["b"])

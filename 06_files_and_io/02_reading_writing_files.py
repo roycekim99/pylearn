@@ -20,6 +20,9 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 tmp = Path(tempfile.mkdtemp(prefix="pylearn_"))      # cleaned up at the end
 log = tmp / "butler.log"
 
+# ===========================================================================
+# 1. Modes, and why `with`
+# ===========================================================================
 section("1. Modes, and why `with`")
 
 note("mode   meaning                         if file exists   if missing",
@@ -39,6 +42,9 @@ demo("n")
 demo("f.closed")                    # the name f survives; the file is closed
 demo("f.write('late')")             # ValueError: I/O operation on closed file
 
+# ===========================================================================
+# 2. 'w' truncates — the one-character disaster
+# ===========================================================================
 section("2. 'w' truncates — the one-character disaster")
 
 demo("log.stat().st_size")
@@ -51,6 +57,9 @@ note("Opening with 'w' empties the file IMMEDIATELY, before you write.",
 log.write_text("boot ok\nnfs mounted\nbutler up\n", encoding="utf-8")
 demo("open(log, 'x')")              # FileExistsError protects you
 
+# ===========================================================================
+# 3. Three ways to read
+# ===========================================================================
 section("3. Three ways to read")
 
 with open(log, encoding="utf-8") as f:
@@ -71,6 +80,9 @@ with open(log, encoding="utf-8") as f:
     third = f.readline()                           # readline(): one line, or '' at EOF
 demo("len(first), len(second), third")
 
+# ===========================================================================
+# 4. Append, and print() straight into a file
+# ===========================================================================
 section("4. Append, and print() straight into a file")
 
 with open(log, "a", encoding="utf-8") as f:
@@ -79,6 +91,9 @@ with open(log, "a", encoding="utf-8") as f:
     f.writelines(["a\n", "b\n"])                   # writelines adds NOTHING between
 demo("log.read_text(encoding='utf-8').splitlines()[-4:]")
 
+# ===========================================================================
+# 5. Encoding and newline handling
+# ===========================================================================
 section("5. Encoding and newline handling")
 
 # Text mode does two translations: bytes<->str via encoding, and line
@@ -96,6 +111,9 @@ demo("win.read_text(encoding='ascii')")             # ascii is fine here...
 (tmp / "utf.txt").write_text("café\n", encoding="utf-8")
 demo("(tmp / 'utf.txt').read_text(encoding='ascii')")   # ...and here it is not
 
+# ===========================================================================
+# 6. Binary mode: bytes, seek and tell
+# ===========================================================================
 section("6. Binary mode: bytes, seek and tell")
 
 blob = tmp / "sensor.bin"
@@ -112,6 +130,9 @@ with open(blob, "rb") as f:
 note("In text mode seek() only accepts 0 or values from tell(); character",
      "boundaries in UTF-8 are not fixed-width. Byte arithmetic needs 'rb'.")
 
+# ===========================================================================
+# 7. Large files: stream, never slurp
+# ===========================================================================
 section("7. Large files: stream, never slurp")
 
 big = tmp / "big.log"
@@ -155,9 +176,14 @@ def _with_file(content, fn, *args, binary=False):
     finally:
         shutil.rmtree(d)
 
-
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_count_lines(path) -> int:
     """
@@ -194,6 +220,9 @@ def ex_copy_binary(src, dst, chunk_size: int = 4096) -> int:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("count_lines", lambda: _with_file("a\nb\nc\n", ex_count_lines), 3)
 check("count_lines: empty", lambda: _with_file("", ex_count_lines), 0)

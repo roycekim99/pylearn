@@ -19,6 +19,9 @@ from importlib import metadata
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Which Python am I, and where does it look?
+# ===========================================================================
 section("1. Which Python am I, and where does it look?")
 
 demo("sys.executable")              # the binary running right now
@@ -29,11 +32,14 @@ demo("sys.base_prefix")             # root of the interpreter it was created fro
 # official way to detect a venv from code.
 in_venv = sys.prefix != sys.base_prefix
 demo("in_venv")
-demo("os.environ.get('VIRTUAL_ENV')")   # set by `activate`; None if not activated
+demo("os.environ.get('VIRTUAL_ENV')")   # set by `activate`; usually None otherwise (pyenv shims may set it too)
 # Where would `pip install` put packages for THIS interpreter?
 demo("sysconfig.get_paths()['purelib'].rsplit('/', 3)[-3:]")
 demo("'site-packages' in ' '.join(sys.path)")
 
+# ===========================================================================
+# 2. What `python -m venv` actually makes
+# ===========================================================================
 section("2. What `python -m venv` actually makes")
 
 note("$ python3 -m venv .venv            # creates a folder, takes ~2 seconds",
@@ -52,6 +58,9 @@ note("Activate:   source .venv/bin/activate      (bash/zsh)",
      "Deactivate: deactivate",
      "Activation is a convenience; `.venv/bin/python script.py` works without it.")
 
+# ===========================================================================
+# 3. pip — the installer
+# ===========================================================================
 section("3. pip — the installer")
 
 note("$ python -m pip install requests          # into the ACTIVE environment",
@@ -74,6 +83,9 @@ note("A *distribution* (what you pip install, e.g. 'Pillow') and the import",
      "name ('PIL') can differ. importlib.metadata.packages_distributions()",
      "maps import names to distribution names.")
 
+# ===========================================================================
+# 4. requirements.txt vs pyproject.toml
+# ===========================================================================
 section("4. requirements.txt vs pyproject.toml")
 
 note("requirements.txt  = a flat list of pins for REPRODUCING an environment.",
@@ -111,6 +123,9 @@ demo("list(cfg)")
 note("With this file:  pip install -e '.[dev]'  installs the project, its",
      "deps and the dev extras, and puts `labmon` on your PATH.")
 
+# ===========================================================================
+# 5. The newer tools, briefly
+# ===========================================================================
 section("5. The newer tools, briefly")
 
 note("uv     : drop-in, very fast replacement for pip + venv (uv venv, uv pip",
@@ -122,8 +137,14 @@ note("uv     : drop-in, very fast replacement for pip + venv (uv venv, uv pip",
      "Whatever you pick, the mechanics underneath are the ones in section 1:",
      "a prefix, a site-packages folder, and sys.path pointing at it.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_in_venv() -> bool:
     """
@@ -164,6 +185,9 @@ def ex_installed_lower() -> set[str]:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("in_venv matches sys", ex_in_venv, sys.prefix != sys.base_prefix)
 check("parse_requirements", ex_parse_requirements,

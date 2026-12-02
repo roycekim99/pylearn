@@ -15,6 +15,9 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 
 # match / case is Python 3.10+. Earlier versions raise SyntaxError on it.
 
+# ===========================================================================
+# 1. Literal patterns, OR patterns, wildcard
+# ===========================================================================
 section("1. Literal patterns, OR patterns, wildcard")
 
 def http_text(code):
@@ -33,6 +36,9 @@ demo("http_text(418)")
 note("Cases are tried top to bottom; the FIRST match wins; no fall-through,",
      "no `break`. Without `case _:` an unmatched value simply does nothing.")
 
+# ===========================================================================
+# 2. Capture patterns and guards
+# ===========================================================================
 section("2. Capture patterns and guards")
 
 # A bare name in a pattern CAPTURES the value (binds a variable). Add `if`
@@ -71,6 +77,9 @@ def by_constant(code):
 
 demo("by_constant(410)")
 
+# ===========================================================================
+# 3. Sequence patterns
+# ===========================================================================
 section("3. Sequence patterns")
 
 # Lists and tuples are matched by shape. `*rest` soaks up the remainder.
@@ -96,6 +105,9 @@ demo("run(['rm'])")                    # guard fails -> falls to [cmd, *_]
 demo("run(('ping', 'hp2'))")           # tuples match sequence patterns too
 note("Strings are NOT treated as sequences here: case [a, b] won't match 'ab'.")
 
+# ===========================================================================
+# 4. Mapping patterns
+# ===========================================================================
 section("4. Mapping patterns")
 
 # Dict patterns match on the keys you name; EXTRA keys are ignored.
@@ -119,6 +131,9 @@ demo("handle({'type': 'error'})")
 demo("handle({'type': 'metric', 'cpu': 0.3, 'mem': 0.7})")
 demo("handle('not a dict')")
 
+# ===========================================================================
+# 5. Class patterns
+# ===========================================================================
 section("5. Class patterns")
 
 @dataclass
@@ -150,6 +165,9 @@ demo("where(Point(3, 0))")
 demo("where(Point(4, 4))")
 demo("where((1, 2))")
 
+# ===========================================================================
+# 6. Nesting and `as`
+# ===========================================================================
 section("6. Nesting and `as`")
 
 # Patterns nest to any depth; `as` names the sub-pattern that matched.
@@ -165,8 +183,14 @@ def route(packet):
 demo("route(('deliver', 'nas', 22))")
 demo("route(('deliver', 'hp2', 22))")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_status_class(code: int) -> str:
     """
@@ -202,6 +226,9 @@ def ex_event_summary(event: dict) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("status 204", ex_status_class, "success", 204)
 check("status 302", ex_status_class, "redirect", 302)

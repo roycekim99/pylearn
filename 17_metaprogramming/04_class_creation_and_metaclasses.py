@@ -12,6 +12,9 @@ you will be asked in interviews what a metaclass is. The honest answer is
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. class statements are type() calls
+# ===========================================================================
 section("1. class statements are type() calls")
 
 # These two are equivalent. The class body runs as a function whose locals
@@ -50,6 +53,9 @@ demo("Sensor('cpu')")                              # strict zip -> ValueError
 note("type(x) with one argument asks for the type; type(n, b, d) with three",
      "builds a class. Same callable, two jobs (an old wart, but useful).")
 
+# ===========================================================================
+# 2. __init_subclass__: the 90% metaclass replacement (3.6+)
+# ===========================================================================
 section("2. __init_subclass__: the 90% metaclass replacement (3.6+)")
 
 
@@ -87,6 +93,9 @@ class Needs:
 demo("type('Bad', (Needs,), {})")                   # fails at class-creation time
 demo("type('Good', (Needs,), {'run': lambda self: 1}).__name__")
 
+# ===========================================================================
+# 3. __class_getitem__: what makes list[int] work
+# ===========================================================================
 section("3. __class_getitem__: what makes list[int] work")
 
 
@@ -101,6 +110,9 @@ demo("type(list[int]).__name__")
 note("typing.Generic gives you this for free; define it yourself only for",
      "non-typing uses like Matrix[rows, cols] shapes.")
 
+# ===========================================================================
+# 4. A real metaclass: __new__ and __call__
+# ===========================================================================
 section("4. A real metaclass: __new__ and __call__")
 
 # A metaclass is the type of a type. `type` is the default. Subclass it and
@@ -153,6 +165,9 @@ demo("Settings().theme")
 note("Metaclass __call__ can do what __init_subclass__ cannot: intercept",
      "INSTANCE creation. That is the genuinely unique power.")
 
+# ===========================================================================
+# 5. __prepare__ and where it is used
+# ===========================================================================
 section("5. __prepare__ and where it is used")
 
 
@@ -171,6 +186,9 @@ note("Before 3.6 __prepare__ returned an OrderedDict so fields kept order.",
      "Dicts are ordered now, so __prepare__ is rare; enum uses it to catch",
      "duplicate member names at definition time.")
 
+# ===========================================================================
+# 6. When NOT to use a metaclass
+# ===========================================================================
 section("6. When NOT to use a metaclass")
 
 note("Don't, if: __init_subclass__, a class decorator, or a descriptor works.",
@@ -180,8 +198,14 @@ note("Don't, if: __init_subclass__, a class decorator, or a descriptor works.",
      "Do, if: you must control instance creation (Singleton), or you are",
      "  writing a framework where the class statement IS the DSL (enum, ORM).")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_make_class(name: str, **attrs) -> type:
     """
@@ -235,6 +259,9 @@ def ex_require_methods(*names) -> type:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _make_class_checks():
     C = ex_make_class("Pt", x=1, y=2)

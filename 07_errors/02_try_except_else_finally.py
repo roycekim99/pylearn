@@ -17,6 +17,9 @@ from pathlib import Path
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. The four clauses and their order
+# ===========================================================================
 section("1. The four clauses and their order")
 
 def attempt(fn):
@@ -41,6 +44,9 @@ note("try -> (except | else) -> finally. else runs only if NOTHING was raised;",
      "finally runs no matter what — even on return, break, continue or a",
      "second exception.")
 
+# ===========================================================================
+# 2. Catch specific types. Bare except is a bug.
+# ===========================================================================
 section("2. Catch specific types. Bare except is a bug.")
 
 def to_port(text):
@@ -60,8 +66,11 @@ def swallow_all():
         return "ignored your Ctrl-C"
 demo("swallow_all()")
 note("If you need a catch-all use `except Exception:` — it excludes",
-     "KeyboardInterrupt and SystemExit — and log the traceback (lesson 05).")
+     "KeyboardInterrupt and SystemExit — and log the traceback (chapter 14, logging).")
 
+# ===========================================================================
+# 3. The exception object: as e, args, str(e)
+# ===========================================================================
 section("3. The exception object: as e, args, str(e)")
 
 try:
@@ -76,6 +85,9 @@ note("Python unbinds `e` after the except block to break a reference cycle",
      "(the exception holds the traceback, the traceback holds the frame).",
      "Copy it to another name if you need it later: err = e.")
 
+# ===========================================================================
+# 4. Several except clauses, and tuples of types
+# ===========================================================================
 section("4. Several except clauses, and tuples of types")
 
 def read_setting(cfg, key):
@@ -103,6 +115,9 @@ def shadowed():
         return "specific IndexError handler"
 demo("shadowed()")
 
+# ===========================================================================
+# 5. What else and finally are for
+# ===========================================================================
 section("5. What else and finally are for")
 
 # else: keep the try body MINIMAL so you only catch errors from the risky
@@ -133,6 +148,9 @@ demo("write_report(False)")
 demo("write_report(True)")
 import shutil; shutil.rmtree(tmp)
 
+# ===========================================================================
+# 6. Re-raise with a bare raise
+# ===========================================================================
 section("6. Re-raise with a bare raise")
 
 # Log/annotate and let it continue up the stack. `raise` alone re-raises the
@@ -151,6 +169,9 @@ demo("log")
 note("`raise e` works but rewrites the traceback origin to this line.",
      "Bare `raise` keeps the evidence. Prefer it.")
 
+# ===========================================================================
+# 7. Traps: return in finally, exceptions inside except
+# ===========================================================================
 section("7. Traps: return in finally, exceptions inside except")
 
 # A return/break/continue in finally OVERRIDES whatever the try block was
@@ -170,7 +191,7 @@ with warnings.catch_warnings():
 demo("swallow()")                        # the ZeroDivisionError is GONE
 
 # An exception raised inside an except block replaces the one being handled
-# (the original is chained as __context__ — lesson 03 shows how to read it).
+# (the original is chained as __context__; the traceback prints both, oldest first).
 def double_fault():
     try:
         1 / 0
@@ -194,9 +215,14 @@ def _tmp_file(text):
     p.write_text(text, encoding="utf-8")
     return p
 
-
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_safe_int(value, default: int) -> int:
     """
@@ -236,6 +262,9 @@ def ex_call_log(fn) -> list:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("safe_int: ok", ex_safe_int, 42, "42", 0)
 check("safe_int: bad string", ex_safe_int, 0, "4x2", 0)
@@ -245,10 +274,12 @@ check("divide_report: ok", ex_divide_report, "ok: 0.5", 1, 2)
 check("divide_report: zero", ex_divide_report, "error: division by zero", 1, 0)
 
 _p = _tmp_file("boot ok\nnfs mounted\n")
+_empty = _tmp_file("")
 check("first_line", ex_first_line, "boot ok", _p)
 check("first_line: missing file", ex_first_line, "", _p.with_name("missing.txt"))
-check("first_line: empty file", ex_first_line, "", _tmp_file(""))
+check("first_line: empty file", ex_first_line, "", _empty)
 shutil.rmtree(_p.parent)
+shutil.rmtree(_empty.parent)
 
 check("call_log: ok", ex_call_log, ["start", "ok", "done"], lambda: 1)
 check("call_log: error", ex_call_log, ["start", "error:ZeroDivisionError", "done"], lambda: 1 / 0)

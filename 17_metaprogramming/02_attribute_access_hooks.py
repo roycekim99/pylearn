@@ -11,6 +11,9 @@ Response, and many config libraries are built on exactly these hooks.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. __getattr__ runs only on a MISS
+# ===========================================================================
 section("1. __getattr__ runs only on a MISS")
 
 
@@ -33,6 +36,9 @@ demo("getattr(cfg, 'port', 8080)")    # getattr's default needs AttributeError..
 note("...so always raise AttributeError (not KeyError) from __getattr__;",
      "hasattr() and getattr(default) rely on that exact exception type.")
 
+# ===========================================================================
+# 2. __getattribute__ runs on EVERY access (recursion trap)
+# ===========================================================================
 section("2. __getattribute__ runs on EVERY access (recursion trap)")
 
 
@@ -62,6 +68,9 @@ note("Rule: inside __getattribute__ / __setattr__ always call the",
      "object.* version (or super()). You almost never need __getattribute__;",
      "__getattr__ covers 95% of cases and has no recursion trap.")
 
+# ===========================================================================
+# 3. __setattr__ and __delattr__
+# ===========================================================================
 section("3. __setattr__ and __delattr__")
 
 
@@ -87,6 +96,9 @@ demo("vars(host)")
 note("dataclasses(frozen=True) does exactly this. Note setattr via",
      "object.__setattr__ still works: 'frozen' is a convention, not a lock.")
 
+# ===========================================================================
+# 4. AttrDict: attribute-style access to a dict
+# ===========================================================================
 section("4. AttrDict: attribute-style access to a dict")
 
 
@@ -115,6 +127,9 @@ demo("AttrDict(keys=1).keys")         # ...so a key named 'keys' is unreachable 
 note("That shadowing is the classic AttrDict footgun. Fine for your own",
      "config files; don't use it on data you didn't write.")
 
+# ===========================================================================
+# 5. Proxy / wrapper objects
+# ===========================================================================
 section("5. Proxy / wrapper objects")
 
 
@@ -151,6 +166,9 @@ demo("len(playlist)")                 # dunder lookups bypass __getattr__!
 note("Special methods (len, +, ==, iteration) are looked up on the TYPE,",
      "never via __getattr__. A full proxy must define them explicitly.")
 
+# ===========================================================================
+# 6. Lazy attributes
+# ===========================================================================
 section("6. Lazy attributes")
 
 
@@ -173,8 +191,14 @@ demo("len(r.lines)")                  # cached: no message this time
 demo("'lines' in vars(r)")
 note("Lesson 03 shows functools.cached_property, the tidy version of this.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_make_default_dict_obj(default):
     """
@@ -218,6 +242,9 @@ def ex_access_counter(target):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _default_obj_checks():
     o = ex_make_default_dict_obj(0)

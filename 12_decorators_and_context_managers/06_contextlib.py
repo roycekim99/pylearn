@@ -16,6 +16,9 @@ from contextlib import (contextmanager, ExitStack, closing, suppress,
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. @contextmanager: a generator with exactly one yield
+# ===========================================================================
 section("1. @contextmanager: a generator with exactly one yield")
 
 # Code before `yield` is __enter__. The yielded value is what `as` binds.
@@ -31,6 +34,9 @@ with banner("backup") as label:
 
 demo("type(banner('x')).__name__")           # a _GeneratorContextManager
 
+# ===========================================================================
+# 2. try/finally, or your cleanup won't run on errors
+# ===========================================================================
 section("2. try/finally, or your cleanup won't run on errors")
 
 # If the block raises, the exception is thrown INTO the generator at the
@@ -74,6 +80,9 @@ with ignore(ZeroDivisionError):
     1 / 0
 print("    still running")
 
+# ===========================================================================
+# 3. ExitStack: a dynamic number of context managers
+# ===========================================================================
 section("3. ExitStack: a dynamic number of context managers")
 
 # You can't write `with a, b, c:` when you don't know how many files there
@@ -99,6 +108,9 @@ with ExitStack() as outer:
     print("    leaving the first with-block: nothing printed yet")
 later.close()
 
+# ===========================================================================
+# 4. Ready-made helpers
+# ===========================================================================
 section("4. Ready-made helpers")
 
 # closing(obj): calls obj.close() on exit, for things that lack __exit__.
@@ -133,6 +145,9 @@ with tempfile.NamedTemporaryFile("w+", suffix=".txt", delete=False) as nf:
 demo("read_source(nf.name)")
 os.remove(nf.name)
 
+# ===========================================================================
+# 5. A note on async
+# ===========================================================================
 section("5. A note on async")
 
 note("`async with` uses __aenter__/__aexit__ (both coroutines), and",
@@ -141,8 +156,14 @@ note("`async with` uses __aenter__/__aexit__ (both coroutines), and",
      "Also handy: contextlib.chdir (3.11+), ContextDecorator (use a context",
      "manager as a decorator), and AbstractContextManager as a base class.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_tagged(name: str, out: list):
     """
@@ -179,6 +200,9 @@ def ex_quiet_int(text: str):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _tagged_ok():
     out = []

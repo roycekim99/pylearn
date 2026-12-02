@@ -13,6 +13,9 @@ handling. These methods, used idiomatically, are what prevents them.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Cleaning: strip, lstrip, rstrip, removeprefix/removesuffix
+# ===========================================================================
 section("1. Cleaning: strip, lstrip, rstrip, removeprefix/removesuffix")
 
 raw = "   nas.local  \n"
@@ -28,6 +31,9 @@ demo("'wow.example.wow'.strip('wow')")     # eats the dots' neighbours too
 demo("'www.example.com'.removeprefix('www.')")
 demo("'backup.tar.gz'.removesuffix('.gz')")
 
+# ===========================================================================
+# 2. Cutting and gluing: split, join, splitlines
+# ===========================================================================
 section("2. Cutting and gluing: split, join, splitlines")
 
 line = "jetson  10.47.1.31   online"
@@ -48,6 +54,9 @@ text = "line one\nline two\r\nline three"
 demo("text.splitlines()")           # knows about \n, \r\n and more
 demo("text.split('\\n')")           # naive split leaves a stray \r behind
 
+# ===========================================================================
+# 3. Searching: in, find, index, count, replace
+# ===========================================================================
 section("3. Searching: in, find, index, count, replace")
 
 msg = "disk /dev/sda1 at 91% — disk /dev/sdb1 at 40%"
@@ -63,6 +72,9 @@ demo("msg.count('disk')")
 demo("msg.replace('disk', 'volume')")
 demo("msg.replace('disk', 'volume', 1)")   # count argument: only the first
 
+# ===========================================================================
+# 4. Testing: startswith, endswith, is* methods
+# ===========================================================================
 section("4. Testing: startswith, endswith, is* methods")
 
 name = "backup_2026-12-02.tar.gz"
@@ -74,6 +86,9 @@ demo("'²'.isdigit(), '²'.isdecimal()")   # superscript 2 is a digit but not de
 demo("'nas01'.isalnum(), 'nas-01'.isalnum()")
 demo("'   '.isspace(), ''.isspace()")    # empty string -> False for every is*()
 
+# ===========================================================================
+# 5. partition: split exactly once, keep the separator
+# ===========================================================================
 section("5. partition: split exactly once, keep the separator")
 
 # partition returns a 3-tuple (before, sep, after). It never fails: if the
@@ -84,6 +99,9 @@ demo("'no_equals_here'.partition('=')")
 demo("'no_equals_here'.split('=', 1)")      # one element -> unpacking would crash
 demo("'archive.tar.gz'.rpartition('.')")    # from the right: last suffix
 
+# ===========================================================================
+# 6. Case: upper, lower, casefold, title, capitalize
+# ===========================================================================
 section("6. Case: upper, lower, casefold, title, capitalize")
 
 demo("'NAS'.lower() == 'nas'")
@@ -95,6 +113,9 @@ demo("\"o'neil's disk\".title()")   # title() capitalises after EVERY non-letter
 demo("'disk usage'.capitalize()")   # only the first character of the string
 demo("'MiXeD'.swapcase()")
 
+# ===========================================================================
+# 7. Padding: zfill, center, ljust, rjust
+# ===========================================================================
 section("7. Padding: zfill, center, ljust, rjust")
 
 demo("'7'.zfill(3)")
@@ -104,6 +125,9 @@ demo("'nas'.rjust(8, '.') + '|'")
 demo("' cpu '.center(20, '=')")
 note("Chapter 05/02 shows f-string alignment, which usually reads better.")
 
+# ===========================================================================
+# 8. Chaining, and the immutability reminder
+# ===========================================================================
 section("8. Chaining, and the immutability reminder")
 
 # Every method returns a NEW string, so you can chain them left to right.
@@ -125,8 +149,14 @@ demo("'jetson'[::-1]")              # slicing reverses without a list detour
 note("Building a long string with += in a loop is O(n^2)-ish in spirit;",
      "collect pieces in a list and ''.join(pieces) once at the end.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_clean_hostname(raw: str) -> str:
     """
@@ -175,6 +205,9 @@ def ex_split_suffix(filename: str) -> tuple:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("clean_hostname", ex_clean_hostname, "nas.local", " NAS.Local. ")
 check("clean_hostname: already clean", ex_clean_hostname, "raspi", "raspi")

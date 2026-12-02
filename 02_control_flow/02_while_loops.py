@@ -11,6 +11,9 @@ if written carelessly.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. The basic shape
+# ===========================================================================
 section("1. The basic shape")
 
 # The condition is tested BEFORE every pass. Something in the body must
@@ -27,6 +30,9 @@ queue = ["nas", "raspi", "jetson"]
 while queue:
     print(f"  backing up {queue.pop(0)}")   # pop(0) removes the FIRST item
 
+# ===========================================================================
+# 2. break and continue
+# ===========================================================================
 section("2. break and continue")
 
 # `break` leaves the loop immediately. `continue` skips the rest of the body
@@ -50,6 +56,9 @@ demo("n")
 #         n += 1
 note("Put the 'step' (n += 1) at the TOP of the body, or use a for loop.")
 
+# ===========================================================================
+# 3. Loop else: 'no break happened'
+# ===========================================================================
 section("3. Loop else: 'no break happened'")
 
 # A `while` (and `for`) can have an `else`. It runs when the loop finishes
@@ -74,6 +83,9 @@ while i < len(hosts):
 else:
     print("  (not printed — we broke out)")
 
+# ===========================================================================
+# 4. Sentinel loops
+# ===========================================================================
 section("4. Sentinel loops")
 
 # A *sentinel* is a special value meaning "stop". `while True` + `break`
@@ -88,6 +100,9 @@ while True:
     print(f"  executing: {line}")
 note("Lesson 05 shows the walrus form: while (line := next(it, None)) is not None")
 
+# ===========================================================================
+# 5. Off-by-one and the infinite loop guard
+# ===========================================================================
 section("5. Off-by-one and the infinite loop guard")
 
 # Index loops are easy to get wrong by one. `<=` here walks off the end:
@@ -116,6 +131,9 @@ demo("collatz_steps(27)")
 demo("collatz_steps(0)")              # would loop forever; the guard raises
 note("A guard that raises is better than a program that silently hangs.")
 
+# ===========================================================================
+# 6. while vs for
+# ===========================================================================
 section("6. while vs for")
 
 note("Use `for` when you know WHAT to iterate over (a list, a range, a file).",
@@ -123,8 +141,14 @@ note("Use `for` when you know WHAT to iterate over (a list, a range, a file).",
      "shrink until empty, poll until ready).",
      "If you're writing `i = 0 ... while i < len(x) ... i += 1`, you want `for`.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_digit_sum(n: int) -> int:
     """
@@ -162,6 +186,9 @@ def ex_smallest_power(base: int, limit: int) -> int | None:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("digit_sum 1234", ex_digit_sum, 10, 1234)
 check("digit_sum 0", ex_digit_sum, 0, 0)

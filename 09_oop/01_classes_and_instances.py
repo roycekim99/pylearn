@@ -13,6 +13,9 @@ one of two things: mutating shared state by accident, or forgetting that
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. A class, an instance, and self
+# ===========================================================================
 section("1. A class, an instance, and self")
 
 
@@ -46,6 +49,9 @@ demo("Sensor.latest")             # a function ...
 demo("cpu.latest")                # ... a *bound method*: function + self glued together
 demo("cpu.latest.__self__ is cpu")
 
+# ===========================================================================
+# 2. Instance attributes vs class attributes
+# ===========================================================================
 section("2. Instance attributes vs class attributes")
 
 
@@ -76,6 +82,9 @@ demo("vars(nas)")                 # now has its own 'domain'
 del nas.domain                    # remove the shadow; the class value shows again
 demo("nas.domain")
 
+# ===========================================================================
+# 3. The mutable class attribute trap
+# ===========================================================================
 section("3. The mutable class attribute trap")
 
 
@@ -108,6 +117,9 @@ a.add("So What")
 demo("b.tracks")
 demo("a.tracks is b.tracks")
 
+# ===========================================================================
+# 4. __dict__ and vars(): objects are dicts with manners
+# ===========================================================================
 section("4. __dict__ and vars(): objects are dicts with manners")
 
 demo("vars(cpu)")                 # vars(obj) returns obj.__dict__
@@ -122,6 +134,9 @@ demo("'record' in vars(cpu), 'record' in vars(Sensor)")
 note("Idiom: setattr(obj, name, value) / getattr(obj, name) / delattr for",
      "attribute names you only know at runtime (config loading, ORMs).")
 
+# ===========================================================================
+# 5. Class attributes as defaults and constants
+# ===========================================================================
 section("5. Class attributes as defaults and constants")
 
 
@@ -139,8 +154,14 @@ demo("Retry.MAX_ATTEMPTS")
 demo("Retry.__name__, Retry.__doc__")
 demo("[k for k in vars(Retry) if not k.startswith('__')]")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 class Counter:
     """A counter that starts at `start` and can be incremented."""
@@ -206,6 +227,9 @@ def ex_instance_attrs(obj) -> dict:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("count_to 3", ex_count_to, 3, 3)
 check("count_to 0", ex_count_to, 0, 0)

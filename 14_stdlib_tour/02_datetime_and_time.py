@@ -14,6 +14,9 @@ from datetime import date, datetime, time as dtime, timedelta, timezone
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. The four types
+# ===========================================================================
 section("1. The four types")
 
 d = date(2026, 12, 2)                   # a calendar day, no clock
@@ -29,6 +32,9 @@ demo("dt + span")
 demo("dt - datetime(2026, 1, 1)")       # datetime - datetime -> timedelta
 demo("dt - d")                          # TypeError: date and datetime don't mix
 
+# ===========================================================================
+# 2. Naive vs aware
+# ===========================================================================
 section("2. Naive vs aware")
 
 # A NAIVE datetime has no timezone. It is just numbers; Python can't know what
@@ -46,6 +52,9 @@ now_utc = datetime.now(timezone.utc)
 demo("now_utc.tzinfo")
 demo("now_utc.utcoffset()")
 
+# ===========================================================================
+# 3. Real timezones with zoneinfo (3.9+)
+# ===========================================================================
 section("3. Real timezones with zoneinfo (3.9+)")
 
 # timezone(timedelta(hours=9)) is a FIXED offset. zoneinfo knows about DST and
@@ -68,6 +77,9 @@ except ZoneInfoNotFoundError:
     note("No tz database on this machine — `pip install tzdata` would fix it.")
 note("Rule: store and compute in UTC, convert to a local zone only for display.")
 
+# ===========================================================================
+# 4. Formatting and parsing
+# ===========================================================================
 section("4. Formatting and parsing")
 
 demo("dt.isoformat()")                  # the format you should default to
@@ -81,6 +93,9 @@ demo("date.fromisoformat('2026-12-02')")
 demo("dt.timestamp()")                  # seconds since 1970-01-01 UTC (naive -> assumes LOCAL time!)
 demo("datetime.fromtimestamp(0, timezone.utc)")
 
+# ===========================================================================
+# 5. Three clocks in `time`
+# ===========================================================================
 section("5. Three clocks in `time`")
 
 # time.time()       wall clock; can jump (NTP sync, user changes it). For "when".
@@ -96,6 +111,9 @@ demo("time.perf_counter_ns() > time.perf_counter()")   # _ns variants return int
 note("Never measure elapsed time with time.time() — if NTP steps the clock",
      "backwards, your 'duration' goes negative.")
 
+# ===========================================================================
+# 6. Date arithmetic pitfalls
+# ===========================================================================
 section("6. Date arithmetic pitfalls")
 
 demo("timedelta(months=1)")             # TypeError: no such thing, months vary
@@ -106,8 +124,14 @@ demo("date(2026, 12, 2) + timedelta(weeks=52) == date(2027, 12, 2)")  # 2027 isn
 demo("(date(2027, 1, 1) - date(2026, 1, 1)).days")
 demo("date(2026, 3, 1) - timedelta(days=1)")   # the day before March 1 in a non-leap year
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_days_until(start: date, end: date) -> int:
     """
@@ -150,6 +174,9 @@ def ex_elapsed_ms(fn) -> float:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("days_until", ex_days_until, 30, date(2026, 1, 1), date(2026, 1, 31))
 check("days_until negative", ex_days_until, -1, date(2026, 1, 2), date(2026, 1, 1))

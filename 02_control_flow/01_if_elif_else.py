@@ -10,6 +10,9 @@ them so the intent is obvious.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. if / elif / else
+# ===========================================================================
 section("1. if / elif / else")
 
 # An `if` runs its block when the condition is true. `elif` ("else if")
@@ -29,6 +32,9 @@ else:
 # Order matters. Both tests below are true for 71, but only the first fires.
 note("elif chains stop at the first match — put the most specific test first.")
 
+# ===========================================================================
+# 2. Comparisons and boolean operators
+# ===========================================================================
 section("2. Comparisons and boolean operators")
 
 demo("cpu_temp > 70")
@@ -51,6 +57,9 @@ demo("host == 'nas' or 'raspi'")           # -> 'raspi', which is truthy. Bug!
 demo("host == 'nas' or host == 'raspi'")   # correct
 demo("host in ('nas', 'raspi')")           # idiomatic
 
+# ===========================================================================
+# 3. Truthiness (preview)
+# ===========================================================================
 section("3. Truthiness (preview)")
 
 # `if x:` doesn't need x to be True/False. Python asks bool(x). Empty things,
@@ -65,6 +74,9 @@ readings = []
 if not readings:
     print("no readings yet")
 
+# ===========================================================================
+# 4. Nesting vs guard clauses
+# ===========================================================================
 section("4. Nesting vs guard clauses")
 
 # Nested ifs push the interesting code to the right and make you track three
@@ -96,6 +108,9 @@ demo("guarded_can_deploy('nas', True, 40)")
 demo("guarded_can_deploy(None, True, 40)")
 note("Same behaviour. The guarded version is easier to read, extend and test.")
 
+# ===========================================================================
+# 5. The conditional expression (ternary)
+# ===========================================================================
 section("5. The conditional expression (ternary)")
 
 # `a if cond else b` is an EXPRESSION: it produces a value, so it can sit
@@ -114,8 +129,14 @@ port = 0
 demo("port or 8080")                                   # 0 silently replaced!
 demo("port if port is not None else 8080")             # explicit, correct
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_grade(score: int) -> str:
     """
@@ -153,6 +174,9 @@ def ex_describe_temp(celsius: float | None) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("grade A", ex_grade, "A", 93)
 check("grade boundary 90", ex_grade, "A", 90)

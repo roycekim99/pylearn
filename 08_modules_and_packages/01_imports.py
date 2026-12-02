@@ -18,6 +18,9 @@ from pathlib import Path
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. The four forms of import
+# ===========================================================================
 section("1. The four forms of import")
 
 # Form 1: bind the module object to its own name. Access members with a dot.
@@ -41,6 +44,9 @@ demo("floor(2.7)")          # where did `floor` come from? you have to guess
 note("Idiom: `import x` for modules you use a lot, `from x import y` for",
      "one or two specific names. Never `import *` in a file you'll keep.")
 
+# ===========================================================================
+# 2. A module object is just a namespace
+# ===========================================================================
 section("2. A module object is just a namespace")
 
 demo("type(math)")
@@ -51,6 +57,9 @@ demo("[n for n in dir(math) if n.startswith('is')]")
 math.answer = 42
 demo("m.answer")                    # same object -> the alias sees it
 
+# ===========================================================================
+# 3. What `import` actually does
+# ===========================================================================
 section("3. What `import` actually does")
 
 # Step 1 FIND: walk sys.path looking for  name.py, name/__init__.py, or a
@@ -64,6 +73,18 @@ demo("len(sys.path)")
 #        import of that name just returns the cached object. No re-run.
 demo("'math' in sys.modules")
 demo("sys.modules['math'] is math")
+
+# Because import is a plain statement that does FIND/EXECUTE/CACHE/BIND when
+# reached, it is legal anywhere a statement is: mid-file, inside a function,
+# inside an if. The cache makes repeated imports nearly free. PEP 8 still says
+# "top of the file" so dependencies are visible at a glance; the exceptions
+# that real code uses are (1) breaking a circular import (section 5), (2)
+# deferring a slow import until it is needed, (3) optional dependencies.
+def fmt_json(obj):
+    import json                         # only paid for by callers of fmt_json
+    return json.dumps(obj)
+demo("fmt_json({'ok': True})")
+demo("'json' in sys.modules")           # and now it is cached for everyone
 
 # Proof that the body runs ONCE. Build a module in a temp dir that announces
 # itself when executed, then import it twice.
@@ -89,6 +110,9 @@ note("Side effects in a module body happen once per process. That is why",
 noisy.calls += 1
 demo("sys.modules['noisy'].calls")
 
+# ===========================================================================
+# 4. Forcing a re-run: importlib.reload
+# ===========================================================================
 section("4. Forcing a re-run: importlib.reload")
 
 # Change the file on disk, import again: nothing happens (cached).
@@ -100,6 +124,9 @@ importlib.reload(noisy)
 demo("noisy.hello()")
 demo("hasattr(noisy, 'calls')")     # old attributes survive a reload! (gotcha)
 
+# ===========================================================================
+# 5. Circular imports
+# ===========================================================================
 section("5. Circular imports")
 
 # alpha imports beta, beta imports alpha. Python starts alpha, hits
@@ -144,8 +171,14 @@ for name in ("noisy", "alpha", "beta"):
 sys.path.remove(str(tmp))
 shutil.rmtree(tmp)
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_import_by_name(name: str):
     """
@@ -185,6 +218,9 @@ def ex_star_names(module) -> list[str]:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 import json
 import os

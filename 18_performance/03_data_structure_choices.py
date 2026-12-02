@@ -19,6 +19,9 @@ from collections import deque
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. list vs deque: appending on the LEFT
+# ===========================================================================
 section("1. list vs deque: appending on the LEFT")
 
 # list.insert(0, x) shifts every element right: O(n). deque.appendleft: O(1).
@@ -38,6 +41,9 @@ demo("list(deque([1, 2, 3], maxlen=3)) and list(deque([1, 2, 3, 4], maxlen=3))")
 note("deque = double-ended queue: O(1) at both ends, O(n) in the middle.",
      "Queues, sliding windows, 'last N lines' -> deque. Random access -> list.")
 
+# ===========================================================================
+# 2. dict / set lookup vs list scan
+# ===========================================================================
 section("2. dict / set lookup vs list scan")
 
 hosts_list = [f"host-{i}" for i in range(20_000)]
@@ -50,6 +56,9 @@ demo("round(timeit.timeit(lambda: hosts_dict['host-19999'], number=200), 6)")
 note("'index of x' in a list is a scan; a dict value->position is a hash.",
      "If you look something up more than once, build the dict/set first.")
 
+# ===========================================================================
+# 3. Set operations replace nested loops
+# ===========================================================================
 section("3. Set operations replace nested loops")
 
 up_yesterday = {"nas", "raspi", "hp2", "jetson"}
@@ -62,6 +71,9 @@ demo("{'nas', 'hp2'} <= up_today")              # subset test
 note("Each of these is O(len) with C loops; the same with two Python for",
      "loops over lists is O(n*m) and 50-100x slower.")
 
+# ===========================================================================
+# 4. bisect: keep a list sorted, search in O(log n)
+# ===========================================================================
 section("4. bisect: keep a list sorted, search in O(log n)")
 
 temps = []
@@ -78,6 +90,9 @@ note("insort is O(n) because of the shift; bisect search is O(log n).",
      "Many lookups, few inserts -> sorted list + bisect beats a dict when",
      "you need ranges ('everything between 50 and 60').")
 
+# ===========================================================================
+# 5. heapq for top-k
+# ===========================================================================
 section("5. heapq for top-k")
 
 readings = [(i * 7919) % 100_003 for i in range(50_000)]   # 50k distinct values
@@ -90,6 +105,9 @@ note("Top-k of n: heap is O(n log k), full sort is O(n log n). For k=3 of",
      "50k the heap wins; for k close to n just sort. Also: heappush/heappop",
      "give you a priority queue (schedulers, Dijkstra, merging streams).")
 
+# ===========================================================================
+# 6. array and memoryview: raw numbers without objects
+# ===========================================================================
 section("6. array and memoryview: raw numbers without objects")
 
 py_list = list(range(100_000))
@@ -106,6 +124,9 @@ demo("round(timeit.timeit(lambda: mv[1:], number=200), 4)")       # no copy
 note("array stores C values, so math on it still happens in Python one",
      "item at a time. For real numeric speed that is numpy's job (lesson 06).")
 
+# ===========================================================================
+# 7. __slots__: smaller, slightly faster instances
+# ===========================================================================
 section("7. __slots__: smaller, slightly faster instances")
 
 
@@ -129,6 +150,9 @@ demo("setattr(ps, 'z', 3)")                      # no dict -> can't add attrs
 note("Use __slots__ for classes you create millions of (points, tokens,",
      "cells). dataclass(slots=True) does it for you (3.10+).")
 
+# ===========================================================================
+# 8. String building: join vs +=
+# ===========================================================================
 section("8. String building: join vs +=")
 
 def build_plus(n):
@@ -156,8 +180,14 @@ note("Surprise: += on a LOCAL str is nearly as fast as join. CPython",
      "trick does not apply to attributes, list items, or other interpreters,",
      "and the attribute version is quadratic. Use join; it is always O(n).")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_recent_lines(maxlen: int):
     """
@@ -205,6 +235,9 @@ def ex_fast_dedupe_count(a: list, b: list) -> int:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _recent_checks():
     r = ex_recent_lines(2)

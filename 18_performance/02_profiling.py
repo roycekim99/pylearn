@@ -17,6 +17,9 @@ import tracemalloc
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. A deliberately slow program
+# ===========================================================================
 section("1. A deliberately slow program")
 
 
@@ -40,6 +43,9 @@ def summarise(lines):
 LINES = [f"host-{i},{i % 300},{i * 3}" for i in range(3000)]
 demo("summarise(LINES)")
 
+# ===========================================================================
+# 2. cProfile.run + pstats: find the hot spot
+# ===========================================================================
 section("2. cProfile.run + pstats: find the hot spot")
 
 # cProfile.run(statement) prints everything; usually too much. Instead
@@ -66,6 +72,9 @@ note("Shell equivalents:  python3 -m cProfile -s tottime script.py",
      "                    python3 -m cProfile -o out.prof script.py; then",
      "                    python3 -m pstats out.prof  (interactive: sort, stats 10)")
 
+# ===========================================================================
+# 3. Fix it, re-profile, compare
+# ===========================================================================
 section("3. Fix it, re-profile, compare")
 
 INTERESTING = set(str(i) for i in range(200))         # hoisted: built once
@@ -90,6 +99,9 @@ demo("summarise_fast(LINES) == summarise(LINES)")
 note("Fewer calls is the usual signature of a real fix. Always re-profile:",
      "the second-hottest function is now the hottest.")
 
+# ===========================================================================
+# 4. tracemalloc: where does memory go?
+# ===========================================================================
 section("4. tracemalloc: where does memory go?")
 
 tracemalloc.start()
@@ -105,6 +117,9 @@ demo("peak >= current > 1_000_000")       # readings is still alive, so peak == 
 note("compare_to(..., 'lineno') says which source line allocated the bytes.",
      "Use 'traceback' key + tracemalloc.start(25) to see the call chain.")
 
+# ===========================================================================
+# 5. sys.getsizeof and its limits
+# ===========================================================================
 section("5. sys.getsizeof and its limits")
 
 demo("sys.getsizeof(0), sys.getsizeof(2**64)")        # ints grow with magnitude
@@ -118,6 +133,9 @@ demo("sys.getsizeof(iter(range(10**9)))")                # lazy things are tiny
 note("For 'how much does this whole structure cost' walk it recursively",
      "(exercise 1) or use tracemalloc around its construction (section 4).")
 
+# ===========================================================================
+# 6. Line-level thinking without line_profiler
+# ===========================================================================
 section("6. Line-level thinking without line_profiler")
 
 # cProfile is per-function. To see which LINE inside a function is slow,
@@ -136,8 +154,14 @@ demo("t_flag > t_parse * 3")
 note("The third-party line_profiler (kernprof -l) automates this with a",
      "@profile decorator. For stdlib-only work the split trick is enough.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_deep_size(obj) -> int:
     """
@@ -171,9 +195,17 @@ def ex_peak_memory(fn) -> int:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _burn():
-    return sum(i * i for i in range(60_000))
+    # An explicit loop, so the time lands in THIS frame (a generator
+    # expression would be profiled as a separate <genexpr> frame).
+    total = 0
+    for i in range(60_000):
+        total += i * i
+    return total
 
 
 def _driver():
@@ -193,7 +225,9 @@ def _peak_stops_tracing():
 
 check("deep_size counts contents", ex_deep_size,
       lambda r: r >= sys.getsizeof(["x" * 100]) + 100, ["x" * 100])
-check("deep_size: shared object once", lambda: ex_deep_size([("a" * 50,) * 2]) < 2 * sys.getsizeof("a" * 50) + 200, True)
+_shared = [("a" * 50,) * 2]          # one string referenced twice
+_double_counted = sys.getsizeof(_shared) + sys.getsizeof(_shared[0]) + 2 * sys.getsizeof(_shared[0][0])
+check("deep_size: shared object once", lambda: ex_deep_size(_shared) < _double_counted, True)
 check("hottest_function", ex_hottest_function, "_burn", _driver)
 check("peak_memory: big list", ex_peak_memory, lambda r: r > 1_000_000,
       lambda: list(range(200_000)))

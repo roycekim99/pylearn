@@ -13,6 +13,9 @@ from functools import partial, lru_cache, cache, singledispatch, cmp_to_key, tot
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. partial: pre-fill some arguments
+# ===========================================================================
 section("1. partial: pre-fill some arguments")
 
 # int(text, base) with base fixed to 2 becomes a one-argument function.
@@ -37,6 +40,9 @@ note("Why not a lambda? partial is introspectable, picklable and slightly",
 # partialmethod is the same idea inside a class body:
 #     on = functools.partialmethod(set_state, True)
 
+# ===========================================================================
+# 2. lru_cache / cache: remember results of pure functions
+# ===========================================================================
 section("2. lru_cache / cache: remember results of pure functions")
 
 calls = 0
@@ -66,6 +72,9 @@ demo("slow_lookup(['nas', 'raspi'])")
 note("Only cache PURE functions (same args -> same result). Caching a sensor",
      "read would freeze it forever. maxsize evicts Least Recently Used entries.")
 
+# ===========================================================================
+# 3. wraps: a preview
+# ===========================================================================
 section("3. wraps: a preview")
 
 # Decorators (Chapter 12) replace a function with a wrapper. Without
@@ -85,6 +94,9 @@ demo("restart.__name__")
 demo("restart.__doc__")
 note("Lesson 12/02 shows exactly what breaks without wraps.")
 
+# ===========================================================================
+# 4. singledispatch: pick an implementation by argument type
+# ===========================================================================
 section("4. singledispatch: pick an implementation by argument type")
 
 # One generic function; register specialised versions per type of the FIRST
@@ -113,6 +125,9 @@ demo("describe(True)")                # bool subclasses int -> int handler
 demo("sorted(t.__name__ for t in describe.registry)")
 note("functools.singledispatchmethod does the same for methods in a class.")
 
+# ===========================================================================
+# 5. cmp_to_key and total_ordering
+# ===========================================================================
 section("5. cmp_to_key and total_ordering")
 
 # Old-style comparison functions return negative / zero / positive.
@@ -144,8 +159,14 @@ demo("Version('1.10') > Version('1.9')")     # __gt__ was generated
 demo("sorted([Version('2.0'), Version('1.10'), Version('1.9')])")
 note("functools.reduce lives here too -- lesson 02 covered it.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_make_greeter(greeting: str):
     """
@@ -188,6 +209,9 @@ def ex_sort_versions(versions: list[str]) -> list[str]:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("make_greeter is a partial",
       lambda: isinstance(ex_make_greeter("Hi"), functools.partial), True)

@@ -12,6 +12,9 @@ from collections import Counter
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Creating and reading
+# ===========================================================================
 section("1. Creating and reading")
 
 ips = {"nas": "10.47.1.5", "raspi": "10.47.1.3"}
@@ -24,6 +27,9 @@ demo("dict(zip(['a', 'b'], [1, 2]))")
 demo("{}")                           # empty DICT (not an empty set!)
 demo("len(ips)")
 
+# ===========================================================================
+# 2. get and setdefault: missing keys without crashes
+# ===========================================================================
 section("2. get and setdefault: missing keys without crashes")
 
 demo("ips.get('hp2')")               # None instead of KeyError
@@ -38,6 +44,9 @@ groups.setdefault("lan", []).append("raspi")
 groups.setdefault("wifi", []).append("tcon")
 demo("groups")
 
+# ===========================================================================
+# 3. Adding, changing, removing
+# ===========================================================================
 section("3. Adding, changing, removing")
 
 ips["hp2"] = "10.47.1.30"            # insert
@@ -52,6 +61,9 @@ demo("ips")
 demo("ips.popitem()")                # removes the LAST inserted pair
 demo("ips")
 
+# ===========================================================================
+# 4. Iteration, order and views
+# ===========================================================================
 section("4. Iteration, order and views")
 
 loads = {"nas": 0.4, "raspi": 1.7, "jetson": 3.2}
@@ -78,6 +90,9 @@ def delete_while_iterating(d):
 demo("delete_while_iterating(dict(loads))")
 demo("{k: v for k, v in loads.items() if v <= 1}")   # build a new one instead
 
+# ===========================================================================
+# 5. Merging
+# ===========================================================================
 section("5. Merging")
 
 defaults = {"port": 22, "user": "royce", "timeout": 5}
@@ -90,6 +105,9 @@ merged |= override                   # in-place merge
 demo("merged")
 demo("defaults")                     # untouched by | (but update() would change it)
 
+# ===========================================================================
+# 6. Nested dicts
+# ===========================================================================
 section("6. Nested dicts")
 
 config = {"net": {"dns": ["1.1.1.1", "8.8.8.8"], "mtu": 1500}, "name": "nas"}
@@ -98,6 +116,9 @@ demo("config['net'].get('gateway', 'n/a')")
 demo("config.get('wifi', {}).get('ssid')")   # chained get survives missing levels
 demo("config['wifi']['ssid']")               # chained [] does not
 
+# ===========================================================================
+# 7. Counting, and the fromkeys sharing trap
+# ===========================================================================
 section("7. Counting, and the fromkeys sharing trap")
 
 words = "nas raspi nas hp2 nas raspi".split()
@@ -121,8 +142,14 @@ demo("buckets")
 # Keys must be hashable: strings, numbers, tuples yes; lists, dicts no.
 demo("{[1, 2]: 'x'}")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_invert(d: dict) -> dict:
     """Swap keys and values. ex_invert({'a': 1, 'b': 2}) -> {1: 'a', 2: 'b'}.
@@ -158,6 +185,9 @@ def ex_deep_get(d: dict, path: list, default=None):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("invert", ex_invert, {1: "a", 2: "b"}, {"a": 1, "b": 2})
 check("invert empty", ex_invert, {}, {})

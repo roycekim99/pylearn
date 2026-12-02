@@ -13,6 +13,9 @@ import inspect
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. What breaks without wraps
+# ===========================================================================
 section("1. What breaks without wraps")
 
 def naive(fn):
@@ -32,6 +35,9 @@ demo("str(inspect.signature(reboot))")  # (*args, **kwargs): useless to a reader
 note("help(reboot) would show 'wrapper(*args, **kwargs)' with no docs.",
      "Tracebacks and logging that print fn.__name__ all say 'wrapper'.")
 
+# ===========================================================================
+# 2. @wraps copies the metadata across
+# ===========================================================================
 section("2. @wraps copies the metadata across")
 
 def proper(fn):
@@ -60,6 +66,9 @@ def tagged(host):
 tagged.owner = "royce"
 demo("proper(tagged).owner")
 
+# ===========================================================================
+# 3. __wrapped__: a pointer back to the original
+# ===========================================================================
 section("3. __wrapped__: a pointer back to the original")
 
 # wraps also sets wrapper.__wrapped__ = fn. That is how tools reach through.
@@ -76,6 +85,9 @@ def layered():
 
 demo("inspect.unwrap(layered) is layered.__wrapped__.__wrapped__")
 
+# ===========================================================================
+# 4. inspect.signature follows __wrapped__
+# ===========================================================================
 section("4. inspect.signature follows __wrapped__")
 
 # This is why the signature looked right in section 2: inspect.signature
@@ -86,6 +98,9 @@ demo("inspect.signature(shutdown).parameters['delay'].default")
 note("The runtime call still goes through wrapper(*args, **kwargs);",
      "wraps only fixes what tools SEE. That is almost always enough.")
 
+# ===========================================================================
+# 5. Stacking: which decorator runs first?
+# ===========================================================================
 section("5. Stacking: which decorator runs first?")
 
 def outer(fn):
@@ -122,8 +137,14 @@ note("Mnemonic: decorators apply bottom-up, execute top-down, like an onion.",
      "Order matters when one decorator changes the type/signature, e.g.",
      "@classmethod must be outermost over @property-like decorators (lesson 03).")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_preserve(fn):
     """
@@ -161,6 +182,9 @@ def ex_call_order() -> list[str]:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def greet(who: str) -> str:
     """Say hello."""

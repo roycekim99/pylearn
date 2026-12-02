@@ -9,6 +9,9 @@ will otherwise discover at 2 a.m. in production.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Arithmetic operators
+# ===========================================================================
 section("1. Arithmetic operators")
 
 demo("7 + 3")
@@ -28,6 +31,9 @@ note("Operator precedence is the maths one: ** then * / // % then + -.",
 demo("-2 ** 2")          # -4, because ** binds tighter than unary minus
 demo("(-2) ** 2")
 
+# ===========================================================================
+# 2. int: unlimited size
+# ===========================================================================
 section("2. int: unlimited size")
 
 demo("2 ** 100")
@@ -38,6 +44,9 @@ demo("bin(10), hex(255)")
 demo("int('ff', 16)")    # parse from any base 2..36
 note("Ints never overflow in Python. They just get slower when huge.")
 
+# ===========================================================================
+# 3. float: fast, but approximate
+# ===========================================================================
 section("3. float: fast, but approximate")
 
 demo("0.1 + 0.2")
@@ -53,6 +62,9 @@ demo("float('inf') > 10 ** 400")
 demo("float('nan') == float('nan')")       # NaN is never equal to anything
 demo("1 / 0")                              # ZeroDivisionError (ints AND floats)
 
+# ===========================================================================
+# 4. Mixing and converting
+# ===========================================================================
 section("4. Mixing and converting")
 
 demo("3 + 4.0")          # int + float -> float (int is 'promoted')
@@ -64,6 +76,9 @@ demo("math.floor(-3.5), math.ceil(-3.5)")
 demo("abs(-7), max(3, 9, 1), min(3, 9, 1), sum([1, 2, 3])")
 demo("pow(2, 10), pow(2, 10, 1000)")       # 3-arg pow = modular exponent
 
+# ===========================================================================
+# 5. When you need exactness
+# ===========================================================================
 section("5. When you need exactness")
 
 from decimal import Decimal
@@ -74,6 +89,9 @@ note("Build Decimals from STRINGS. Use them for money.")
 demo("Fraction(1, 3) + Fraction(1, 6)")
 demo("Fraction('0.1') * 3")
 
+# ===========================================================================
+# 6. bool is a subclass of int
+# ===========================================================================
 section("6. bool is a subclass of int")
 
 demo("True + True")
@@ -82,8 +100,14 @@ demo("sum([True, False, True, True])")     # counts True values — a real idiom
 demo("True == 1")
 demo("type(True).__mro__")  # method resolution order: bool -> int -> object
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_is_even(n: int) -> bool:
     """Return True if n is even. ex_is_even(4) -> True, ex_is_even(-3) -> False."""
@@ -114,6 +138,9 @@ def ex_money_total(prices: list) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("is_even 4", ex_is_even, True, 4)
 check("is_even -3", ex_is_even, False, -3)

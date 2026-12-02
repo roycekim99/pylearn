@@ -13,6 +13,9 @@ import time
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Base case + recursive case
+# ===========================================================================
 section("1. Base case + recursive case")
 
 # Every recursive function needs (1) a BASE case that returns without
@@ -37,6 +40,9 @@ def no_base(n):
     return no_base(n - 1)
 demo("no_base(5)")                   # RecursionError, caught by demo()
 
+# ===========================================================================
+# 2. The call stack
+# ===========================================================================
 section("2. The call stack")
 
 # Each call gets its own frame (its own local variables) stacked on top of
@@ -52,6 +58,9 @@ def factorial_traced(n, depth=0):
 
 factorial_traced(4)
 
+# ===========================================================================
+# 3. The recursion limit
+# ===========================================================================
 section("3. The recursion limit")
 
 demo("sys.getrecursionlimit()")      # default 1000 frames
@@ -64,6 +73,9 @@ demo("depth(100_000)")               # RecursionError
 note("You CAN raise the limit with sys.setrecursionlimit, but a function",
      "that needs it is usually a loop in disguise (section 6).")
 
+# ===========================================================================
+# 4. Fibonacci: naive vs memoized
+# ===========================================================================
 section("4. Fibonacci: naive vs memoized")
 
 calls = 0
@@ -96,6 +108,9 @@ print(f"  fib_memo(22) = {value}, {memo_ms:.3f} ms")
 demo("fib_memo(90)")                 # instant; naive fib(90) would take centuries
 note("functools.lru_cache does this with one decorator line — chapter 11.")
 
+# ===========================================================================
+# 5. Walking nested data
+# ===========================================================================
 section("5. Walking nested data")
 
 # Recursion shines when data nests to unknown depth.
@@ -135,6 +150,9 @@ def find_path(node, target, path=()):
 demo("find_path(config, 1863)")
 demo("find_path(config, 7)")
 
+# ===========================================================================
+# 6. When to use a loop instead
+# ===========================================================================
 section("6. When to use a loop instead")
 
 # Linear recursion (one call per step, no branching) is a loop. Python has
@@ -168,8 +186,14 @@ def flatten_iter(items):
 demo("flatten_iter([1, [2, [3, [4]], 5], []])")
 note("Recursion for trees and divide-and-conquer; loops for sequences.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_power(base: float, exp: int) -> float:
     """base ** exp for exp >= 0, recursively (base case exp == 0 -> 1).
@@ -199,6 +223,9 @@ def ex_path_to(tree: dict, target) -> list | None:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("power 2^10", ex_power, 1024, 2, 10)
 check("power x^0", ex_power, 1, 7, 0)

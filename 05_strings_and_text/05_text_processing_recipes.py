@@ -19,6 +19,9 @@ from string import Template
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Word frequency — and a preview of Counter
+# ===========================================================================
 section("1. Word frequency — and a preview of Counter")
 
 text = "The NAS is up. The Pi is up. The Jetson is... up, mostly."
@@ -39,6 +42,9 @@ demo("freq.most_common(3)")
 demo("freq['jetson'], freq['missing']")      # missing keys count 0, no KeyError
 note("Counter lives in chapter 14 (stdlib tour); you only need most_common() now.")
 
+# ===========================================================================
+# 2. Parsing key=value config text
+# ===========================================================================
 section("2. Parsing key=value config text")
 
 config_text = """
@@ -68,6 +74,9 @@ demo("int(cfg['port'])")
 demo("cfg['debug'].casefold() in ('1', 'true', 'yes', 'on')")
 demo("parse_config('oops no equals')")
 
+# ===========================================================================
+# 3. A tokenizer with re.finditer and named groups
+# ===========================================================================
 section("3. A tokenizer with re.finditer and named groups")
 
 # Alternation of named groups; m.lastgroup tells you WHICH branch matched.
@@ -96,6 +105,9 @@ demo("tokenize('a $ b')")
 note("This shape — one regex, finditer, dispatch on lastgroup — scales to",
      "real lexers. The `tokenize` module in the stdlib uses it for Python itself.")
 
+# ===========================================================================
+# 4. textwrap: paragraphs that fit a terminal
+# ===========================================================================
 section("4. textwrap: paragraphs that fit a terminal")
 
 para = ("The Jetson Orin runs the butler: a Telegram bot, a Claude proxy and "
@@ -116,6 +128,9 @@ def usage() -> str:
 print(usage())
 demo("textwrap.indent('a\\nb', '> ')")
 
+# ===========================================================================
+# 5. string.Template for report skeletons
+# ===========================================================================
 section("5. string.Template for report skeletons")
 
 report = Template("""\
@@ -127,6 +142,9 @@ print(report.substitute(host="nas", disk=91, uptime="41 days"))
 note("Template is the right tool when the layout lives in a file a non-",
      "programmer edits: no code can run from inside it (unlike f-strings).")
 
+# ===========================================================================
+# 6. difflib: what changed, and 'did you mean'
+# ===========================================================================
 section("6. difflib: what changed, and 'did you mean'")
 
 before = "port=8080\nhost=nas\ndebug=false\n".splitlines(keepends=True)
@@ -139,6 +157,9 @@ demo("difflib.get_close_matches('xyz', commands, n=1)")
 demo("round(difflib.SequenceMatcher(None, 'jetson', 'jetsen').ratio(), 2)")
 note("get_close_matches powers 'unknown command; did you mean ...?' in one line.")
 
+# ===========================================================================
+# 7. Recipe: a tiny log-line parser
+# ===========================================================================
 section("7. Recipe: a tiny log-line parser")
 
 LOG_LINE = re.compile(
@@ -165,8 +186,14 @@ demo("Counter(r['level'] for r in records)")
 demo("Counter(r['msg'] for r in records if r['level'] == 'ERROR').most_common(1)")
 note("regex -> dicts -> Counter: that pipeline is 80% of all log analysis.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_top_words(text: str, n: int) -> list:
     """
@@ -214,6 +241,9 @@ def ex_level_counts(log_text: str) -> dict:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("top_words", ex_top_words, [("the", 2)], "The cat and the hat.", 1)
 check("top_words: punctuation", ex_top_words, [("up", 3)], "up. Up, UP! down", 1)

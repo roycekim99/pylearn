@@ -9,6 +9,9 @@ how real tools talk to the terminal and to other programs.
 import sys
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. print() keyword arguments
+# ===========================================================================
 section("1. print() keyword arguments")
 
 print("a", "b", "c")                  # default sep=' ', end='\n'
@@ -20,6 +23,9 @@ print("col1", "col2", sep="\t")       # tabs make rough columns
 print(*["nas", "raspi", "jetson"], sep=" | ")   # * unpacks a list into args
 print(1, 2.5, None, True, [1, 2])     # print calls str() on anything
 
+# ===========================================================================
+# 2. Where output goes: stdout vs stderr
+# ===========================================================================
 section("2. Where output goes: stdout vs stderr")
 
 # Every process has two output streams. Normal results go to stdout; messages
@@ -33,6 +39,9 @@ note("Try: PYTHONPATH=. python3 01_basics/04_input_output.py 2>/dev/null",
 # Output is buffered. flush=True forces it out now (progress bars, logs):
 print("flushed immediately", flush=True)
 
+# ===========================================================================
+# 3. input() returns a STRING, always
+# ===========================================================================
 section("3. input() returns a STRING, always")
 
 # input(prompt) waits for the user to type a line and press Enter. The
@@ -54,6 +63,9 @@ number = int(raw)                     # convert explicitly
 demo("number + number")
 note("Always validate: int('abc') raises ValueError. Chapter 07 shows try/except.")
 
+# ===========================================================================
+# 4. Reading all of stdin (how CLI filters work)
+# ===========================================================================
 section("4. Reading all of stdin (how CLI filters work)")
 
 # `cat file | python3 script.py` feeds the file to sys.stdin. You can read it
@@ -64,6 +76,9 @@ if not sys.stdin.isatty():
 else:
     note("stdin is a terminal; skipping read. Try: echo hi | PYTHONPATH=. python3 01_basics/04_input_output.py")
 
+# ===========================================================================
+# 5. Building output lines the readable way
+# ===========================================================================
 section("5. Building output lines the readable way")
 
 rows = [("nas", "10.0.0.5", 99.1), ("raspi", "10.0.0.3", 100.0), ("jetson", "10.0.0.31", 97.25)]
@@ -72,8 +87,14 @@ print("-" * 30)
 for host, ip, up in rows:             # a for loop (chapter 02) over tuples (chapter 03)
     print(f"{host:<8}{ip:<14}{up:>7.1f}%")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_join_with_pipes(items: list) -> str:
     """Return the items joined by ' | ' as print(*items, sep=' | ') would show.
@@ -98,6 +119,9 @@ def ex_progress_bar(done: int, total: int, width: int = 10) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("join_with_pipes", ex_join_with_pipes, "a | b", ["a", "b"])
 check("join_with_pipes ints", ex_join_with_pipes, "1 | 2", [1, 2])
@@ -106,6 +130,6 @@ check("parse_int bad", ex_parse_int_or_default, 7, "x", 7)
 check("parse_int empty", ex_parse_int_or_default, 7, "", 7)
 check("progress_bar 40%", ex_progress_bar, "[####......] 40%", 4, 10)
 check("progress_bar full", ex_progress_bar, "[##########] 100%", 10, 10)
-check("progress_bar width", ex_progress_bar, "[##...] 50%", 1, 2, 5)
+check("progress_bar width", ex_progress_bar, "[##...] 40%", 2, 5, 5)
 
 summary()

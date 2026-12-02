@@ -14,6 +14,9 @@ import sys
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. type / isinstance / issubclass
+# ===========================================================================
 section("1. type / isinstance / issubclass")
 
 
@@ -41,6 +44,9 @@ demo("issubclass(Thermistor, Sensor)")
 demo("isinstance(t, (int, Sensor))")  # a tuple means "any of these"
 note("Prefer isinstance() over type(x) == T; subclasses should still count.")
 
+# ===========================================================================
+# 2. hasattr / getattr / setattr / delattr
+# ===========================================================================
 section("2. hasattr / getattr / setattr / delattr")
 
 # These four let you use attribute names that are only known at runtime
@@ -57,6 +63,9 @@ demo("hasattr(t, 'location')")
 field = "reading"
 demo("getattr(t, field) * 2")         # dynamic name -> this is why getattr exists
 
+# ===========================================================================
+# 3. vars / __dict__ / dir
+# ===========================================================================
 section("3. vars / __dict__ / dir")
 
 # Instance attributes live in a plain dict: obj.__dict__. vars(obj) returns it.
@@ -71,6 +80,9 @@ demo("[n for n in dir(t) if not n.startswith('_')]")
 note("Lookup order for t.unit: t.__dict__, then Thermistor.__dict__, then",
      "Sensor.__dict__ ... (the MRO). Lesson 03 adds descriptors to this.")
 
+# ===========================================================================
+# 4. The inspect module
+# ===========================================================================
 section("4. The inspect module")
 
 def alert(host: str, level: int = 1, *tags, quiet=False, **extra) -> str:
@@ -98,6 +110,9 @@ demo("[n for n, _ in inspect.getmembers(Sensor, inspect.isfunction)]")
 note("getsource() needs the .py file on disk; it fails for C functions,",
      "lambdas typed in the REPL, and exec()'d code.")
 
+# ===========================================================================
+# 5. Frames: how toolkit.demo() works
+# ===========================================================================
 section("5. Frames: how toolkit.demo() works")
 
 # Every running function has a *frame* object: its locals, globals, and the
@@ -122,8 +137,14 @@ demo("inspect.stack()[0].function")   # inspect.stack() is the friendly wrapper
 note("The underscore in _getframe means 'CPython detail, not guaranteed'.",
      "Debuggers, loggers (logging's %(lineno)s) and pytest all use it anyway.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_public_methods(obj) -> list[str]:
     """
@@ -165,6 +186,9 @@ def ex_to_dict(obj, *, include_class_attrs: bool = False) -> dict:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def via_helper():
     return ex_caller_name()

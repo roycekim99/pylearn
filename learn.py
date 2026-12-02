@@ -24,6 +24,33 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+MIN_PYTHON = (3, 12)
+
+
+def ensure_supported_python() -> None:
+    """
+    The lessons use 3.12+ syntax. If learn.py was started with an older
+    interpreter (a common pyenv/system default), re-launch under the newest
+    python3.1x found on PATH; otherwise stop with a clear message instead of
+    letting lessons die with confusing SyntaxErrors.
+    """
+    if sys.version_info >= MIN_PYTHON:
+        return
+    import shutil
+    if not os.environ.get("PYLEARN_NO_REEXEC"):
+        for name in ("python3.14", "python3.13", "python3.12"):
+            exe = shutil.which(name)
+            if exe:
+                os.execve(exe, [exe, *sys.argv], {**os.environ, "PYLEARN_NO_REEXEC": "1"})
+    want = ".".join(map(str, MIN_PYTHON))
+    have = ".".join(map(str, sys.version_info[:3]))
+    sys.exit(f"pylearn needs Python {want}+ but this is {have} ({sys.executable}).\n"
+             f"Install a newer Python (e.g. `brew install python@3.13`) and run "
+             f"`python3.13 learn.py` instead of `python3 learn.py`.")
+
+
+ensure_supported_python()
+
 CHAPTER_RE = re.compile(r"^(\d{2})_")          # folders like 03_collections
 LESSON_RE = re.compile(r"^(\d{2})_.*\.py$")    # files   like 02_dicts.py
 

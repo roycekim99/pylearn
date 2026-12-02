@@ -15,6 +15,9 @@ from typing import (TypedDict, Required, NotRequired, Literal, Final,
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. TypedDict: a dict with known keys
+# ===========================================================================
 section("1. TypedDict: a dict with known keys")
 
 # Looks like a class, IS a plain dict at runtime. A checker knows h["ip"]
@@ -42,6 +45,9 @@ demo("Patch.__required_keys__")
 note("Use TypedDict for data you RECEIVE as dicts (json.loads, APIs).",
      "For data you create, a dataclass is usually nicer.")
 
+# ===========================================================================
+# 2. Literal: only these exact values
+# ===========================================================================
 section("2. Literal: only these exact values")
 
 Status = Literal["up", "down", "degraded"]
@@ -56,6 +62,9 @@ demo("get_args(Status)")
 demo("'UP' in get_args(Status)")
 note("Pattern: define the Literal once, use it for hints AND runtime checks.")
 
+# ===========================================================================
+# 3. Final: don't reassign (says the checker)
+# ===========================================================================
 section("3. Final: don't reassign (says the checker)")
 
 MAX_RETRIES: Final = 3
@@ -70,6 +79,9 @@ demo("Config.TIMEOUT")
 note("Final is purely for the checker (and readers). For real immutability",
      "use a frozen dataclass or a MappingProxyType (11/05).")
 
+# ===========================================================================
+# 4. overload: one function, several signatures
+# ===========================================================================
 section("4. overload: one function, several signatures")
 
 # A checker reads the @overload stubs to learn: str in -> str out, bytes in
@@ -95,6 +107,9 @@ demo("get_overloads(normalise)[0]('x')")   # a bare stub just returns None (body
 note("Use overload when the RETURN type depends on the ARGUMENT type.",
      "If all overloads return the same type, a union parameter is simpler.")
 
+# ===========================================================================
+# 5. NewType: distinct names for the same runtime type
+# ===========================================================================
 section("5. NewType: distinct names for the same runtime type")
 
 # UserId is an int to Python, but a different type to a checker, so you
@@ -109,6 +124,9 @@ demo("UserId")
 demo("isinstance(uid, UserId)")            # TypeError: NewType isn't a class
 demo("UserId(5) + Port(22)")               # runtime: 27. Checker: error.
 
+# ===========================================================================
+# 6. Annotated: attach metadata to a type
+# ===========================================================================
 section("6. Annotated: attach metadata to a type")
 
 # Annotated[T, meta...] is T to a checker; the metadata is for YOUR tools
@@ -124,6 +142,9 @@ demo("get_type_hints(wait, include_extras=True)")   # metadata kept
 demo("get_type_hints(wait, include_extras=True)['load'].__metadata__")
 demo("Percent.__origin__")
 
+# ===========================================================================
+# 7. TypeGuard and TypeIs, briefly
+# ===========================================================================
 section("7. TypeGuard and TypeIs, briefly")
 
 # A function returning TypeGuard[X] (3.10) / TypeIs[X] (3.13) tells a
@@ -142,8 +163,14 @@ demo("is_str_list(['nas', 'raspi'])")
 demo("is_str_list(['nas', 5])")
 demo("TypeIs is not None")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_is_status(value) -> bool:
     """True if value is one of the allowed Status literals ("up", "down",
@@ -176,6 +203,9 @@ def ex_unit_of(fn, param: str) -> str | None:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("is_status up", ex_is_status, True, "up")
 check("is_status wrong case", ex_is_status, False, "UP")

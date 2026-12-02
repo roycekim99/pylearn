@@ -18,6 +18,9 @@ from fractions import Fraction
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. math essentials
+# ===========================================================================
 section("1. math essentials")
 
 demo("math.sqrt(2), math.pi, math.e")
@@ -40,6 +43,9 @@ demo("math.isnan(float('nan'))")
 demo("math.log(100, 10), math.log2(8), math.log10(1000)")
 demo("math.sqrt(-1)")                          # ValueError (use cmath for complex)
 
+# ===========================================================================
+# 2. random: reproducible pseudo-randomness
+# ===========================================================================
 section("2. random: reproducible pseudo-randomness")
 
 # random is a deterministic generator (Mersenne Twister). Seed it and you get
@@ -60,6 +66,9 @@ rng = random.Random(7)
 demo("rng.randint(1, 100)")
 demo("random.Random(7).randint(1, 100) == rng.randint(1, 100)")  # False: rng has advanced
 
+# ===========================================================================
+# 3. secrets: when randomness must be unguessable
+# ===========================================================================
 section("3. secrets: when randomness must be unguessable")
 
 # random is predictable by design. For passwords, tokens, keys use secrets,
@@ -71,6 +80,9 @@ demo("secrets.randbelow(10) < 10")
 demo("secrets.compare_digest('abc', 'abc')")   # constant-time string compare for secrets
 note("Never build a password reset token from random.*; use secrets.token_urlsafe().")
 
+# ===========================================================================
+# 4. statistics: quick descriptive numbers
+# ===========================================================================
 section("4. statistics: quick descriptive numbers")
 
 temps = [21.5, 21.7, 22.0, 22.4, 35.9]         # one sensor glitch at the end
@@ -85,6 +97,9 @@ demo("statistics.stdev([5.0])")                # StatisticsError: needs 2 points
 demo("statistics.mean([])")                    # StatisticsError
 demo("statistics.quantiles(temps, n=4)")
 
+# ===========================================================================
+# 5. decimal: exact base-10 arithmetic
+# ===========================================================================
 section("5. decimal: exact base-10 arithmetic")
 
 # Floats are binary fractions; 0.1 cannot be represented exactly. Decimal
@@ -99,6 +114,9 @@ demo("Decimal(1) / Decimal(3)")
 demo("Decimal('10.50').normalize(), Decimal('10.50') * 3")   # trailing zeros are kept unless you ask
 demo("Decimal('2.50') + 1.5")                  # TypeError: Decimal + float is refused
 
+# ===========================================================================
+# 6. fractions: exact rational numbers
+# ===========================================================================
 section("6. fractions: exact rational numbers")
 
 demo("Fraction(1, 3) + Fraction(1, 6)")
@@ -109,8 +127,14 @@ demo("Fraction(3, 4) * 2, float(Fraction(3, 4))")
 note("Decimal for money/reporting; Fraction for ratios that must stay exact;",
      "float for science and speed, compared with math.isclose.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_round_half_up(x: float, places: int) -> float:
     """
@@ -158,6 +182,9 @@ def ex_token(n_bytes: int) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("round_half_up 2.5", ex_round_half_up, 3.0, 2.5, 0)
 check("round_half_up 2.675", ex_round_half_up, 2.68, 2.675, 2)

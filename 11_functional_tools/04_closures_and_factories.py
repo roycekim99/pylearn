@@ -11,6 +11,9 @@ be overkill.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. A function factory
+# ===========================================================================
 section("1. A function factory")
 
 # make_multiplier returns a brand-new function each time it is called.
@@ -30,6 +33,9 @@ demo("double.__name__")         # ... both named 'multiply'
 note("make_multiplier has RETURNED, yet `double` still knows factor == 2.",
      "That remembering is what makes it a closure.")
 
+# ===========================================================================
+# 2. Counters and nonlocal
+# ===========================================================================
 section("2. Counters and nonlocal")
 
 # Reading an outer variable just works. REBINDING one needs `nonlocal`,
@@ -71,6 +77,9 @@ record = make_logger()
 record("boot"); record("mount /vault")
 demo("record('start docker')")
 
+# ===========================================================================
+# 3. Configuring behaviour with closures
+# ===========================================================================
 section("3. Configuring behaviour with closures")
 
 # Factories let you bake settings in once and hand out a simple callable.
@@ -93,6 +102,9 @@ def make_tagger(prefix):
 warn = make_tagger("WARN")
 demo("warn('disk at 91%')")
 
+# ===========================================================================
+# 4. Closures vs classes
+# ===========================================================================
 section("4. Closures vs classes")
 
 # The same counter as a class. Both are valid; pick by taste and size:
@@ -116,6 +128,9 @@ c.reset()
 demo("c()")
 note("A closure's state is hidden -- a feature until you need to debug it.")
 
+# ===========================================================================
+# 5. Looking inside a closure
+# ===========================================================================
 section("5. Looking inside a closure")
 
 # The captured variables live in `cells`, reachable via __closure__.
@@ -129,6 +144,9 @@ demo("clicks.__closure__[0].cell_contents")      # the counter's current value
 note("co_freevars and __closure__ line up index by index.",
      "Debuggers and inspect.getclosurevars() use exactly this.")
 
+# ===========================================================================
+# 6. The late-binding bug (recap) and the fix
+# ===========================================================================
 section("6. The late-binding bug (recap) and the fix")
 
 # Closures capture VARIABLES, not values. All three lambdas share the one
@@ -148,8 +166,14 @@ adders = [make_adder(i) for i in range(3)]
 demo("[add(10) for add in adders]")
 demo("[a.__closure__[0].cell_contents for a in adders]")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_make_counter(start: int = 0):
     """
@@ -186,6 +210,9 @@ def ex_captured(fn) -> dict:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _counter_ok():
     c = ex_make_counter(10)
@@ -208,6 +235,6 @@ check("make_adders no late binding", _adders_ok, True)
 check("make_adders zero", ex_make_adders, [], 0)
 check("captured multiplier", ex_captured, {"factor": 7}, make_multiplier(7))
 check("captured validator", ex_captured, {"hi": 85, "lo": 0}, make_validator(0, 85))
-check("captured plain function", ex_captured, {}, len)
+check("captured plain function", ex_captured, {}, make_multiplier)
 
 summary()

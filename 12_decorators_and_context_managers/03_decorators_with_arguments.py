@@ -14,6 +14,9 @@ from functools import partial, wraps
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Three levels: factory -> decorator -> wrapper
+# ===========================================================================
 section("1. Three levels: factory -> decorator -> wrapper")
 
 # repeat(n) is a FACTORY: it builds and returns a decorator configured by n.
@@ -37,6 +40,9 @@ def blink(led):
 
 demo("blink('green')")
 
+# ===========================================================================
+# 2. The classic mistake: forgetting the parentheses
+# ===========================================================================
 section("2. The classic mistake: forgetting the parentheses")
 
 # @repeat with no () passes the FUNCTION as n. No error yet ...
@@ -48,6 +54,9 @@ demo("oops")                                # it's the inner `decorator`, waitin
 demo("oops()")                              # TypeError: missing argument 'fn'
 note("Lesson: a factory used without () silently returns the wrong layer.")
 
+# ===========================================================================
+# 3. A decorator that works both as @dec and @dec(args)
+# ===========================================================================
 section("3. A decorator that works both as @dec and @dec(args)")
 
 # Pattern: fn is None when called with arguments only. Return a partial of
@@ -74,6 +83,9 @@ demo("plain()")
 demo("warned()")
 demo("tagged(tag='X')")                     # the intermediate partial object
 
+# ===========================================================================
+# 4. Class-based decorators: __call__ gives you state
+# ===========================================================================
 section("4. Class-based decorators: __call__ gives you state")
 
 # Any object with __call__ can decorate. A class is handy when the wrapper
@@ -102,6 +114,9 @@ demo("type(poll).__name__")                 # poll is now a CountCalls instance
 note("Gotcha: a CountCalls INSTANCE on a method won't receive self, because",
      "it lacks __get__ (plain functions have one). Chapter 17 (descriptors).")
 
+# ===========================================================================
+# 5. Decorating methods, classmethod and staticmethod
+# ===========================================================================
 section("5. Decorating methods, classmethod and staticmethod")
 
 # A function decorator works on methods unchanged: `self` is just args[0].
@@ -141,8 +156,14 @@ def try_wrong_order():
 
 demo("try_wrong_order()")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_repeat(n: int):
     """
@@ -181,6 +202,9 @@ def ex_make_call_counter():
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _clamp_ok():
     def temp(x):

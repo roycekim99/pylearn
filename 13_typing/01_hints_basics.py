@@ -14,6 +14,9 @@ from typing import Any, Optional
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Annotating parameters, returns and variables
+# ===========================================================================
 section("1. Annotating parameters, returns and variables")
 
 # `name: type` after a parameter, `-> type` before the colon for the return.
@@ -32,6 +35,9 @@ demo("uptime")
 demo("cpu_temp")               # NameError: annotation alone assigns nothing
 demo("inspect.get_annotations(sys.modules[__name__])")
 
+# ===========================================================================
+# 2. Hints are NOT enforced
+# ===========================================================================
 section("2. Hints are NOT enforced")
 
 # Python does not check hints when you call the function. Wrong types go
@@ -46,6 +52,9 @@ demo("double(None)")           # TypeError -- from the *, not from the hint
 note("A type CHECKER (lesson 05) flags all three bad calls without running",
      "the code. The interpreter never will. Hints are documentation + tooling.")
 
+# ===========================================================================
+# 3. Builtin generics: list[int], dict[str, float], tuple[...]
+# ===========================================================================
 section("3. Builtin generics: list[int], dict[str, float], tuple[...]")
 
 # Since 3.9 the builtin types accept [] for their contents. No import needed.
@@ -68,6 +77,9 @@ demo("isinstance([1], list[int])")   # TypeError: can't isinstance a parameteris
 note("typing.List, typing.Dict etc. are the pre-3.9 spellings. Don't write",
      "them in new code; you will still SEE them in older libraries.")
 
+# ===========================================================================
+# 4. Optional values: X | None
+# ===========================================================================
 section("4. Optional values: X | None")
 
 # "Either a str or None". Since 3.10 write it with |. Optional[str] is the
@@ -89,6 +101,9 @@ def ip_len(host: str) -> int:
 
 demo("ip_len('toaster')")
 
+# ===========================================================================
+# 5. Any, object, and type aliases
+# ===========================================================================
 section("5. Any, object, and type aliases")
 
 # Any switches checking OFF for that value: anything goes in, anything goes
@@ -113,8 +128,14 @@ demo("Reading.__value__")      # evaluated on demand
 note("Use aliases for hints you write more than twice, or that encode a",
      "domain idea ('Reading') rather than a shape ('tuple[str, float]').")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_mean(values: list[float]) -> float:
     """Return the arithmetic mean of values; 0.0 for an empty list.
@@ -144,6 +165,9 @@ def ex_annotations_of(fn) -> dict[str, Any]:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("mean", ex_mean, 3.0, [1.0, 2.0, 6.0])
 check("mean empty", ex_mean, 0.0, [])

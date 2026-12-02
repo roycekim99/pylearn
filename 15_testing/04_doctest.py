@@ -14,6 +14,9 @@ import doctest
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. A docstring with examples
+# ===========================================================================
 section("1. A docstring with examples")
 
 def celsius_to_f(c: float) -> float:
@@ -41,6 +44,9 @@ def run_doctests(obj, **options) -> doctest.TestResults:
 
 demo("run_doctests(celsius_to_f)")
 
+# ===========================================================================
+# 2. What a failure looks like
+# ===========================================================================
 section("2. What a failure looks like")
 
 def mean(values):
@@ -58,6 +64,9 @@ note("The report shows the file, the line, 'Expected' and 'Got'. The second",
      "example claimed 1.0 but mean([1, 2]) is 1.5 — the DOCS were wrong, and",
      "the test caught it. That is the whole point of doctests.")
 
+# ===========================================================================
+# 3. Output is compared as text: the traps
+# ===========================================================================
 section("3. Output is compared as text: the traps")
 
 def show_hosts():
@@ -80,6 +89,9 @@ note("Quotes must match repr ('single'), dicts print in insertion order, floats"
      "docstring, so a REAL tab in the output can never match. Print the repr,",
      "or use NORMALIZE_WHITESPACE (next section).")
 
+# ===========================================================================
+# 4. Flags: ELLIPSIS and NORMALIZE_WHITESPACE
+# ===========================================================================
 section("4. Flags: ELLIPSIS and NORMALIZE_WHITESPACE")
 
 def uptime_report():
@@ -108,6 +120,9 @@ demo("run_doctests(uptime_report, optionflags=FLAGS)")
 note("Other flags: +SKIP (don't run this example), +IGNORE_EXCEPTION_DETAIL,",
      "+FAIL_FAST. Put '# doctest: +FLAG' after the >>> line that needs it.")
 
+# ===========================================================================
+# 5. Testing exceptions in a doctest
+# ===========================================================================
 section("5. Testing exceptions in a doctest")
 
 def safe_div(a, b):
@@ -122,6 +137,9 @@ def safe_div(a, b):
 # The header line and the last line matter; the middle is replaced by '...'.
 demo("run_doctests(safe_div)")
 
+# ===========================================================================
+# 6. Running them for real, and when to use them
+# ===========================================================================
 section("6. Running them for real, and when to use them")
 
 # In a module:  if __name__ == "__main__": doctest.testmod()
@@ -134,8 +152,14 @@ note("Doctests SHINE for: pure functions, small outputs, README/tutorial files",
      "big or unstable outputs, and anything you'd want a fixture for. Use",
      "unittest/pytest there, and keep ONE pretty example in the docstring.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_normalize(text: str) -> str:
     """
@@ -166,6 +190,9 @@ def ex_median(values: list) -> float:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _median_examples_ok() -> bool:
     ex_median([1])                      # raises Todo while unsolved -> TODO on the board

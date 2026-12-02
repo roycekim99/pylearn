@@ -16,6 +16,9 @@ import re
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Raw strings: always write patterns as r'...'
+# ===========================================================================
 section("1. Raw strings: always write patterns as r'...'")
 
 # Backslashes mean something to Python AND to regex. In a normal string
@@ -25,6 +28,9 @@ demo("len('\\n'), len(r'\\n')")        # 1 vs 2 characters
 demo("r'\\d+' == '\\\\d+'")            # the same pattern, written two ways
 note("Rule: every regex pattern is an r-string. No exceptions, no thinking.")
 
+# ===========================================================================
+# 2. search, match, fullmatch — and the Match object
+# ===========================================================================
 section("2. search, match, fullmatch — and the Match object")
 
 line = "nas: disk 91% used, inode 12% used"
@@ -44,6 +50,9 @@ demo("bool(m)")                  # Match objects are truthy; None is falsy
 demo("re.search(r'nvme', line).group()")
 note("Always `if m := re.search(...):` (walrus, 3.8+) before using m.")
 
+# ===========================================================================
+# 3. findall vs finditer
+# ===========================================================================
 section("3. findall vs finditer")
 
 demo("re.findall(r'\\d+%', line)")             # list of strings
@@ -54,6 +63,9 @@ note("findall changes shape depending on how many groups you have.",
 for m in re.finditer(r"(\w+) (\d+)%", line):
     print(f"    {m.group(1):<6} {m.group(2):>3}%  at {m.span()}")
 
+# ===========================================================================
+# 4. Groups, named groups, alternation, character classes
+# ===========================================================================
 section("4. Groups, named groups, alternation, character classes")
 
 log = "2026-12-02 10:15:03 [ERROR] nginx: upstream timed out"
@@ -75,6 +87,9 @@ demo("re.findall(r'\\b(?:nas|raspi|jetson)\\b', 'nas raspi2 jetson nasty')")
 demo("re.findall(r'[A-Z][a-z]+', 'Jetson Orin on the Home LAN')")
 demo("re.search(r'(\\w)\\1', 'bookkeeper').group()")   # \1 backreference: a doubled letter
 
+# ===========================================================================
+# 5. sub and split
+# ===========================================================================
 section("5. sub and split")
 
 demo("re.sub(r'\\d', '#', 'card 4242 pin 1234')")
@@ -86,6 +101,9 @@ demo("re.sub(r'\\d+', lambda m: str(int(m.group()) * 2), 'load 3 of 8')")
 demo("re.split(r'[,;]\\s*', 'nas, raspi;jetson,  hp2')")   # split on a pattern
 demo("re.split(r'(\\d+)', 'eth0 wlan1')")                  # capture group -> separators kept
 
+# ===========================================================================
+# 6. Flags and compile()
+# ===========================================================================
 section("6. Flags and compile()")
 
 demo("re.findall(r'error', 'Error ERROR error', re.IGNORECASE)")
@@ -108,6 +126,9 @@ note("Note the catch: \\d{1,3} happily matches 999. Validate ranges in Python",
 note("compile() once at module level when you reuse a pattern; re caches",
      "recent patterns anyway, so the win is readability plus .findall/.sub methods.")
 
+# ===========================================================================
+# 7. Greedy vs lazy quantifiers
+# ===========================================================================
 section("7. Greedy vs lazy quantifiers")
 
 html = "<b>nas</b> and <b>raspi</b>"
@@ -117,6 +138,9 @@ demo("re.findall(r'<b>[^<]*</b>', html)")  # often better: 'anything but <'
 note("Greedy is the default for * + ? {}. Add ? to make them lazy.",
      "Lazy still scans forward char by char; a negated class is faster and clearer.")
 
+# ===========================================================================
+# 8. Patterns you will actually reuse
+# ===========================================================================
 section("8. Patterns you will actually reuse")
 
 HOSTNAME = re.compile(r"^(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))*$", re.I)
@@ -127,6 +151,9 @@ demo("KV.findall('user=royce msg=\"disk full\" level=warn')")
 DURATION = re.compile(r"(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?")
 demo("DURATION.fullmatch('1h30m').groups()")     # optional groups -> None when absent
 
+# ===========================================================================
+# 9. When NOT to use regex
+# ===========================================================================
 section("9. When NOT to use regex")
 
 note("- A fixed string: `'ERROR' in line`, line.startswith(), .split(',').",
@@ -136,8 +163,14 @@ note("- A fixed string: `'ERROR' in line`, line.startswith(), .split(',').",
      "  on crafted input (catastrophic backtracking). Keep quantifiers simple.")
 demo("'ERROR' in log")           # same question as re.search(r'ERROR', log), no regex
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_extract_ips(text: str) -> list:
     """
@@ -178,6 +211,9 @@ def ex_camel_to_snake(name: str) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("extract_ips", ex_extract_ips, ["10.47.1.5", "10.47.1.3"], "nas 10.47.1.5, pi 10.47.1.3")
 check("extract_ips: none", ex_extract_ips, [], "no addresses here, 1.2 is not one")

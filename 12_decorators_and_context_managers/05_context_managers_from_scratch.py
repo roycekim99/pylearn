@@ -14,6 +14,9 @@ import time
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. The protocol
+# ===========================================================================
 section("1. The protocol")
 
 # with EXPR as NAME:   is roughly:
@@ -34,6 +37,9 @@ with Door() as got:
 
 demo("Door().__enter__()")                # nothing stops you calling them yourself
 
+# ===========================================================================
+# 2. What __exit__ receives
+# ===========================================================================
 section("2. What __exit__ receives")
 
 # On a clean exit all three are None. On an exception they describe it,
@@ -53,6 +59,9 @@ def raise_inside():
 
 demo("raise_inside()")                     # __exit__ printed, then the error escaped
 
+# ===========================================================================
+# 3. Swallow or propagate: the return value of __exit__
+# ===========================================================================
 section("3. Swallow or propagate: the return value of __exit__")
 
 # Return True  -> "handled", the exception is suppressed.
@@ -75,6 +84,9 @@ demo("protected((ValueError,), KeyError('nope'))")            # propagates
 note("Swallow narrowly, like an except clause. `return True` for everything",
      "hides bugs. When swallowed, execution resumes AFTER the with-block.")
 
+# ===========================================================================
+# 4. Reentrant or not?
+# ===========================================================================
 section("4. Reentrant or not?")
 
 # Many context managers can't be entered twice at once. A file closed on
@@ -100,6 +112,9 @@ demo("nest_session()")
 note("A depth counter instead of a flag makes a manager *reentrant*:",
      "threading.RLock works that way; threading.Lock does not.")
 
+# ===========================================================================
+# 5. A timer
+# ===========================================================================
 section("5. A timer")
 
 class Timer:
@@ -113,6 +128,9 @@ with Timer() as t:
     total = sum(range(200_000))
 demo("t.elapsed >= 0")                     # `as t` works because __enter__ returned self
 
+# ===========================================================================
+# 6. Temporarily change directory, always change back
+# ===========================================================================
 section("6. Temporarily change directory, always change back")
 
 class cd:                                   # lower-case: it reads like a verb in `with cd(...)`
@@ -140,8 +158,14 @@ with tempfile.TemporaryDirectory() as tmp:
     demo("os.getcwd() == before")            # restored despite the exception
 note("Python 3.11+ ships this as contextlib.chdir. Next lesson: contextlib.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_make_tracker():
     """
@@ -171,6 +195,9 @@ def ex_make_env(name: str, value: str):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _tracker_ok():
     with ex_make_tracker() as t:

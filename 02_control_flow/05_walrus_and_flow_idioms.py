@@ -14,6 +14,9 @@ import re
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. The walrus: assign AND use in one expression
+# ===========================================================================
 section("1. The walrus: assign AND use in one expression")
 
 # `name := value` assigns like `=` but is an EXPRESSION, so it can live
@@ -38,6 +41,9 @@ demo("(n := 5) ** 2")          # as an expression it yields the value assigned
 demo("n")                      # ...and the name sticks around afterwards
 demo("compile('n := 6', '<s>', 'exec')")   # bare statement form is a SyntaxError
 
+# ===========================================================================
+# 2. Walrus in while: the read-until-empty loop
+# ===========================================================================
 section("2. Walrus in while: the read-until-empty loop")
 
 # The pattern `while chunk := stream.read(4):` replaces the clunky
@@ -56,6 +62,9 @@ while (x := next(it, None)) is not None:
     total += x
 demo("total")
 
+# ===========================================================================
+# 3. Walrus in comprehensions: compute once, use twice
+# ===========================================================================
 section("3. Walrus in comprehensions: compute once, use twice")
 
 def disk_usage(host):              # pretend this is slow (ssh + df)
@@ -68,6 +77,9 @@ demo("{h: u for h in hosts if (u := disk_usage(h)) > 50}")
 note("Rule of thumb: use := only when it removes a repeated call or a",
      "duplicated line. If it just saves one line, don't.")
 
+# ===========================================================================
+# 4. Early return instead of nesting
+# ===========================================================================
 section("4. Early return instead of nesting")
 
 def pick_backup_target(hosts, free_gb):
@@ -82,6 +94,9 @@ def pick_backup_target(hosts, free_gb):
 demo("pick_backup_target(['raspi', 'nas'], {'raspi': 20, 'nas': 800})")
 demo("pick_backup_target([], {})")
 
+# ===========================================================================
+# 5. Kill the flag variable
+# ===========================================================================
 section("5. Kill the flag variable")
 
 readings = [0.4, 1.7, 0.9, 3.2]
@@ -108,6 +123,9 @@ demo("all(r < 5 for r in readings)")
 demo("any([])")                                       # vacuous: nothing is True
 demo("all([])")                                       # vacuous: nothing is False
 
+# ===========================================================================
+# 6. pass, ..., continue
+# ===========================================================================
 section("6. pass, ..., continue")
 
 # `pass` = "do nothing, syntactically I need a statement here".
@@ -138,8 +156,14 @@ for h in hosts:
 # Invert the condition instead:  if not ok: handle()
 note("Every `pass` in a finished file is a question: why is this block empty?")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_first_long_word(words: list, n: int) -> str | None:
     """
@@ -176,6 +200,9 @@ def ex_port_report(ports: list) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("first_long_word", ex_first_long_word, "jetson", ["nas", "jetson", "raspi"], 4)
 check("first_long_word none", ex_first_long_word, None, ["a", "bb"], 5)

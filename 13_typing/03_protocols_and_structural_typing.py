@@ -13,6 +13,9 @@ from typing import Protocol, runtime_checkable, SupportsFloat, SupportsIndex, Su
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Duck typing, the informal version
+# ===========================================================================
 section("1. Duck typing, the informal version")
 
 class Nas:
@@ -31,6 +34,9 @@ demo("check_all([Nas(), Printer()])")
 demo("check_all([Rock()])")         # AttributeError at the point of use
 note("Works, but nothing TELLS the reader or a checker what `devices` needs.")
 
+# ===========================================================================
+# 2. Protocol: write the duck down
+# ===========================================================================
 section("2. Protocol: write the duck down")
 
 # A Protocol lists the methods/attributes required. Classes don't inherit
@@ -46,6 +52,9 @@ demo("check_typed([Nas(), Printer()])")
 note("A checker now rejects check_typed([Rock()]) before you run it.",
      "Nas never mentions Pingable -- that is the point.")
 
+# ===========================================================================
+# 3. runtime_checkable: isinstance against a Protocol
+# ===========================================================================
 section("3. runtime_checkable: isinstance against a Protocol")
 
 # By default Protocols are for checkers only. @runtime_checkable enables
@@ -74,6 +83,9 @@ demo("isinstance(Nas, HasName)")           # the class object has no .name
 demo("issubclass(Nas, HasName)")           # TypeError for non-method protocols
 demo("isinstance(type('X', (), {'name': 'x'})(), HasName)")
 
+# ===========================================================================
+# 4. Callable, Iterable, Iterator, Sequence
+# ===========================================================================
 section("4. Callable, Iterable, Iterator, Sequence")
 
 # Callable[[arg types], return type]. Import from collections.abc (3.9+).
@@ -106,6 +118,9 @@ demo("middle(gen)")                       # a generator can't be indexed: TypeEr
 note("Return the NARROW type you actually build (list[str]) and accept the",
      "WIDE one you actually need (Iterable[str]). Callers thank you.")
 
+# ===========================================================================
+# 5. SupportsX: the stdlib's own tiny protocols
+# ===========================================================================
 section("5. SupportsX: the stdlib's own tiny protocols")
 
 # typing ships Protocols for dunder-based abilities: SupportsInt, SupportsFloat,
@@ -125,6 +140,9 @@ def as_float(x: SupportsFloat) -> float:
 demo("as_float(Celsius(21.5))")
 demo("isinstance(Celsius(0), SupportsFloat)")
 
+# ===========================================================================
+# 6. Protocol or ABC?
+# ===========================================================================
 section("6. Protocol or ABC?")
 
 note("Protocol: you don't control the classes (builtins, other libraries),",
@@ -133,8 +151,14 @@ note("Protocol: you don't control the classes (builtins, other libraries),",
      "  need register(), or want instantiation of incomplete classes to fail.",
      "Both can be combined: an ABC can also be a Protocol's conformant.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_make_protocol():
     """
@@ -167,6 +191,9 @@ def ex_implements(obj, *names: str) -> bool:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _protocol_ok():
     P = ex_make_protocol()

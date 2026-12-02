@@ -14,6 +14,9 @@ import json
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Subclass, override, extend with super()
+# ===========================================================================
 section("1. Subclass, override, extend with super()")
 
 
@@ -47,6 +50,9 @@ demo("[c.__name__ for c in TLSService.__mro__]")  # the order attribute lookup w
 note("super() means 'the NEXT class in the MRO after me', not 'my parent'.",
      "That distinction only matters with multiple inheritance — section 2.")
 
+# ===========================================================================
+# 2. Multiple inheritance and the diamond
+# ===========================================================================
 section("2. Multiple inheritance and the diamond")
 
 
@@ -87,6 +93,9 @@ def make_broken():
 
 demo("make_broken()")                 # TypeError: Cannot create a consistent MRO
 
+# ===========================================================================
+# 3. Mixins: small classes that add one capability
+# ===========================================================================
 section("3. Mixins: small classes that add one capability")
 
 
@@ -105,6 +114,9 @@ demo("Reading('nas', 41.5).to_json()")
 note("A mixin has no __init__ and no state of its own; it is named for what",
      "it ADDS (Comparable, Serializable) and is never instantiated directly.")
 
+# ===========================================================================
+# 4. isinstance / issubclass, and a surprise
+# ===========================================================================
 section("4. isinstance / issubclass, and a surprise")
 
 demo("isinstance(web, Service)")      # subclass instances count
@@ -115,6 +127,9 @@ demo("isinstance(True, int), True + True")   # bool is a subclass of int
 note("Prefer isinstance over type(x) == T so subclasses keep working.",
      "Prefer neither when duck typing will do (lesson 06).")
 
+# ===========================================================================
+# 5. Composition over inheritance
+# ===========================================================================
 section("5. Composition over inheritance")
 
 
@@ -152,8 +167,14 @@ note("Inherit when the subclass truly IS the base type everywhere the base is",
      "API is bigger than yours. Delegation is a few lines; a leaky subclass",
      "is a bug factory. Also: list.extend() does NOT call your append().")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 class Animal:
     def __init__(self, name: str):
@@ -230,6 +251,9 @@ def ex_history(items: list, n: int) -> tuple[list, int, bool]:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("dog describe", ex_dog, "Rex says Woof and can sit", "Rex", "sit")
 check("mro_names diamond", ex_mro_names, ["App", "Logging", "Metrics", "Base", "object"], App)

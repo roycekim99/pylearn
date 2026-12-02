@@ -43,7 +43,9 @@ def run(testcase_cls, verbosity=2) -> unittest.TestResult:
     suite = unittest.TestLoader().loadTestsFromTestCase(testcase_cls)
     return unittest.TextTestRunner(stream=sys.stdout, verbosity=verbosity).run(suite)
 
-
+# ===========================================================================
+# 1. TestCase and the assert methods
+# ===========================================================================
 section("1. TestCase and the assert methods")
 
 class TestStack(unittest.TestCase):
@@ -73,6 +75,9 @@ demo("result.testsRun, result.wasSuccessful()")
 note("Prefer assertEqual(a, b) over assertTrue(a == b): the failure message",
      "then shows BOTH values and a diff for strings, lists and dicts.")
 
+# ===========================================================================
+# 2. setUp / tearDown: fresh fixtures for every test
+# ===========================================================================
 section("2. setUp / tearDown: fresh fixtures for every test")
 
 class TestWithTempDir(unittest.TestCase):
@@ -103,6 +108,9 @@ run(TestWithTempDir)
 note("Tests must not depend on each other or on the order they run in.",
      "setUp gives each one a pristine world. addCleanup(fn) is the flexible cousin.")
 
+# ===========================================================================
+# 3. subTest: one test, many inputs
+# ===========================================================================
 section("3. subTest: one test, many inputs")
 
 class TestDurations(unittest.TestCase):
@@ -117,6 +125,9 @@ demo("result.testsRun, len(result.failures)")
 note("Without subTest the loop stops at the first failure and you learn nothing",
      "about the rest. With it you see ALL failing cases, labelled with their params.")
 
+# ===========================================================================
+# 4. Skipping and expected failures
+# ===========================================================================
 section("4. Skipping and expected failures")
 
 class TestSkips(unittest.TestCase):
@@ -139,6 +150,9 @@ class TestSkips(unittest.TestCase):
 result = run(TestSkips)
 demo("len(result.skipped), len(result.expectedFailures)")
 
+# ===========================================================================
+# 5. assertRaises as a context manager
+# ===========================================================================
 section("5. assertRaises as a context manager")
 
 class TestErrors(unittest.TestCase):
@@ -160,6 +174,9 @@ run(TestErrors)
 note("Keep ONLY the raising line inside the `with` block. If setup code raises",
      "the same exception type, the test passes for the wrong reason.")
 
+# ===========================================================================
+# 6. Running from the command line
+# ===========================================================================
 section("6. Running from the command line")
 
 note("python -m unittest                      # discover test*.py in the current dir",
@@ -167,8 +184,14 @@ note("python -m unittest                      # discover test*.py in the current
      "python -m unittest -k pop -v            # only tests whose name contains 'pop'",
      "python -m unittest discover -s tests    # discovery in a folder")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_count_assert_methods() -> int:
     """
@@ -198,6 +221,9 @@ def ex_make_stack_tests(stack_cls) -> type:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 class _Sample(unittest.TestCase):
     def test_pass(self):

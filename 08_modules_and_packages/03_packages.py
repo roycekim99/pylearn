@@ -19,6 +19,9 @@ from pathlib import Path
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Build a package on disk
+# ===========================================================================
 section("1. Build a package on disk")
 
 # Layout we are about to write (a tiny homelab toolkit):
@@ -77,6 +80,9 @@ def scan(subnet):
 sys.path.insert(0, str(root))
 importlib.invalidate_caches()           # files created after startup -> refresh the finder's cache
 
+# ===========================================================================
+# 2. Importing the package
+# ===========================================================================
 section("2. Importing the package")
 
 import homelab                          # runs __init__.py, which imports .hosts
@@ -93,6 +99,9 @@ demo("homelab.net.scan.scan('10.47.1')")
 demo("homelab.net.scan.pkg_name")
 note("`import a.b.c` binds only `a`; a.b and a.b.c become attributes.")
 
+# ===========================================================================
+# 3. __all__ and star imports
+# ===========================================================================
 section("3. __all__ and star imports")
 
 # Star-import into a scratch namespace so we can see what it binds
@@ -104,6 +113,9 @@ demo("sorted(k for k in ns if not k.startswith('__b'))")
 ns2 = {}; exec("from homelab.hosts import *", ns2)
 demo("sorted(k for k in ns2 if not k.startswith('__'))")  # _internal is excluded
 
+# ===========================================================================
+# 4. Relative imports only work INSIDE a package
+# ===========================================================================
 section("4. Relative imports only work INSIDE a package")
 
 # A relative import needs __package__ to resolve "."; a top-level module
@@ -118,6 +130,9 @@ note("This is also why `python homelab/net/scan.py` fails but",
 # importlib.import_module understands relative names if you tell it the package:
 demo("importlib.import_module('.hosts', 'homelab').__name__")
 
+# ===========================================================================
+# 5. Namespace packages (no __init__.py)
+# ===========================================================================
 section("5. Namespace packages (no __init__.py)")
 
 # PEP 420: a folder WITHOUT __init__.py is still importable. The twist: one
@@ -141,6 +156,9 @@ for name in [n for n in sys.modules if n.split(".")[0] in ("homelab", "tools")]:
 sys.path[:] = [p for p in sys.path if not p.startswith(str(root))]
 shutil.rmtree(root)
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
 # Scratch directory for the exercises; atexit removes it AFTER summary().
@@ -148,6 +166,9 @@ EX_DIR = Path(tempfile.mkdtemp(prefix="pylearn_pkg_ex_"))
 atexit.register(shutil.rmtree, EX_DIR, ignore_errors=True)
 sys.path.insert(0, str(EX_DIR))
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_make_package(parent: str, name: str, modules: dict[str, str]) -> str:
     """
@@ -188,6 +209,9 @@ def ex_public_api(module) -> list[str]:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 import json, math, types  # noqa: E401
 

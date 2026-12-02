@@ -8,6 +8,9 @@ and f-strings — the modern way to format. Chapter 05 goes much deeper.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Writing string literals
+# ===========================================================================
 section("1. Writing string literals")
 
 demo("'single quotes'")
@@ -25,6 +28,9 @@ demo("multi.count('\\n')")            # triple quotes allow real newlines
 demo("'abc' 'def'")                   # adjacent literals concatenate at compile time
 demo("len('homelab')")
 
+# ===========================================================================
+# 2. Indexing and slicing
+# ===========================================================================
 section("2. Indexing and slicing")
 
 s = "jetson-orin"
@@ -39,6 +45,9 @@ demo("s[100:200]")                    # slices never raise; indexes do:
 demo("s[100]")
 note("Slice = [start:stop:step]. stop is exclusive so s[:n] + s[n:] == s.")
 
+# ===========================================================================
+# 3. Strings are immutable
+# ===========================================================================
 section("3. Strings are immutable")
 
 demo("s.upper()")                     # every method returns a NEW string
@@ -46,6 +55,9 @@ demo("s")                             # s unchanged
 s2 = s.replace("orin", "nano")        # to 'change' a string, rebind the name
 demo("s2")
 
+# ===========================================================================
+# 4. Everyday methods
+# ===========================================================================
 section("4. Everyday methods")
 
 line = "  nas, raspi ,jetson  "
@@ -61,6 +73,9 @@ demo("'orin' in s")                   # membership test: the pythonic 'contains'
 demo("'7'.isdigit(), 'ab'.isalpha(), ''.isdigit()")
 demo("'42'.zfill(5), 'hi'.center(8, '*')")
 
+# ===========================================================================
+# 5. f-strings
+# ===========================================================================
 section("5. f-strings")
 
 name, cores, load = "jetson", 6, 0.73456
@@ -80,14 +95,23 @@ demo("f'{{literal braces}}'")
 note("Before f-strings: 'Hello %s' % name  and  'Hello {}'.format(name).",
      "You'll see them in old code; write f-strings yourself.")
 
+# ===========================================================================
+# 6. Converting other things to strings
+# ===========================================================================
 section("6. Converting other things to strings")
 
 demo("str(42), str(3.0), str(None), str([1, 2])")
 demo("repr('hi'), str('hi')")          # repr is for developers, str for users
 demo("'cores: ' + str(cores)")        # or just use an f-string
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_initials(full_name: str) -> str:
     """'Grace Hopper' -> 'G.H.'   'ada lovelace' -> 'A.L.'  (uppercase, dots after each)"""
@@ -115,6 +139,9 @@ def ex_table_row(host: str, ip: str, up: bool) -> str:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("initials", ex_initials, "G.H.", "Grace Hopper")
 check("initials lowercase", ex_initials, "A.L.", "ada lovelace")

@@ -13,6 +13,9 @@ import sys
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Annotations are metadata, not enforcement
+# ===========================================================================
 section("1. Annotations are metadata, not enforcement")
 
 # `name: type` after a parameter and `-> type` before the colon are HINTS.
@@ -26,6 +29,9 @@ demo("ping.__annotations__")         # where the hints live (a plain dict)
 note("Nothing checks hints at runtime unless YOU do. Tools like mypy and",
      "pyright check them statically; editors use them for autocompletion.")
 
+# ===========================================================================
+# 2. Basic hints
+# ===========================================================================
 section("2. Basic hints")
 
 # Builtin types are hints. Since 3.9 the collection types take parameters
@@ -55,6 +61,9 @@ demo("retries")
 demo("pending")                      # NameError — it was never assigned
 demo("sys.modules[__name__].__annotations__['pending']")   # ...but the hint is recorded
 
+# ===========================================================================
+# 3. Optional values: X | None
+# ===========================================================================
 section("3. Optional values: X | None")
 
 # A function that might return nothing says so. `str | None` (3.10+) reads
@@ -70,6 +79,9 @@ demo("isinstance(None, int | None)") # and isinstance understands it
 note("A `-> X | None` return is a promise that callers must handle None.",
      "Checkers flag `find_ip(...).upper()` as a possible None error.")
 
+# ===========================================================================
+# 4. Return hints: None, no return, and procedures
+# ===========================================================================
 section("4. Return hints: None, no return, and procedures")
 
 def restart(service: str) -> None:   # "returns nothing" — a procedure
@@ -83,6 +95,9 @@ demo("restart.__annotations__")
 demo("noop.__annotations__")
 demo("restart('x') is None")
 
+# ===========================================================================
+# 5. Why hints pay off
+# ===========================================================================
 section("5. Why hints pay off")
 
 # 1. Documentation that can't go stale as easily as a comment.
@@ -98,6 +113,9 @@ def port_from_env(value: str) -> int | None:
 demo("port_from_env('8080')")
 demo("port_from_env('eighty')")
 
+# ===========================================================================
+# 6. Aliases, and what is coming
+# ===========================================================================
 section("6. Aliases, and what is coming")
 
 # 3.12+: the `type` statement names a complex hint.
@@ -113,8 +131,14 @@ note("Chapter 13 covers: Callable, TypedDict, Protocol, generics with",
      "Also: `from __future__ import annotations` makes hints into strings;",
      "3.14 defers evaluation of annotations natively (PEP 649).")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_annotated_add(a, b):
     """
@@ -153,6 +177,9 @@ def ex_parse_port(text):
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("annotated_add value", ex_annotated_add, 5, 2, 3)
 check("annotated_add hints", lambda: (ex_annotated_add(1, 1), ex_annotated_add.__annotations__)[1],

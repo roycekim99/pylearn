@@ -10,6 +10,9 @@ call and half the stdlib signatures use these.
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. *args: any number of positional arguments
+# ===========================================================================
 section("1. *args: any number of positional arguments")
 
 # A parameter named *args collects EXTRA positional arguments into a tuple.
@@ -27,6 +30,9 @@ def log(level, *parts):              # normal params first, then *args
 demo("log('INFO', 'nas', 'up', 99.9)")
 demo("log('INFO')")                  # parts is an empty tuple
 
+# ===========================================================================
+# 2. **kwargs: any number of keyword arguments
+# ===========================================================================
 section("2. **kwargs: any number of keyword arguments")
 
 # **kwargs collects EXTRA keyword arguments into a dict (insertion order).
@@ -44,6 +50,9 @@ demo("show(1, 'two', x=3, y=4)")
 demo("show()")
 note("Parameter order is fixed: normal, *args, keyword-only, **kwargs.")
 
+# ===========================================================================
+# 3. Keyword-only (*) and positional-only (/)
+# ===========================================================================
 section("3. Keyword-only (*) and positional-only (/)")
 
 # Everything after a bare `*` must be passed by keyword. Use it for
@@ -72,6 +81,9 @@ def full(a, b, /, c, *, d, **rest):  # all the markers at once
 demo("full(1, 2, 3, d=4, e=5)")
 demo("full(1, 2, c=3, d=4)")
 
+# ===========================================================================
+# 4. Unpacking INTO a call
+# ===========================================================================
 section("4. Unpacking INTO a call")
 
 # The stars work on the calling side too: *seq spreads items as positional
@@ -87,6 +99,9 @@ demo("max(*[7, 2, 9])")
 demo("deploy('x', **{'replicas': 2}, dry_run=True)")   # mixing is fine
 demo("deploy('x', replicas=1, **{'replicas': 2})")     # duplicate -> TypeError
 
+# ===========================================================================
+# 5. Forwarding: wrappers that don't care about the signature
+# ===========================================================================
 section("5. Forwarding: wrappers that don't care about the signature")
 
 # A wrapper receives *args, **kwargs and passes them on untouched. This
@@ -100,6 +115,9 @@ def timed(fn, *args, **kwargs):
 demo("timed(deploy, 'immich', replicas=2)[0]")
 demo("timed(sorted, [3, 1, 2], reverse=True)[0]")
 
+# ===========================================================================
+# 6. Pitfalls
+# ===========================================================================
 section("6. Pitfalls")
 
 demo("show(**{'1': 'x'})")           # keys must be str — this one is, so fine
@@ -109,8 +127,14 @@ demo("mean(*[])")                    # empty unpack = no arguments at all
 note("Don't write *args/**kwargs 'just in case'. Explicit parameters document",
      "themselves; use the stars for genuinely variable or forwarded inputs.")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_longest(*words: str) -> str:
     """Return the longest of any number of words ('' if none given; first
@@ -141,6 +165,9 @@ def ex_call(fn, args: list, kwargs: dict):
     ex_call(sorted, [[3, 1]], {'reverse': True}) -> [3, 1]."""
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 def _raises(exc_type, fn, *args, **kwargs):
     try:

@@ -22,6 +22,9 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 
 tmp = Path(tempfile.mkdtemp(prefix="pylearn_"))
 
+# ===========================================================================
+# 1. Why not split(',')
+# ===========================================================================
 section("1. Why not split(',')")
 
 row = 'nas,"NFS, vault storage",10.47.1.5'
@@ -33,6 +36,9 @@ for fields in csv.reader(io.StringIO(data)):
     print("   ", fields)
 note("Every field is a str. '10.47.1.5' stays text; numbers need int()/float().")
 
+# ===========================================================================
+# 2. DictReader and DictWriter
+# ===========================================================================
 section("2. DictReader and DictWriter")
 
 for rec in csv.DictReader(io.StringIO(data)):   # first row becomes the keys
@@ -51,6 +57,9 @@ with open(path, newline="", encoding="utf-8") as f:
 demo("csv.DictWriter(io.StringIO(), fieldnames=['a']).writerow({'a': 1, 'b': 2})")  # ValueError: extra key
 note("extrasaction='ignore' drops unknown keys; restval= fills missing ones.")
 
+# ===========================================================================
+# 3. Dialects and quoting
+# ===========================================================================
 section("3. Dialects and quoting")
 
 tsv = "host\tnote\nnas\tsays \"hi\"\n"
@@ -69,6 +78,9 @@ demo("csv.Sniffer().sniff('a;b;c\\n1;2;3\\n').delimiter")   # guess an unknown d
 note("Excel exports often start with a UTF-8 BOM: open with encoding='utf-8-sig'.",
      "Fields with embedded newlines are legal CSV — another reason for newline=''.")
 
+# ===========================================================================
+# 4. configparser: INI files
+# ===========================================================================
 section("4. configparser: INI files")
 
 ini = """
@@ -102,6 +114,9 @@ demo("(tmp / 'out.ini').read_text(encoding='utf-8').splitlines()[:3]")
 note("A literal % in a value must be written %% — or create",
      "ConfigParser(interpolation=None) to switch interpolation off.")
 
+# ===========================================================================
+# 5. tomllib: reading TOML (3.11+)
+# ===========================================================================
 section("5. tomllib: reading TOML (3.11+)")
 
 toml = """
@@ -132,6 +147,9 @@ demo("tomllib.loads('x = ')")                   # TOMLDecodeError with line/colu
 note("tomllib only READS. To write TOML you need a third-party package",
      "(tomli-w). TOML is what pyproject.toml uses — chapter 08.")
 
+# ===========================================================================
+# 6. YAML is not in the stdlib
+# ===========================================================================
 section("6. YAML is not in the stdlib")
 
 note("Docker Compose, Home Assistant and Kubernetes use YAML, but Python",
@@ -149,9 +167,14 @@ def _with_dir(fn):
     finally:
         shutil.rmtree(d)
 
-
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_csv_to_dicts(text: str) -> list:
     """
@@ -198,6 +221,9 @@ def ex_toml_ports(text: str) -> dict:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("csv_to_dicts", ex_csv_to_dicts, [{"a": "1", "b": "x,y"}], 'a,b\n1,"x,y"\n')
 check("csv_to_dicts: header only", ex_csv_to_dicts, [], "a,b\n")

@@ -15,6 +15,9 @@ import traceback
 
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
+# ===========================================================================
+# 1. Anatomy of a traceback
+# ===========================================================================
 section("1. Anatomy of a traceback")
 
 # Three small functions so the traceback has depth. The crash is in the
@@ -45,6 +48,9 @@ note("Read it BOTTOM-UP:",
 note("3.11+ adds ^^^^ markers under the exact sub-expression that failed;",
      "3.13+ colours tracebacks in a terminal. Same structure, easier to read.")
 
+# ===========================================================================
+# 2. NameError — the name does not exist here
+# ===========================================================================
 section("2. NameError — the name does not exist here")
 
 demo("undefined_variable")
@@ -57,6 +63,9 @@ demo("scope_bug()")                      # UnboundLocalError is a NameError subc
 note("Typo, missing import, or assignment inside a function to a name you",
      "meant as global (chapter 04 scope). The message names the culprit.")
 
+# ===========================================================================
+# 3. TypeError — right operation, wrong kind of thing
+# ===========================================================================
 section("3. TypeError — right operation, wrong kind of thing")
 
 demo("'load: ' + 1.5")                   # str + float
@@ -71,6 +80,9 @@ note("TypeError means: the TYPES don't fit the operation. Check what each",
      "operand actually is with type(); it is often None from a function",
      "that forgot to `return`.")
 
+# ===========================================================================
+# 4. ValueError — right type, unacceptable value
+# ===========================================================================
 section("4. ValueError — right type, unacceptable value")
 
 demo("int('8080 ')")                     # fine: int() strips whitespace
@@ -82,6 +94,9 @@ a, b = 1, 2
 demo("(a, b, c) = (1, 2)")               # unpacking count mismatch is a ValueError too
 note("ValueError: the type is acceptable but this particular value isn't.")
 
+# ===========================================================================
+# 5. LookupError family: KeyError and IndexError
+# ===========================================================================
 section("5. LookupError family: KeyError and IndexError")
 
 hosts = {"nas": "10.47.1.5", "raspi": "10.47.1.3"}
@@ -94,6 +109,9 @@ demo("ports[1:99]")                      # slices never raise — they clip
 demo("issubclass(KeyError, LookupError), issubclass(IndexError, LookupError)")
 note("Both inherit from LookupError, so `except LookupError` catches either.")
 
+# ===========================================================================
+# 6. AttributeError — the object has no such attribute
+# ===========================================================================
 section("6. AttributeError — the object has no such attribute")
 
 demo("'nas'.uppercase()")                # 3.12 suggests 'upper'
@@ -105,23 +123,29 @@ import re
 m = re.match(r"\d+", "port 8080")        # no digits at the START -> None
 demo("m.group()")
 
+# ===========================================================================
+# 7. Arithmetic and others you will meet early
+# ===========================================================================
 section("7. Arithmetic and others you will meet early")
 
 demo("1 / 0")
 demo("10 % 0")
 demo("0 / 1")                            # fine
-demo("import nonexistent_module")        # SyntaxError here: import is a statement, not an expression
+demo("import nonexistent_module")        # ModuleNotFoundError (demo() runs statements via exec)
 demo("__import__('nonexistent_module')") # ModuleNotFoundError (subclass of ImportError)
 demo("open('/definitely/not/here.txt')") # FileNotFoundError (subclass of OSError)
 def recurse(n): return recurse(n + 1)
 demo("recurse(0)")                       # RecursionError (default limit ~1000)
-demo("assert 1 == 2, 'math is broken'")  # SyntaxError again: assert is a statement
+demo("assert 1 == 2, 'math is broken'")  # AssertionError, with your message attached
 note("Exceptions form a tree. BaseException > Exception > (ArithmeticError,",
      "LookupError, OSError, ValueError, TypeError, ...). Lesson 02 uses this",
      "to decide what to catch. See `python3 -c 'help(\"exceptions\")'` ... or",
      "the built-in exceptions page in the docs.")
 demo("ZeroDivisionError.__mro__[:3]")
 
+# ===========================================================================
+# 8. The reading checklist
+# ===========================================================================
 section("8. The reading checklist")
 
 note("1. Jump to the last line: type + message. Read the message literally.",
@@ -129,10 +153,16 @@ note("1. Jump to the last line: type + message. Read the message literally.",
      "3. Ask: what value did I expect there, and what was it actually?",
      "4. If a value is None/str/int when it shouldn't be, chase where it came from.",
      "5. 'During handling of the above exception, another exception occurred'",
-     "   means two tracebacks: the FIRST one is usually the real cause (lesson 03).")
+     "   means two tracebacks: the FIRST one is usually the real cause (see lesson 02).")
 
+# ===========================================================================
+# EXERCISES
+# ===========================================================================
 exercises_block()
 
+# --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_exception_name(fn) -> str:
     """
@@ -173,6 +203,9 @@ def ex_culprit_lineno(tb_text: str) -> int:
     """
     todo()
 
+# --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("exception_name: ZeroDivisionError", ex_exception_name, "ZeroDivisionError", lambda: 1 / 0)
 check("exception_name: KeyError", ex_exception_name, "KeyError", lambda: {}["x"])
