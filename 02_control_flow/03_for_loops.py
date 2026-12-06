@@ -97,7 +97,7 @@ for row in range(1, 4):
 
 # `break` only leaves the INNERMOST loop. To escape both, put the loops in a
 # function and `return`, or use a flag (lesson 05 shows nicer options).
-note("itertools.product(a, b) flattens two nested loops into one — chapter 14.")
+note("itertools.product(a, b) flattens two nested loops into one — chapter 10.")
 
 # ===========================================================================
 # 6. for ... else

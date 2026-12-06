@@ -21,7 +21,7 @@ python3 learn.py progress                 # whole course still lists
 
 ## Known gaps
 
-- Chapter 10 (iterators and generators) is in the README map but has no folder yet.
+- Chapter 07 has 2 lessons, chapter 09 has 4 of 6, chapter 20 has 1.
 
 ## Git
 

@@ -4,8 +4,8 @@ Run from the course folder:  python3 tests/test_setup_lesson.py   (3.12+)
 
 Budgets (counts are stable, time is noisy, so time gets a loose budget):
   - setup lesson: exit 0, under 2 seconds, 0 subprocesses started by the lesson
-  - `learn.py` chapter list: same 18 chapters, lesson total = BASE + 1
-  - `learn.py progress`: exercise total = BASE + 7 (the new lesson's checks)
+  - `learn.py` chapter list: 21 chapters, lesson total = BASE + 1 + 16
+  - `learn.py progress`: exercise total = BASE + 7 (setup lesson) + 102 (10, 16, 19)
 """
 import re
 import subprocess
@@ -18,6 +18,7 @@ LESSON = ROOT / "00_start_here" / "01_check_your_setup.py"
 
 BASE_CHAPTERS, BASE_LESSONS, BASE_EXERCISES = 18, 88, 725   # before the setup lesson
 ADDED_LESSONS, ADDED_EXERCISES = 1, 7
+NEW_CHAPTERS, NEW_LESSONS, NEW_EXERCISES = 3, 16, 102  # chapters 10, 16 and 19
 MAX_SECONDS, MAX_SUBPROCESSES = 2.0, 0
 
 # Runs the lesson in-process with subprocess.Popen counted (run, call and
@@ -59,8 +60,8 @@ def test_course_listing():
     rows = re.findall(r"^\s+\d\d\s+.*?(\d+) lessons$", out, re.M)
     print(f"learn.py: {len(rows)} chapters, {sum(map(int, rows))} lessons "
           f"(was {BASE_CHAPTERS}, {BASE_LESSONS})")
-    assert len(rows) == BASE_CHAPTERS
-    assert sum(map(int, rows)) == BASE_LESSONS + ADDED_LESSONS
+    assert len(rows) == BASE_CHAPTERS + NEW_CHAPTERS
+    assert sum(map(int, rows)) == BASE_LESSONS + ADDED_LESSONS + NEW_LESSONS
 
 
 def test_progress_lists_everything():
@@ -69,8 +70,8 @@ def test_progress_lists_everything():
     chapters = len(re.findall(r"^\s+\d\d\s", out, re.M))
     print(f"learn.py progress: {chapters} chapters, {total} exercises "
           f"(was {BASE_CHAPTERS}, {BASE_EXERCISES})")
-    assert chapters == BASE_CHAPTERS
-    assert total == BASE_EXERCISES + ADDED_EXERCISES
+    assert chapters == BASE_CHAPTERS + NEW_CHAPTERS
+    assert total == BASE_EXERCISES + ADDED_EXERCISES + NEW_EXERCISES
 
 
 if __name__ == "__main__":

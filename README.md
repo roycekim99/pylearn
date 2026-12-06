@@ -4,7 +4,7 @@ pylearn is a Python course made of small files you run on your own computer. It 
 
 The course is split into numbered chapters. Each chapter is a folder of lesson files. You read a file, run it, watch what it prints, change something and run it again. Every lesson ends with exercises you solve in the same file, and a scoreboard tells you when you are done.
 
-You need Python 3.12 or newer and a text editor. There is nothing else to install for the course itself. Some chapters are still being written, and the map below marks them.
+You need Python 3.12 or newer and a text editor. There is nothing else to install for the course itself. A few chapters are still growing, and the map below says how far they are.
 
 ## How to start
 
@@ -70,16 +70,16 @@ PYTHONPATH=. python3 03_collections/02_dicts.py
 | 07 | Errors | exceptions, custom errors, EAFP, tracebacks *(2 lessons so far)* |
 | 08 | Modules & packages | imports, `__main__`, venv, pip, pyproject |
 | 09 | OOP | classes, dunders, properties, dataclasses, ABCs *(4 of 6 lessons written)* |
-| 10 | Iterators & generators | the iterator protocol, `yield`, lazy pipelines *(not yet written)* |
+| 10 | Iterators & generators | the iterator protocol, `yield`, lazy pipelines |
 | 11 | Functional tools | map/filter, functools, partial, caching |
 | 12 | Decorators & context managers | write your own, with arguments, stacking |
 | 13 | Typing | hints, generics, Protocol, TypedDict, mypy |
 | 14 | Stdlib tour | collections, itertools, datetime, enum, logging, argparse |
 | 15 | Testing | pytest, doctest, mocking, test design |
-| 16 | Concurrency | threads, processes, asyncio, the GIL *(not yet written)* |
+| 16 | Concurrency | threads, processes, asyncio, the GIL |
 | 17 | Metaprogramming | descriptors, metaclasses, introspection, `__getattr__` |
 | 18 | Performance | timeit, cProfile, memory, when to reach for C |
-| 19 | Idioms & hacks | the tricks experienced Pythonistas actually use *(not yet written)* |
+| 19 | Idioms & hacks | the tricks experienced Pythonistas actually use |
 | 20 | Capstone | build a small server monitor CLI, step by step *(1 lesson written)* |
 
 Chapters 00 to 08 are the basics. Do them in order. After that, pick the chapters
