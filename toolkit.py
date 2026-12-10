@@ -81,7 +81,8 @@ class _Echo:
         # print() output must also come AFTER the statement that produced it,
         # so give the lesson module a print that flushes pending echo first.
         # Only the lesson's own namespace sees this; builtins are untouched.
-        import builtins, functools
+        import builtins
+        import functools
 
         @functools.wraps(builtins.print)
         def _print(*args, **kwargs):
