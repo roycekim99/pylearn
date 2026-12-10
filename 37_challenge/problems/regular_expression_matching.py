@@ -39,6 +39,9 @@ def tests(solve):
     check("star must give a character back", solve, True, "aaa", "a*a")
     check("dot star then a letter", solve, False, "abcd", ".*c")
     check("pattern tail of empty stars", solve, True, "a", "ab*c*")
+    check("a star in the middle of a long word", solve, False, "mississippi", "mis*is*p*.")
+    check("the same word with one more letter allowed", solve, True, "mississippi", "mis*is*ip*.")
+    check("stars that match nothing at the start", solve, True, "aab", "c*a*b")
     check_fast("many stars with no match", solve, False, "a" * 20, "a*" * 9 + "b")
 
 

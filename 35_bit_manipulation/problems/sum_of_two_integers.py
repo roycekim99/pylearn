@@ -2,8 +2,9 @@
 Sum of Two Integers (LeetCode 371)
 Pattern: Bit manipulation
 
-Return the sum of the integers `a` and `b` without using the + or - operators.
-The checks cannot see which operators you use, so that rule is on your honour.
+Work out the sum of the integers `a` and `b` and return it. Your code may not
+use the + or - operators. The checks cannot see which operators you use, so
+that rule is on your honour.
 Python integers have no fixed width, so think about what happens with negative
 numbers.
 

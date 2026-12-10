@@ -32,7 +32,7 @@ def tests(solve):
     check("example: a needed triplet overshoots", solve, False, [[2, 1, 5], [1, 3, 1]], [2, 3, 4])
     check("target already present", solve, True, [[3, 3, 3]], [3, 3, 3])
     check("one triplet that is not the target", solve, False, [[1, 2, 2]], [2, 2, 2])
-    check("column maximums alone are misleading", solve, False, [[5, 1, 9], [1, 5, 1]], [5, 5, 1])
+    check("a matching value inside a triplet that overshoots does not count", solve, False, [[5, 1, 9], [1, 5, 1]], [5, 5, 1])
     check("three different sources", solve, True,
           [[7, 1, 1], [1, 8, 1], [1, 1, 9], [10, 10, 10]], [7, 8, 9])
     check("one value never appears", solve, False, [[1, 2, 2], [2, 1, 2]], [2, 2, 3])

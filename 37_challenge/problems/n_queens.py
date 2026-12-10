@@ -48,7 +48,7 @@ def tests(solve):
     check("example: n = 4", run,
           [["..Q.", "Q...", "...Q", ".Q.."], [".Q..", "...Q", "Q...", "..Q."]], 4)
     check("n = 5 has 10 valid placements", run, valid(5, 10), 5)
-    check("n = 6 has 4, diagonals far apart count", run, valid(6, 4), 6)
+    check("n = 6 has 4 valid placements", run, valid(6, 4), 6)
     check("n = 9 has 352 valid placements", run, valid(9, 352), 9)
 
 

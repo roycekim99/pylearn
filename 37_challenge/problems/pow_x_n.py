@@ -37,6 +37,7 @@ def tests(solve):
     check("power zero", solve, near(1.0), 7.5, 0)
     check("negative base, odd power", solve, near(-8.0), -2.0, 3)
     check("negative base, even power", solve, near(16.0), -2.0, 4)
+    check("negative base, negative odd power", solve, near(-0.125), -2.0, -3)
     check("fraction", solve, near(9.261), 2.1, 3)
     check("zero to a positive power", solve, near(0.0), 0.0, 5)
     check_fast("the most negative exponent", solve, near(1.0), -1.0, -2**31)

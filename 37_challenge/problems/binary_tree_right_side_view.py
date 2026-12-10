@@ -2,8 +2,9 @@
 Binary Tree Right Side View (LeetCode 199)
 Pattern: Trees
 
-You get the root of a binary tree. Imagine you stand to the right of it. Return
-the values you can see, from top to bottom: the rightmost node of every level.
+You get the root of a binary tree. Look at the tree from its right side and
+return the values of the nodes you can see, from top to bottom. That is the
+rightmost node of every level.
 
 The tests write a tree level by level, with None for a missing child.
 

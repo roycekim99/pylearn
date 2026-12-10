@@ -14,7 +14,7 @@ Constraints:
     1 <= len(s) <= 200_000
     s holds only printable ASCII characters
 """
-from toolkit import check, run_problem, todo
+from toolkit import check, check_fast, run_problem, todo
 
 
 # --- YOUR CODE -------------------------------------------------------------
@@ -35,6 +35,7 @@ def tests(solve):
     check("digits that differ", solve, False, "1a2")
     check("underscore is not a letter or digit", solve, True, "ab_a")
     check("the mismatch is in the middle", solve, False, "abcdba")
+    check_fast("largest input, a palindrome with punctuation", solve, True, "ab, " * 24_999 + "a" + " ,ba" * 24_999)
 
 
 run_problem(tests, valid_palindrome)

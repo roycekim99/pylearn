@@ -37,6 +37,7 @@ def tests(solve):
     check("goes after everything", solve, [[3, 4], [8, 9]], [[3, 4]], [8, 9])
     check("fits in a gap", solve, [[1, 2], [4, 5], [8, 9]], [[1, 2], [8, 9]], [4, 5])
     check("touching end points are joined", solve, [[1, 7]], [[1, 5]], [5, 7])
+    check("touching the start of the next interval", solve, [[3, 8]], [[6, 8]], [3, 6])
     check("inside an existing interval", solve, [[1, 5]], [[1, 5]], [2, 3])
     check("swallows every interval", solve, [[0, 20]], [[1, 2], [4, 5], [8, 9]], [0, 20])
 

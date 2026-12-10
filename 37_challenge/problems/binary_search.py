@@ -36,6 +36,34 @@ def tests(solve):
         missing = all(solve(nums, v + 1) == -1 for v in nums)
         return found and missing
 
+    class Counted(list):
+        """A list that counts how many elements the solution looks at."""
+        reads = 0
+
+        def __getitem__(self, index):
+            if isinstance(index, slice):
+                self.reads += len(range(*index.indices(len(self))))
+            else:
+                self.reads += 1
+            return super().__getitem__(index)
+
+        def __iter__(self):
+            self.reads += len(self)
+            return super().__iter__()
+
+        def __contains__(self, value):
+            self.reads += len(self)
+            return super().__contains__(value)
+
+        def index(self, *args):
+            self.reads += len(self)
+            return super().index(*args)
+
+    def few_reads(target):
+        nums = Counted(range(-9999, 10_000, 2))
+        answer = solve(nums, target)
+        return answer == (target + 9999) // 2 and nums.reads <= 30
+
     check("example: present", run, 2, [1, 4, 9, 12], 9)
     check("example: absent", run, -1, [1, 4, 9, 12], 5)
     check("one element, found", run, 0, [3], 3)
@@ -47,6 +75,7 @@ def tests(solve):
     check("every value and every gap, even length", every_position, True, 8)
     check("every value and every gap, odd length", every_position, True, 9)
     check("values at the limits", run, 1, [-9999, 9999], 9999)
+    check("10,000 values: looks at 30 elements or fewer", few_reads, True, 9999 - 2 * 3000)
 
 
 run_problem(tests, binary_search)

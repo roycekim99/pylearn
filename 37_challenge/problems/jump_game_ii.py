@@ -32,7 +32,7 @@ def tests(solve):
     check("already at the end", solve, 0, [0])
     check("one jump covers everything", solve, 1, [9, 1, 1, 1])
     check("always jumping the full distance is wrong", solve, 2, [3, 1, 9, 1, 1, 1])
-    check("jumping to the largest value is wrong", solve, 2, [4, 1, 1, 3, 1, 1, 1])
+    check("jumping to the largest value is wrong", solve, 2, [3, 3, 1, 2, 1, 1])
     check("zeros to jump over", solve, 2, [2, 0, 2, 0, 0])
     check_fast("10 000 positions", solve, 10, [1000] * 9999 + [0])
 

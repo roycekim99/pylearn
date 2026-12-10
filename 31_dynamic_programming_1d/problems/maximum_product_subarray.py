@@ -33,6 +33,7 @@ def tests(solve):
     check("two negatives make a positive", solve, 24, [-2, 3, -4])
     check("odd count of negatives", solve, 24, [2, -5, -2, -4, 3])
     check("answer comes after a zero", solve, 2, [0, 2])
+    check("a lone zero", solve, 0, [0])
     check("three negative ones", solve, 1, [-1, -1, -1])
     check_fast("largest input", solve, 2, [1] * 19_999 + [2])
 

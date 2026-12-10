@@ -38,6 +38,8 @@ def tests(solve):
     check("a single row", solve, [1, 2, 3], [[1, 2, 3]])
     check("a single column", solve, [1, 2, 3], [[1], [2], [3]])
     check("repeated values", solve, [0] * 12, [[0] * 4 for _ in range(3)])
+    check("one inner row left over", solve, [1, 2, 3, 4, 5, 10, 15, 14, 13, 12, 11, 6, 7, 8, 9],
+          [[1, 2, 3, 4, 5], [6, 7, 8, 9, 10], [11, 12, 13, 14, 15]])
     check("one inner column left over", solve, [1, 2, 3, 6, 9, 12, 11, 10, 7, 4, 5, 8],
           [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]])
 

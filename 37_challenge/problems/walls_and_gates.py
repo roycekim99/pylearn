@@ -9,10 +9,10 @@ wall. A room with no way to a gate keeps INF. Change the grid you are given and
 return nothing.
 
 Example:
-    INF  -1   0  INF          3  -1   0   1
-    INF INF INF  -1    ->     2   2   1  -1
-    INF  -1 INF  -1           1  -1   2  -1
-      0  -1 INF INF           0  -1   3   4
+      0 INF  -1 INF          0   1  -1   2
+    INF INF INF INF    ->    1   2   2   1
+     -1 INF  -1   0         -1   3  -1   0
+    INF INF INF  -1          5   4   5  -1
 
 Constraints:
     rows m and columns n: 1 <= m, n <= 250
@@ -38,8 +38,8 @@ def tests(solve):
         return grid
 
     check("example: two gates", run,
-          [[3, -1, 0, 1], [2, 2, 1, -1], [1, -1, 2, -1], [0, -1, 3, 4]],
-          [[INF, -1, 0, INF], [INF, INF, INF, -1], [INF, -1, INF, -1], [0, -1, INF, INF]])
+          [[0, 1, -1, 2], [1, 2, 2, 1], [-1, 3, -1, 0], [5, 4, 5, -1]],
+          [[0, INF, -1, INF], [INF, INF, INF, INF], [-1, INF, -1, 0], [INF, INF, INF, -1]])
     check("no gate leaves rooms at INF", run, [[INF, INF]], [[INF, INF]])
     check("room sealed off by walls", run, [[0, -1, INF]], [[0, -1, INF]])
     check("only a wall", run, [[-1]], [[-1]])

@@ -34,6 +34,7 @@ def tests(solve):
     check("three at the same time", solve, 3, [[1, 5], [1, 5], [1, 5]])
     check("a long meeting clashes with many that do not clash", solve, 2,
           [[1, 10], [2, 3], [4, 5], [6, 7]])
+    check("reuse the room that frees up first", solve, 2, [[0, 5], [1, 10], [6, 7]])
     check("same start, different ends", solve, 2, [[9, 10], [4, 9], [4, 17]])
     nested = [[i, 20_000 - i] for i in range(10_000)]
     check_fast("largest input, all at once", solve, 10_000, nested)

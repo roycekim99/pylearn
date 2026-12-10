@@ -10,7 +10,7 @@ own loop.
 
 Examples:
     nums1 = [1, 5], nums2 = [3]      ->  3.0
-    nums1 = [1, 2], nums2 = [3, 4]   ->  2.5
+    nums1 = [1, 9], nums2 = [4, 6]   ->  5.0
 
 Constraints:
     0 <= len(nums1), len(nums2) <= 1000
@@ -48,7 +48,8 @@ def tests(solve):
         return "all correct"
 
     check("example: odd total", run, 3, [1, 5], [3])
-    check("example: even total", run, 2.5, [1, 2], [3, 4])
+    check("example: even total", run, 5.0, [1, 9], [4, 6])
+    check("even total, lists interleave", run, 2.5, [1, 2], [3, 4])
     check("first list empty", run, 1, [], [1])
     check("second list empty, even count", run, 2.5, [2, 3], [])
     check("all of one list comes before the other", run, 6.5, [7, 8, 9], [1, 2, 6])

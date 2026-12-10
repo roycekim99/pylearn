@@ -34,7 +34,7 @@ demo("net['router']")
 section("2. Walking without going in circles")
 
 # router -> switch -> nas -> router is a loop. A `seen` set makes sure each
-# machine is queued once.
+# machine is pushed onto the stack only once.
 seen = {"router"}
 stack = ["router"]
 while stack:
@@ -42,7 +42,7 @@ while stack:
     print("visiting", here)
     for other in net[here]:
         if other not in seen:
-            seen.add(other)           # mark when you queue it, not when you visit
+            seen.add(other)           # mark it when you push it, not when you visit
             stack.append(other)
 
 demo("sorted(seen)")
@@ -93,6 +93,8 @@ note("Check the bounds first: floor[-1] is the last row, not an error.")
 exercises_block()
 
 # --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_follows(pairs: list[tuple[str, str]]) -> dict[str, list[str]]:
     """Each pair (a, b) means a follows b, one way only. Return a dict from
@@ -115,6 +117,8 @@ def ex_hops(links: dict[str, list[str]], start: str, goal: str) -> int:
 
 
 # --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 site = {"home": ["blog", "about"], "blog": ["post", "home"],
         "about": ["post"], "post": ["thanks"], "orphan": ["home"]}

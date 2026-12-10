@@ -17,7 +17,7 @@ section("1. Why a tree of letters")
 # time grows with the number of names. In a tree you follow three letters and
 # you are already where all the matches are.
 hosts = ["rack", "raspi", "router"]
-demo("[h for h in hosts if h.startswith('ra')]")
+demo("[h for h in hosts if h.startswith('ras')]")
 
 # ===========================================================================
 # 2. setdefault builds the path
@@ -91,6 +91,8 @@ demo("'$' in car['c']['a']")
 exercises_block()
 
 # --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_nest(paths_in: list[str]) -> dict:
     """Turn paths into nested dicts. ["a/b", "a/c"] -> {"a": {"b": {}, "c": {}}}."""
@@ -111,6 +113,8 @@ def ex_suggest(words: list[str], typed: str) -> list[str]:
 
 
 # --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("nest", ex_nest, {"a": {"b": {}, "c": {}}}, ["a/b", "a/c"])
 check("nest shares deeper paths", ex_nest, {"x": {"y": {"z": {}}}}, ["x/y", "x/y/z"])

@@ -39,6 +39,7 @@ def tests(solve):
     check("30 is too big to use the zero", solve, 0, "30")
     check("27 cannot be one letter", solve, 1, "27")
     check("zeros in the middle", solve, 2, "11106")
+    check("a 10 in the middle cannot be split", solve, 1, "2101")
     check_fast("many ones", solve, 1836311903, "1" * 45)
 
 

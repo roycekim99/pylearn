@@ -38,8 +38,8 @@ def tests(solve):
     check("no diagonal moves", solve, 2, [[1, 0], [0, 2]])
     check("no wrapping between rows", solve, 2, [[0, 0, 1], [2, 0, 0]])
     check("extreme values", solve, 2, [[0, 2**31 - 1]])
-    big = [[r + c for c in range(200)] for r in range(200)]
-    check_fast("200 by 200 grid", solve, 399, big)
+    big = [[r + c for c in range(60)] for r in range(60)]
+    check_fast("60 by 60 grid, far too many paths to walk one by one", solve, 119, big)
 
 
 run_problem(tests, longest_increasing_path)

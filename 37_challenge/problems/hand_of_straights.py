@@ -15,7 +15,7 @@ Constraints:
     0 <= hand[i] <= 1_000_000_000
     1 <= group_size <= len(hand)
 """
-from toolkit import check, run_problem, todo
+from toolkit import check, check_fast, run_problem, todo
 
 
 # --- YOUR CODE -------------------------------------------------------------
@@ -34,7 +34,7 @@ def tests(solve):
     check("overlapping runs with repeats", solve, True, [1, 2, 2, 3, 3, 4], 3)
     check("too many copies of one card", solve, False, [1, 1, 2, 2, 2, 3], 3)
     check("equal cards are not consecutive", solve, False, [4, 4], 2)
-    check("far apart values", solve, True, [10**9, 0, 1, 10**9 - 1], 2)
+    check_fast("far apart values", solve, True, [10**9, 0, 1, 10**9 - 1], 2)
 
 
 run_problem(tests, is_n_straight_hand)

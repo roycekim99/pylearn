@@ -2,9 +2,9 @@
 Unique Paths (LeetCode 62)
 Pattern: 2-D dynamic programming
 
-A robot starts in the top left cell of a grid with `m` rows and `n` columns. It
-can only move right or down, one cell at a time. Return how many different
-paths take it to the bottom right cell.
+A robot stands in the top left cell of a grid with `m` rows and `n` columns.
+Each move takes it one cell to the right or one cell down, and it never goes
+back. Return how many different routes lead to the bottom right cell.
 
 Examples:
     m = 3, n = 2   ->  3     (right-down-down, down-right-down, down-down-right)

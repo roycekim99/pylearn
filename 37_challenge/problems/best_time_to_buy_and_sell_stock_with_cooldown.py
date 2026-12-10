@@ -34,7 +34,7 @@ def tests(solve):
     check("holding longer beats selling early", solve, 5, [1, 3, 2, 6])
     check("flat prices", solve, 0, [3, 3, 3, 3])
     check("skip a small gain to take a big one", solve, 9, [1, 2, 0, 9])
-    check_fast("900 days", solve, 300_000, [0, 1000, 0] * 300)
+    check_fast("largest input", solve, 1_667_000, [0, 1000, 0] * 1666 + [0, 1000])
 
 
 run_problem(tests, max_profit)

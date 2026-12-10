@@ -17,6 +17,8 @@ Constraints:
     0 <= sum(nums) <= 1000
     -1000 <= target <= 1000
 """
+from math import comb
+
 from toolkit import check, check_fast, run_problem, todo
 
 
@@ -36,7 +38,10 @@ def tests(solve):
     check("several zeros", solve, 8, [0, 0, 0, 1], 1)
     check("target larger than the total", solve, 0, [1, 2], 100)
     check("wrong parity", solve, 0, [1, 2], 2)
-    check_fast("20 numbers", solve, 184756, [50] * 20, 0)
+    def sweep():
+        return [solve([50] * 20, t) for t in range(-1000, 1001, 100)]
+
+    check_fast("20 numbers, 21 different targets", sweep, [comb(20, k) for k in range(21)])
 
 
 run_problem(tests, find_target_sum_ways)

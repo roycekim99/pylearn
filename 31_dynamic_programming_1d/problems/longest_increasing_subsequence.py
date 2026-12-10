@@ -33,7 +33,7 @@ def tests(solve):
     check("one element", solve, 1, [5])
     check("decreasing list", solve, 1, [5, 4, 3, 2])
     check("negative values", solve, 3, [-10, -5, -20, 0])
-    check("starting at the smallest value is wrong", solve, 3, [4, 10, 1, 8, 9])
+    check("starting at the smallest value is wrong", solve, 3, [4, 5, 6, 1, 2])
     check("longer mixed list", solve, 6, [3, 5, 6, 2, 5, 4, 19, 5, 6, 7, 12])
     check_fast("a hundred increasing values", solve, 100, list(range(100)))
 

@@ -36,8 +36,8 @@ def tests(solve):
     check("the shortest is not always worth keeping", solve, 1, [[1, 5], [4, 6], [5, 9]])
     check("negative values", solve, 1, [[-5, -1], [-3, 0], [0, 2]])
     check("several to remove", solve, 2, [[1, 100], [11, 22], [1, 11], [2, 12]])
-    chain = [[i, i + 1] for i in range(9999, -10_001, -1)]
-    check_fast("twenty thousand intervals", solve, 0, chain)
+    chain = [[i, i + 1] for i in range(49_999, -50_001, -1)]
+    check_fast("largest input, a chain that only touches", solve, 0, chain)
 
 
 run_problem(tests, erase_overlap_intervals)

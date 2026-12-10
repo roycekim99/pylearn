@@ -26,7 +26,6 @@ Example:
 Constraints:
     1 <= user_id, follower_id, followee_id <= 500
     0 <= tweet_id <= 10_000, and every tweet id is used once
-    a user never follows or unfollows themselves
     at most 30_000 calls in total
 """
 from toolkit import check, check_fast, drive, run_problem, todo
@@ -74,6 +73,9 @@ def tests(solve):
            ("unfollow", 1, 2), (feed, 1)])
     check("following is one way", feeds, [[9]],
           [("follow", 1, 2), (post, 1, 8), (post, 2, 9), (feed, 2)])
+    check("following yourself changes nothing", feeds, [[4, 3], [4, 3]],
+          [(post, 1, 3), ("follow", 1, 1), (post, 1, 4), (feed, 1),
+           ("unfollow", 1, 1), (feed, 1)])
     check("unfollow someone never followed", feeds, [[4]],
           [("unfollow", 1, 2), (post, 1, 4), (feed, 1)])
     check("tweets from before the follow show up", feeds, [[2, 1]],
@@ -81,6 +83,10 @@ def tests(solve):
     busy = [(post, 1, i) for i in range(10_000)] + [(feed, 2)] * 10_000
     check_fast("10,000 tweets then 10,000 feeds for a user who follows nobody",
                feeds, [[]] * 10_000, busy)
+    follower = ([(post, 1, i) for i in range(10_000)] + [("follow", 2, 1)]
+                + [(feed, 2)] * 10_000)
+    check_fast("10,000 tweets then 10,000 feeds for a follower",
+               feeds, [list(range(9999, 9989, -1))] * 10_000, follower)
 
 
 run_problem(tests, Twitter)

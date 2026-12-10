@@ -15,8 +15,8 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. How fast halving is")
 
-# Think of guessing a number when someone only says "higher" or "lower".
-# You guess the middle, and each answer removes half of what was left.
+# Say you guess a number and the only answer you get is "higher" or "lower".
+# If you guess the middle, each answer removes half of what was left.
 def halvings(n):
     steps = 0
     while n > 1:
@@ -70,7 +70,8 @@ demo("scores")
 section("4. Searching answers instead of lists")
 
 # You do not need a list. A range works, and so does any yes/no question that
-# stays "yes" after it first turns "yes". `key=` maps each item to the answer.
+# stays "yes" after it first turns "yes". `key=` maps each item to the answer
+# (the `key` argument of bisect needs Python 3.10 or newer).
 need_gb = 700
 disk = bisect_left(range(1, 100), True, key=lambda n: n * 128 >= need_gb)
 demo("range(1, 100)[disk]")          # fewest 128 GB disks that hold it all

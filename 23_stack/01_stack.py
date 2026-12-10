@@ -15,8 +15,8 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. A list is already a stack")
 
-# Think of a pile of plates. You add on top and take from the top.
-# `append` pushes, `pop` takes the newest item, `[-1]` looks without taking.
+# A stack only works at one end of the list: the end. `append` pushes an item
+# there, `pop` takes the newest item back, and `[-1]` looks at it without taking.
 plates = []
 plates.append("blue")
 plates.append("red")
@@ -25,8 +25,8 @@ demo("plates[-1]")
 demo("plates.pop()")
 demo("plates")
 
-# Both ends of that are O(1). `pop(0)` and `insert(0, x)` are O(n), because
-# every other item has to move. Use collections.deque for a queue.
+# Pushing and popping at the end are both O(1). `pop(0)` and `insert(0, x)` are
+# O(n), because every other item has to move. Use collections.deque for a queue.
 
 # ===========================================================================
 # 2. Empty stacks

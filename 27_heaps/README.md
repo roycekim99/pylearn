@@ -5,12 +5,14 @@ It is worth learning because "give me the next most urgent thing" comes up in
 schedulers, in path finding and in many interview problems, and sorting the
 whole list again each time is much slower.
 
-Goals:
+## Goals
+
 - use `heappush`, `heappop`, `heapify` and `heappushpop`
 - get a max-heap by negating numbers
 - order jobs with tuples and break ties on purpose
 - know what each heap operation costs
 
-Read `01_heapq.py`, then solve the problem in `problems/`:
+## Order
 
-1. find_median_from_data_stream
+1. `01_heapq.py`
+2. Problems: find_median_from_data_stream

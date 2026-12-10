@@ -7,7 +7,7 @@ value appears more than once, and it may appear many times. Return that value.
 Do not change the list, and try to use only a constant amount of extra memory.
 
 Examples:
-    [2, 1, 3, 2]   ->  2
+    [2, 1, 3, 2]      ->  2
     [4, 4, 4, 4, 4]   ->  4
 
 Constraints:

@@ -46,5 +46,18 @@ def tests(solve):
     check("a full tree with values at the limits", run, [0, -3000, 3000, -2, -1, 1, 2],
           [0, -3000, -2, -1, 3000, 1, 2], [-2, -3000, -1, 0, 1, 3000, 2])
 
+    level = [(i * 7919) % 4001 - 2000 for i in range(2047)]   # a full tree, 11 levels
+
+    def walk(i, order):
+        if i < len(level):
+            if order == "pre":
+                yield level[i]
+            yield from walk(2 * i + 1, order)
+            if order == "in":
+                yield level[i]
+            yield from walk(2 * i + 2, order)
+
+    check("a full tree of 2,047 nodes", run, level, list(walk(0, "pre")), list(walk(0, "in")))
+
 
 run_problem(tests, build_from_traversals)

@@ -98,6 +98,8 @@ demo("can_reach(13, [4, 5])")
 exercises_block()
 
 # --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_bit_strings(n: int) -> list[str]:
     """Every string of n characters made of "0" and "1", in counting order.
@@ -118,6 +120,8 @@ def ex_dice_rolls(dice: int, total: int) -> list[list[int]]:
 
 
 # --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("bit_strings", ex_bit_strings, ["00", "01", "10", "11"], 2)
 check("bit_strings of nothing", ex_bit_strings, [""], 0)

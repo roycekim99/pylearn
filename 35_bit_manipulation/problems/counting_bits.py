@@ -2,8 +2,9 @@
 Counting Bits (LeetCode 338)
 Pattern: Bit manipulation
 
-Given an integer `n`, return a list of length n + 1 where the entry at index i
-is the number of 1s in the binary form of i.
+For every whole number from 0 up to `n`, count the 1s in its binary form.
+Return the counts as a list of length n + 1, so the entry at index i belongs to
+the number i.
 
 Examples:
     n = 2   ->  [0, 1, 1]

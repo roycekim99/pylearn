@@ -311,6 +311,7 @@ def check_fast(name: str, fn, expected, *args, limit: float = 1.0) -> None:
     """check() with a time limit, for inputs where a brute-force answer is too slow."""
     alarm = hasattr(signal, "SIGALRM") and threading.current_thread() is threading.main_thread()
     started = time.perf_counter()
+    before = len(_results)
     if alarm:
         previous = signal.signal(signal.SIGALRM, _on_alarm)
         signal.setitimer(signal.ITIMER_REAL, limit)
@@ -319,6 +320,7 @@ def check_fast(name: str, fn, expected, *args, limit: float = 1.0) -> None:
         slow = time.perf_counter() - started > limit
     except TooSlow:
         slow = True
+        del _results[before:]           # the alarm may land after check() recorded a result
         _results.append((name, "FAIL"))
     finally:
         if alarm:

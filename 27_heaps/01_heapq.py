@@ -86,6 +86,8 @@ while jobs:
 exercises_block()
 
 # --- YOUR CODE -------------------------------------------------------------
+# Replace each todo() with a real implementation; the docstring is the spec.
+# Everything above the CHECKS line is yours to edit.
 
 def ex_fastest(times: list[int], k: int) -> list[int]:
     """Return the k smallest times, smallest first, using a heap.
@@ -108,6 +110,8 @@ def ex_join_cables(lengths: list[int]) -> int:
 
 
 # --- CHECKS (read, don't edit) ---------------------------------------------
+# check(name, fn, expected, *args) calls fn(*args) and compares the result with
+# expected (a value, or a predicate function). summary() prints the score.
 
 check("fastest", ex_fastest, [10, 20], [30, 10, 20], 2)
 check("fastest with repeats", ex_fastest, [5, 5, 8], [9, 5, 8, 5], 3)

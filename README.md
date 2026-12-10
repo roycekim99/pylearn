@@ -111,7 +111,7 @@ PYTHONPATH=. python3 03_collections/02_dicts.py
 | 37 | Challenge | solve 75 more with no lessons |
 
 Chapters 00–08 are the foundation. 09–13 make you fluent. 14–19 make you
-dangerous. 20 proves it. Chapters 21–36 teach the patterns interview problems
+dangerous. 20 proves it. Chapters 21 to 36 teach the patterns interview problems
 use, and 37 is the optional set.
 
 ### Where the required problems are

@@ -6,7 +6,7 @@ You get a string `s`. Return the length of the longest piece of it, with the
 characters next to each other, in which no character appears twice.
 
 Examples:
-    s = "pythonpath"   ->  6     ("python")
+    s = "pythonpath"   ->  7     ("ythonpa")
     s = "zzz"          ->  1
 
 Constraints:

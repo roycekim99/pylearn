@@ -2,11 +2,11 @@
 Container With Most Water (LeetCode 11)
 Pattern: Two pointers
 
-You get a list `height`. Picture a vertical line of height height[i] standing
-at position i. Pick two lines. Together with the floor they hold water: the
-width is the distance between their positions and the water can only reach the
-shorter of the two. Return the largest amount any pair can hold. The lines in
-between do not get in the way.
+You get a list `height`. Each item is a vertical line of height height[i]
+standing at position i. Pick two lines. Together with the floor they hold
+water: the width is the distance between their positions and the water can
+only reach the shorter of the two. Return the largest amount any pair can
+hold. The lines in between do not get in the way.
 
 Examples:
     height = [3, 9, 2, 8]   ->  16    (the 9 and the 8, two apart)

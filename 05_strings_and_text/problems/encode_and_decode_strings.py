@@ -5,8 +5,8 @@ Pattern: Arrays and hashing
 Write a class with two methods. `encode(strs)` turns a list of strings into one
 string. `decode(text)` turns that string back into the same list.
 
-The two calls may happen on different objects, as if one machine sends the
-text and another receives it, so decode can only use what is in the text. The
+The two calls may happen on different objects, for example on two machines,
+so decode can only use what is in the text. The
 strings can hold any character, including whatever you pick as a separator.
 
 Examples:
