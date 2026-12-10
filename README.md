@@ -24,6 +24,12 @@ python3 learn.py next       # jump to the first lesson with unsolved exercises
 python3 learn.py progress   # scoreboard for the whole course
 ```
 
+To run a lesson file directly (without the runner) do it from this folder:
+
+```bash
+PYTHONPATH=. python3 03_collections/02_dicts.py
+```
+
 ## Interview problems
 
 Writing a function that is correct on the example is the easy part. These
@@ -48,12 +54,6 @@ the original.
 
 The worked solutions are in each chapter's `solutions/` folder. Try for 20
 minutes before you print one.
-
-To run a lesson file directly (without the runner) do it from this folder:
-
-```bash
-PYTHONPATH=. python3 03_collections/02_dicts.py
-```
 
 ## How to work a lesson
 
@@ -140,8 +140,8 @@ use, and 37 is the optional set.
 
 ## Running the course's own tests
 
-`python3 -m unittest` checks that every worked solution passes its problem's
-tests. It runs on every pull request.
+`python3.12 -m unittest` (or any newer Python) checks that every worked
+solution passes its problem's tests. It runs on every pull request.
 
 ## Contributing lessons to yourself
 
