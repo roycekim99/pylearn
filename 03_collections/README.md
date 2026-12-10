@@ -15,3 +15,7 @@ Goals:
 Read in order: `01_lists.py`, `02_tuples_and_unpacking.py`, `03_dicts.py`,
 `04_sets.py`, `05_comprehensions.py`, `06_slicing_deep_dive.py`.
 Stuck? `_solutions.md` has worked answers — try for 15 minutes first.
+
+Interview problems, after the lessons: contains_duplicate, two_sum,
+group_anagrams, product_of_array_except_self, longest_consecutive_sequence.
+Solve them in `problems/`, then run `python3 learn.py test 03 <name>`.
