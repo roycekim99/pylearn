@@ -4,8 +4,9 @@ Run from the course folder:  python3 tests/test_setup_lesson.py   (3.12+)
 
 Budgets (counts are stable, time is noisy, so time gets a loose budget):
   - setup lesson: exit 0, under 2 seconds, 0 subprocesses started by the lesson
-  - `learn.py` chapter list: 21 chapters, lesson total = BASE + 1 + 16
+  - `learn.py` chapter list: 38 chapters, lesson total = BASE + 1 + 16 + 16
   - `learn.py progress`: exercise total = BASE + 7 (setup lesson) + 102 (10, 16, 19)
+    + 117 (the pattern chapters 21 to 36; chapter 37 is problems only)
 """
 import re
 import subprocess
@@ -19,6 +20,8 @@ LESSON = ROOT / "00_start_here" / "01_check_your_setup.py"
 BASE_CHAPTERS, BASE_LESSONS, BASE_EXERCISES = 18, 88, 725   # before the setup lesson
 ADDED_LESSONS, ADDED_EXERCISES = 1, 7
 NEW_CHAPTERS, NEW_LESSONS, NEW_EXERCISES = 3, 16, 102  # chapters 10, 16 and 19
+PATTERN_CHAPTERS, PATTERN_LESSONS, PATTERN_EXERCISES = 17, 16, 117  # 21 to 37
+CHAPTERS = BASE_CHAPTERS + NEW_CHAPTERS + PATTERN_CHAPTERS
 MAX_SECONDS, MAX_SUBPROCESSES = 2.0, 0
 
 # Runs the lesson in-process with subprocess.Popen counted (run, call and
@@ -57,21 +60,21 @@ def test_lesson_budget():
 
 def test_course_listing():
     out = run([sys.executable, "learn.py"]).stdout
-    rows = re.findall(r"^\s+\d\d\s+.*?(\d+) lessons$", out, re.M)
+    rows = re.findall(r"^\s+\d\d\s+.*?(\d+) lessons(?:\s+\d+ problems)?$", out, re.M)
     print(f"learn.py: {len(rows)} chapters, {sum(map(int, rows))} lessons "
           f"(was {BASE_CHAPTERS}, {BASE_LESSONS})")
-    assert len(rows) == BASE_CHAPTERS + NEW_CHAPTERS
-    assert sum(map(int, rows)) == BASE_LESSONS + ADDED_LESSONS + NEW_LESSONS
+    assert len(rows) == CHAPTERS
+    assert sum(map(int, rows)) == BASE_LESSONS + ADDED_LESSONS + NEW_LESSONS + PATTERN_LESSONS
 
 
 def test_progress_lists_everything():
     out = run([sys.executable, "learn.py", "progress"]).stdout
     total = int(re.search(r"total: \d+/(\d+)", out).group(1))
-    chapters = len(re.findall(r"^\s+\d\d\s", out, re.M))
+    chapters = len(re.findall(r"^\s+\d\d\s", out.split("\nproblems\n")[0], re.M))
     print(f"learn.py progress: {chapters} chapters, {total} exercises "
           f"(was {BASE_CHAPTERS}, {BASE_EXERCISES})")
-    assert chapters == BASE_CHAPTERS + NEW_CHAPTERS
-    assert total == BASE_EXERCISES + ADDED_EXERCISES + NEW_EXERCISES
+    assert chapters == CHAPTERS - 1  # no scoreboard row without lessons
+    assert total == BASE_EXERCISES + ADDED_EXERCISES + NEW_EXERCISES + PATTERN_EXERCISES
 
 
 if __name__ == "__main__":

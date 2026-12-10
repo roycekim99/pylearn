@@ -1,0 +1,125 @@
+"""
+The course's own tests. Run from the repo root:  python3.12 -m unittest -v
+
+tests/problems.json lists which problem belongs in which chapter. The checks
+here run the worked solutions against the same cases the learner runs.
+"""
+import contextlib
+import io
+import json
+import os
+import runpy
+import subprocess
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import learn
+import toolkit
+
+ROOT = Path(__file__).resolve().parent.parent
+MANIFEST = json.loads((ROOT / "tests" / "problems.json").read_text())
+CHALLENGE = "37_challenge"
+SUITE_BUDGET_SECONDS = float(os.environ.get("PYLEARN_SUITE_BUDGET", "60"))
+
+
+def expected_problems():
+    return [(chapter, slug, number)
+            for chapter, found in MANIFEST.items() for slug, number in found.items()]
+
+
+def results_for(tests, solve):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        results = learn.run_tests(tests, solve)
+    return results, out.getvalue()
+
+
+def no_subprocess(*args, **kwargs):
+    raise AssertionError("a problem test run started a subprocess")
+
+
+class Counts(unittest.TestCase):
+    def test_75_required_and_75_challenge(self):
+        required = sum(len(v) for c, v in MANIFEST.items() if c != CHALLENGE)
+        self.assertEqual(required, 75)
+        self.assertEqual(len(MANIFEST[CHALLENGE]), 75)
+
+    def test_folders_match_the_manifest(self):
+        for kind in ("problems", "solutions"):
+            on_disk = {(p.parent.parent.name, p.stem) for p in ROOT.glob(f"*/{kind}/*.py")}
+            wanted = {(c, s) for c, s, _ in expected_problems()}
+            self.assertEqual(on_disk, wanted, kind)
+
+    def test_each_problem_names_its_leetcode_number(self):
+        for chapter, slug, number in expected_problems():
+            title = learn.problem_title(ROOT / chapter / "problems" / f"{slug}.py")
+            self.assertTrue(title.endswith(f"(LeetCode {number})"), f"{slug}: {title}")
+
+
+class Solutions(unittest.TestCase):
+    def test_every_solution_passes_and_every_stub_does_not(self):
+        started = time.perf_counter()
+        with mock.patch.object(subprocess, "Popen", no_subprocess), \
+                mock.patch.object(os, "system", no_subprocess):
+            for chapter, slug, _ in expected_problems():
+                with self.subTest(problem=f"{chapter}/{slug}"):
+                    problem = ROOT / chapter / "problems" / f"{slug}.py"
+                    tests, stub = learn.load_problem(problem)
+                    answer = runpy.run_path(str(learn.worked_solution(problem)))[stub.__name__]
+                    results, output = results_for(tests, answer)
+                    self.assertGreaterEqual(len(results), 5, "too few test cases")
+                    self.assertEqual({s for _, s in results}, {"PASS"}, output)
+                    self.assertEqual(len({n for n, _ in results}), len(results),
+                                     "two tests share a name")
+                    stub_results, output = results_for(tests, stub)
+                    self.assertNotIn("PASS", {s for _, s in stub_results}, output)
+        self.assertLess(time.perf_counter() - started, SUITE_BUDGET_SECONDS)
+
+
+class TimeLimit(unittest.TestCase):
+    def test_a_slow_answer_fails_and_says_why(self):
+        def slow():
+            while True:
+                pass
+
+        toolkit._results.clear()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            toolkit.check_fast("spin", slow, 1, limit=0.05)
+        self.assertEqual(toolkit._results, [("spin", "FAIL")])
+        self.assertIn("too slow", out.getvalue())
+
+
+class Scoreboard(unittest.TestCase):
+    def problem(self, body):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        path = Path(folder.name) / "half_done.py"
+        path.write_text('"""Half done.\n\nPattern: Stack\n"""\n'
+                        "from toolkit import check, run_problem\n" + body)
+        return path
+
+    def test_unfinished_files_count_as_unsolved_within_the_limit(self):
+        tail = "def tests(solve):\n    check('a', solve, None)\nrun_problem(tests, f)\n"
+        bodies = {
+            "loop": "def f():\n    while True:\n        pass\n" + tail,
+            "loop at import": "while True:\n    pass\n",
+            "exit": "def f():\n    raise SystemExit\n" + tail,
+            "input": "def f():\n    input()\n" + tail,
+            "syntax": "def f():\n    # todo\n" + tail,
+        }
+        with mock.patch.object(learn, "PROBLEM_CPU_SECONDS", 0.1):
+            for name, body in bodies.items():
+                with self.subTest(name):
+                    path = self.problem(body)
+                    started = time.process_time()
+                    self.assertFalse(learn.solved(path))
+                    self.assertLess(time.process_time() - started, 1.0)
+                    self.assertEqual(learn.problem_pattern(path), "Stack")
+
+
+if __name__ == "__main__":
+    unittest.main()

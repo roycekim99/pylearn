@@ -9,6 +9,13 @@ learn.py — the chapter runner for pylearn.
     python learn.py next            run the first lesson with unfinished exercises
     python learn.py progress        scoreboard across the whole course
 
+Interview problems:
+
+    python learn.py problems            list every problem and whether you solved it
+    python learn.py problems 03         list the problems in chapter 03
+    python learn.py test 03 two_sum     run your tests for one problem
+    python learn.py solution 03 two_sum print the worked solution (spoiler)
+
 This file is itself a lesson: it uses pathlib, argparse-free argv parsing,
 subprocess, ast, and f-strings. Read it after Chapter 08 (modules) and again
 after Chapter 14 (stdlib tour).
@@ -17,8 +24,12 @@ after Chapter 14 (stdlib tour).
 from __future__ import annotations
 
 import ast
+import contextlib
+import io
 import os
 import re
+import runpy
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -50,6 +61,17 @@ def ensure_supported_python() -> None:
 
 
 ensure_supported_python()
+
+# toolkit echoes a lesson's source as it runs; the runner is not a lesson.
+_echo_setting = os.environ.get("PYLEARN_ECHO")
+os.environ["PYLEARN_ECHO"] = "0"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import toolkit  # noqa: E402
+
+if _echo_setting is None:
+    del os.environ["PYLEARN_ECHO"]
+else:
+    os.environ["PYLEARN_ECHO"] = _echo_setting
 
 CHAPTER_RE = re.compile(r"^(\d{2})_")          # folders like 03_collections
 LESSON_RE = re.compile(r"^(\d{2})_.*\.py$")    # files   like 02_dicts.py
@@ -131,14 +153,158 @@ def score(lesson: Path) -> tuple[int, int]:
     return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 
 
+# ------------------------------------------------------------ problems ---
+#
+# Problems run inside this process (runpy), unlike lessons: there are 150 of
+# them and starting an interpreter for each would make progress crawl.
+
+CHALLENGE = "challenge"        # the chapter folder suffix for the optional 75
+PROBLEM_CPU_SECONDS = 10.0     # scoreboard only; a stuck loop counts as unsolved
+
+
+def problems(chapter: Path) -> list[Path]:
+    return sorted((chapter / "problems").glob("*.py"))
+
+
+def find_problem(chapter: Path, name: str) -> Path:
+    path = chapter / "problems" / f"{name}.py"
+    if not path.is_file():
+        sys.exit(f"no problem {name!r} in {chapter.name}. "
+                 f"Run `python learn.py problems {chapter.name[:2]}`.")
+    return path
+
+
+def load_problem(problem: Path) -> tuple:
+    """(tests, your_solution) from a problem file, without running the tests."""
+    toolkit._problem = None
+    runpy.run_path(str(problem), run_name="pylearn_problem")
+    if toolkit._problem is None:
+        raise RuntimeError(f"{problem} does not call run_problem()")
+    return toolkit._problem
+
+
+def worked_solution(problem: Path) -> Path:
+    return problem.parent.parent / "solutions" / problem.name
+
+
+def run_tests(tests, solve) -> list[tuple[str, str]]:
+    """[(test name, PASS/FAIL/TODO/ERROR), ...], printing as check() does."""
+    toolkit._results.clear()
+    tests(solve)
+    return list(toolkit._results)
+
+
+class OutOfTime(BaseException):
+    """Not an Exception, so neither check() nor the solution catches it."""
+
+
+def _out_of_time(signum, frame):
+    raise OutOfTime
+
+
+@contextlib.contextmanager
+def cpu_limit(seconds: float):
+    """
+    Raise OutOfTime after this much CPU time. It uses the virtual timer because
+    check_fast() owns the real one. Windows has neither, so no limit there.
+    """
+    if not hasattr(signal, "SIGVTALRM"):
+        yield
+        return
+    previous = signal.signal(signal.SIGVTALRM, _out_of_time)
+    signal.setitimer(signal.ITIMER_VIRTUAL, seconds, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_VIRTUAL, 0)
+        signal.signal(signal.SIGVTALRM, previous)
+
+
+def solved(problem: Path) -> bool:
+    quiet = io.StringIO()
+    stdin, sys.stdin = sys.stdin, io.StringIO()
+    try:
+        with contextlib.redirect_stdout(quiet), contextlib.redirect_stderr(quiet), \
+                cpu_limit(PROBLEM_CPU_SECONDS):
+            results = run_tests(*load_problem(problem))
+    except (Exception, SystemExit, OutOfTime):  # unfinished work is not solved
+        return False
+    finally:
+        sys.stdin = stdin
+    return bool(results) and all(status == "PASS" for _, status in results)
+
+
+def problem_title(problem: Path) -> str:
+    return lesson_title(problem)
+
+
+def problem_pattern(problem: Path) -> str:
+    """Read from the raw text, so a half-edited file keeps its group."""
+    found = re.search(r"^Pattern: (.*)$", problem.read_text(encoding="utf-8"), re.M)
+    return found.group(1) if found else ""
+
+
+def cmd_problems(wanted: list[Path]) -> None:
+    for ch in wanted:
+        found = problems(ch)
+        if not found:
+            continue
+        print(f"\n{ch.name[:2]}  {chapter_title(ch)}")
+        group = None
+        for pr in sorted(found, key=lambda p: (problem_pattern(p), p.name)):
+            if ch.name.endswith(CHALLENGE) and problem_pattern(pr) != group:
+                group = problem_pattern(pr)
+                print(f"\n  {group}")
+            mark = "x" if solved(pr) else " "
+            print(f"  [{mark}] {pr.stem:<48} {problem_title(pr)}")
+    print("\nRun one: python learn.py test <nn> <name>")
+
+
+def cmd_test_problem(problem: Path) -> None:
+    print(f"\n>>> {problem.relative_to(ROOT)}  -  {problem_title(problem)}")
+    try:
+        results = run_tests(*load_problem(problem))
+    except SyntaxError as exc:
+        sys.exit(f"syntax error in your file, line {exc.lineno}: {exc.msg}")
+    toolkit.summary()
+    if any(status != "PASS" for _, status in results):
+        sys.exit(1)
+
+
+def cmd_solution(problem: Path) -> None:
+    print(worked_solution(problem).read_text(encoding="utf-8"))
+
+
+def problem_progress() -> None:
+    totals = {"required (Blind 75)": [0, 0], "challenge (rest of NeetCode 150)": [0, 0]}
+    rows = []
+    for ch in chapters():
+        found = problems(ch)
+        if not found:
+            continue
+        done = sum(solved(pr) for pr in found)
+        key = list(totals)[ch.name.endswith(CHALLENGE)]
+        totals[key][0] += done
+        totals[key][1] += len(found)
+        bar = "#" * done + "." * (len(found) - done)
+        rows.append(f"  {ch.name[:2]}  {chapter_title(ch):<40} {done:>3}/{len(found):<3} {bar}")
+    print("\nproblems")
+    print("\n".join(rows))
+    print()
+    for label, (done, total) in totals.items():
+        print(f"  {label}: {done}/{total} solved")
+
+
 # ------------------------------------------------------------ commands ---
 
 def cmd_list_chapters() -> None:
     print("pylearn — chapters  (run one with: python learn.py <nn>)\n")
     for ch in chapters():
         n = len(lessons(ch))
-        print(f"  {ch.name[:2]}  {chapter_title(ch):<44} {n:>2} lessons")
-    print("\nOther commands: next, progress")
+        count = len(problems(ch))
+        extra = f"  {count:>2} problems" if count else ""
+        print(f"  {ch.name[:2]}  {chapter_title(ch):<44} {n:>2} lessons{extra}")
+    print("\nOther commands: next, progress, problems, test <nn> <name>, solution <nn> <name>")
 
 
 def cmd_list_lessons(chapter: Path) -> None:
@@ -146,6 +312,10 @@ def cmd_list_lessons(chapter: Path) -> None:
     print(f"(run one with: python learn.py {chapter.name[:2]} <n>, or 'all')\n")
     for ls in lessons(chapter):
         print(f"  {ls.name[:2]}  {lesson_title(ls)}")
+    if problems(chapter):
+        print("\nProblems (python learn.py test " + chapter.name[:2] + " <name>):")
+        for pr in problems(chapter):
+            print(f"  {pr.stem:<48} {problem_title(pr)}")
     readme = chapter / "README.md"
     if readme.exists():
         print(f"\nRead first: {readme.relative_to(ROOT)}")
@@ -160,9 +330,12 @@ def cmd_progress() -> None:
             a, b = score(ls)
             p, t = p + a, t + b
         grand_p, grand_t = grand_p + p, grand_t + t
+        if not t and not lessons(ch):
+            continue
         bar = "#" * p + "." * (t - p)
         print(f"  {ch.name[:2]}  {chapter_title(ch):<40} {p:>3}/{t:<3} {bar}")
     print(f"\n  total: {grand_p}/{grand_t}")
+    problem_progress()
 
 
 def cmd_next() -> None:
@@ -182,6 +355,11 @@ def main(argv: list[str]) -> None:
         cmd_progress()
     elif argv[0] == "next":
         cmd_next()
+    elif argv[0] == "problems":
+        cmd_problems([find_chapter(argv[1])] if len(argv) > 1 else chapters())
+    elif argv[0] in ("test", "solution") and len(argv) == 3:
+        problem = find_problem(find_chapter(argv[1]), argv[2])
+        (cmd_test_problem if argv[0] == "test" else cmd_solution)(problem)
     elif argv[0].isdigit():
         chapter = find_chapter(argv[0])
         if len(argv) == 1:

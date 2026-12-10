@@ -44,6 +44,31 @@ To run a lesson file directly (without the runner) do it from this folder:
 PYTHONPATH=. python3 03_collections/02_dicts.py
 ```
 
+## Interview problems
+
+Writing a function that is correct on the example is the easy part. These
+problems make you handle the empty list, the duplicate and the very large
+input, which is where real code breaks. There are 150 of them. The 75 in
+chapters 03 to 36 are the Blind 75 and are the required ones. The 75 in
+chapter 37 are the rest of the NeetCode 150 and are optional.
+
+```bash
+python3 learn.py problems             # every problem, [x] when you solved it
+python3 learn.py problems 03          # the problems in chapter 03
+python3 learn.py test 03 two_sum      # run your tests for one problem
+python3 learn.py solution 03 two_sum  # print the worked solution (spoiler)
+```
+
+Each problem is one file in the chapter's `problems/` folder. Read the
+statement, replace `todo()`, and run the tests until they all pass. Some tests
+use a large input with a time limit, so a slow answer fails and says so.
+`python3 learn.py progress` counts the problems you solved after the lesson
+scores. The number in each title is the LeetCode number, if you want to read
+the original.
+
+The worked solutions are in each chapter's `solutions/` folder. Try for 20
+minutes before you print one.
+
 ## How to work a lesson
 
 1. Open the `.py` file in your editor and read it top to bottom. The comments
@@ -81,9 +106,56 @@ PYTHONPATH=. python3 03_collections/02_dicts.py
 | 18 | Performance | timeit, cProfile, memory, when to reach for C |
 | 19 | Idioms & hacks | the tricks experienced Pythonistas actually use |
 | 20 | Capstone | build a small server monitor CLI, step by step *(1 lesson written)* |
+| 21 | Two pointers | walk a list from both ends |
+| 22 | Sliding window | scan a moving range of a list or string |
+| 23 | Stacks | match and undo with last in, first out |
+| 24 | Binary search | halve the search space |
+| 25 | Linked lists | rewire nodes |
+| 26 | Trees | walk trees by depth and by level |
+| 27 | Heaps | keep the smallest item at hand with `heapq` |
+| 28 | Backtracking | try a choice, then undo it |
+| 29 | Tries | store words by their shared prefixes |
+| 30 | Graphs | search with BFS and DFS |
+| 31 | Dynamic programming, one dimension | reuse smaller answers |
+| 32 | Dynamic programming, two dimensions | fill a table |
+| 33 | Greedy | make the local choice and know when that is safe |
+| 34 | Intervals | sort and merge ranges |
+| 35 | Bit manipulation | work with the bits of an int |
+| 36 | Math and geometry | move around a grid |
+| 37 | Challenge | solve 75 more with no lessons |
 
 Chapters 00 to 08 are the basics. Do them in order. After that, pick the chapters
-you need. Chapter 20 is a project that uses what you learned.
+you need. Chapter 20 is a project that uses what you learned. Chapters 21 to 36 teach the patterns
+interview problems use, and 37 is the optional set.
+
+### Where the required problems are
+
+| Chapter | Problems |
+|---|---|
+| 03_collections | contains_duplicate, two_sum, group_anagrams, product_of_array_except_self, longest_consecutive_sequence |
+| 05_strings_and_text | valid_anagram, valid_palindrome, encode_and_decode_strings |
+| 14_stdlib_tour | top_k_frequent_elements |
+| 21_two_pointers | three_sum, container_with_most_water |
+| 22_sliding_window | best_time_to_buy_and_sell_stock, longest_substring_without_repeating_characters, longest_repeating_character_replacement, minimum_window_substring |
+| 23_stack | valid_parentheses |
+| 24_binary_search | find_minimum_in_rotated_sorted_array, search_in_rotated_sorted_array |
+| 25_linked_lists | reverse_linked_list, merge_two_sorted_lists, reorder_list, remove_nth_node_from_end_of_list, linked_list_cycle, merge_k_sorted_lists |
+| 26_trees | invert_binary_tree, maximum_depth_of_binary_tree, same_tree, subtree_of_another_tree, lowest_common_ancestor_of_a_binary_search_tree, binary_tree_level_order_traversal, validate_binary_search_tree, kth_smallest_element_in_a_bst, construct_binary_tree_from_preorder_and_inorder_traversal, binary_tree_maximum_path_sum, serialize_and_deserialize_binary_tree |
+| 27_heaps | find_median_from_data_stream |
+| 28_backtracking | combination_sum, word_search |
+| 29_tries | implement_trie_prefix_tree, design_add_and_search_words_data_structure, word_search_ii |
+| 30_graphs | number_of_islands, clone_graph, pacific_atlantic_water_flow, course_schedule, number_of_connected_components_in_an_undirected_graph, graph_valid_tree, alien_dictionary |
+| 31_dynamic_programming_1d | climbing_stairs, house_robber, house_robber_ii, longest_palindromic_substring, palindromic_substrings, decode_ways, coin_change, maximum_product_subarray, word_break, longest_increasing_subsequence |
+| 32_dynamic_programming_2d | unique_paths, longest_common_subsequence |
+| 33_greedy | maximum_subarray, jump_game |
+| 34_intervals | insert_interval, merge_intervals, non_overlapping_intervals, meeting_rooms, meeting_rooms_ii |
+| 35_bit_manipulation | number_of_1_bits, counting_bits, reverse_bits, missing_number, sum_of_two_integers |
+| 36_math_and_geometry | rotate_image, spiral_matrix, set_matrix_zeroes |
+
+## Running the course's own tests
+
+`python3.12 -m unittest` (or any newer Python) checks that every worked
+solution passes its problem's tests.
 
 ## Adding your own lessons
 
