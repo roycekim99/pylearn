@@ -15,3 +15,6 @@ Goals:
 Read in order: `01_collections.py`, `02_datetime_and_time.py`,
 `03_math_random_statistics.py`, `04_enum_and_constants.py`, `05_logging.py`,
 `06_argparse_and_cli.py`, `07_subprocess_os_sys.py`.
+
+Interview problem, after the lessons: top_k_frequent_elements.
+Solve them in `problems/`, then run `python3 learn.py test 14 <name>`.

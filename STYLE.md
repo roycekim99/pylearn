@@ -12,6 +12,8 @@ NN_chapter_name/
     02_topic.py        # lesson 2 ...
     _solutions.md      # OPTIONAL: hints/solutions, deliberately not .py so it
                        # isn't picked up by the runner and isn't tempting to import
+    problems/          # OPTIONAL: interview problems, one per file
+    solutions/         # one worked solution per problem, same file name
 ```
 
 Chapter folders: `NN_snake_case`. Lesson files: `NN_snake_case.py`. Two digits.
@@ -94,7 +96,23 @@ Chapter folders: `NN_snake_case`. Lesson files: `NN_snake_case.py`. Two digits.
 ## Size
 
 - 80–220 lines per lesson. If longer, split the lesson.
-- 3–6 lessons per chapter.
+- 3–6 lessons per chapter. The pattern chapters (21–36) have one lesson each,
+  and `37_challenge` has none.
+
+## Problem files
+
+`03_collections/problems/two_sum.py` and its file in `solutions/` are the
+reference.
+
+- Docstring: `Name (LeetCode N)`, then a `Pattern:` line, the statement in your
+  own words, examples and constraints.
+- Under `YOUR CODE`: the function or class to write, with a `todo()` body.
+- Under `CHECKS`: `tests(solve)`, which calls `check()` or `check_fast()` (a time
+  limit, for large inputs) on the solution it is given, then
+  `run_problem(tests, your_function)`. At least 5 cases, each with its own name.
+- The worked solution defines the same name as the stub.
+- Add the problem to `tests/problems.json` and to the chapter lists in the
+  READMEs. The tests also hold the totals at 75 required and 75 challenge.
 
 ## Verification before you call a chapter done
 

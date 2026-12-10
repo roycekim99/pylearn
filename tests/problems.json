@@ -1,0 +1,192 @@
+{
+ "03_collections": {
+  "contains_duplicate": 217,
+  "two_sum": 1,
+  "group_anagrams": 49,
+  "product_of_array_except_self": 238,
+  "longest_consecutive_sequence": 128
+ },
+ "05_strings_and_text": {
+  "valid_anagram": 242,
+  "valid_palindrome": 125,
+  "encode_and_decode_strings": 271
+ },
+ "14_stdlib_tour": {
+  "top_k_frequent_elements": 347
+ },
+ "21_two_pointers": {
+  "three_sum": 15,
+  "container_with_most_water": 11
+ },
+ "22_sliding_window": {
+  "best_time_to_buy_and_sell_stock": 121,
+  "longest_substring_without_repeating_characters": 3,
+  "longest_repeating_character_replacement": 424,
+  "minimum_window_substring": 76
+ },
+ "23_stack": {
+  "valid_parentheses": 20
+ },
+ "24_binary_search": {
+  "find_minimum_in_rotated_sorted_array": 153,
+  "search_in_rotated_sorted_array": 33
+ },
+ "25_linked_lists": {
+  "reverse_linked_list": 206,
+  "merge_two_sorted_lists": 21,
+  "reorder_list": 143,
+  "remove_nth_node_from_end_of_list": 19,
+  "linked_list_cycle": 141,
+  "merge_k_sorted_lists": 23
+ },
+ "26_trees": {
+  "invert_binary_tree": 226,
+  "maximum_depth_of_binary_tree": 104,
+  "same_tree": 100,
+  "subtree_of_another_tree": 572,
+  "lowest_common_ancestor_of_a_binary_search_tree": 235,
+  "binary_tree_level_order_traversal": 102,
+  "validate_binary_search_tree": 98,
+  "kth_smallest_element_in_a_bst": 230,
+  "construct_binary_tree_from_preorder_and_inorder_traversal": 105,
+  "binary_tree_maximum_path_sum": 124,
+  "serialize_and_deserialize_binary_tree": 297
+ },
+ "27_heaps": {
+  "find_median_from_data_stream": 295
+ },
+ "28_backtracking": {
+  "combination_sum": 39,
+  "word_search": 79
+ },
+ "29_tries": {
+  "implement_trie_prefix_tree": 208,
+  "design_add_and_search_words_data_structure": 211,
+  "word_search_ii": 212
+ },
+ "30_graphs": {
+  "number_of_islands": 200,
+  "clone_graph": 133,
+  "pacific_atlantic_water_flow": 417,
+  "course_schedule": 207,
+  "number_of_connected_components_in_an_undirected_graph": 323,
+  "graph_valid_tree": 261,
+  "alien_dictionary": 269
+ },
+ "31_dynamic_programming_1d": {
+  "climbing_stairs": 70,
+  "house_robber": 198,
+  "house_robber_ii": 213,
+  "longest_palindromic_substring": 5,
+  "palindromic_substrings": 647,
+  "decode_ways": 91,
+  "coin_change": 322,
+  "maximum_product_subarray": 152,
+  "word_break": 139,
+  "longest_increasing_subsequence": 300
+ },
+ "32_dynamic_programming_2d": {
+  "unique_paths": 62,
+  "longest_common_subsequence": 1143
+ },
+ "33_greedy": {
+  "maximum_subarray": 53,
+  "jump_game": 55
+ },
+ "34_intervals": {
+  "insert_interval": 57,
+  "merge_intervals": 56,
+  "non_overlapping_intervals": 435,
+  "meeting_rooms": 252,
+  "meeting_rooms_ii": 253
+ },
+ "35_bit_manipulation": {
+  "number_of_1_bits": 191,
+  "counting_bits": 338,
+  "reverse_bits": 190,
+  "missing_number": 268,
+  "sum_of_two_integers": 371
+ },
+ "36_math_and_geometry": {
+  "rotate_image": 48,
+  "spiral_matrix": 54,
+  "set_matrix_zeroes": 73
+ },
+ "37_challenge": {
+  "valid_sudoku": 36,
+  "two_sum_ii_input_array_is_sorted": 167,
+  "trapping_rain_water": 42,
+  "permutation_in_string": 567,
+  "sliding_window_maximum": 239,
+  "min_stack": 155,
+  "evaluate_reverse_polish_notation": 150,
+  "generate_parentheses": 22,
+  "daily_temperatures": 739,
+  "car_fleet": 853,
+  "largest_rectangle_in_histogram": 84,
+  "binary_search": 704,
+  "search_a_2d_matrix": 74,
+  "koko_eating_bananas": 875,
+  "time_based_key_value_store": 981,
+  "median_of_two_sorted_arrays": 4,
+  "copy_list_with_random_pointer": 138,
+  "add_two_numbers": 2,
+  "find_the_duplicate_number": 287,
+  "lru_cache": 146,
+  "reverse_nodes_in_k_group": 25,
+  "diameter_of_binary_tree": 543,
+  "balanced_binary_tree": 110,
+  "binary_tree_right_side_view": 199,
+  "count_good_nodes_in_binary_tree": 1448,
+  "kth_largest_element_in_a_stream": 703,
+  "last_stone_weight": 1046,
+  "k_closest_points_to_origin": 973,
+  "kth_largest_element_in_an_array": 215,
+  "task_scheduler": 621,
+  "design_twitter": 355,
+  "subsets": 78,
+  "permutations": 46,
+  "subsets_ii": 90,
+  "combination_sum_ii": 40,
+  "palindrome_partitioning": 131,
+  "letter_combinations_of_a_phone_number": 17,
+  "n_queens": 51,
+  "max_area_of_island": 695,
+  "surrounded_regions": 130,
+  "rotting_oranges": 994,
+  "walls_and_gates": 286,
+  "course_schedule_ii": 210,
+  "redundant_connection": 684,
+  "word_ladder": 127,
+  "reconstruct_itinerary": 332,
+  "min_cost_to_connect_all_points": 1584,
+  "network_delay_time": 743,
+  "swim_in_rising_water": 778,
+  "cheapest_flights_within_k_stops": 787,
+  "min_cost_climbing_stairs": 746,
+  "partition_equal_subset_sum": 416,
+  "best_time_to_buy_and_sell_stock_with_cooldown": 309,
+  "coin_change_ii": 518,
+  "target_sum": 494,
+  "interleaving_string": 97,
+  "longest_increasing_path_in_a_matrix": 329,
+  "distinct_subsequences": 115,
+  "edit_distance": 72,
+  "burst_balloons": 312,
+  "regular_expression_matching": 10,
+  "jump_game_ii": 45,
+  "gas_station": 134,
+  "hand_of_straights": 846,
+  "merge_triplets_to_form_target_triplet": 1899,
+  "partition_labels": 763,
+  "valid_parenthesis_string": 678,
+  "minimum_interval_to_include_each_query": 1851,
+  "happy_number": 202,
+  "plus_one": 66,
+  "pow_x_n": 50,
+  "multiply_strings": 43,
+  "detect_squares": 2013,
+  "single_number": 136,
+  "reverse_integer": 7
+ }
+}

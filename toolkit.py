@@ -13,14 +13,25 @@ What it gives lessons:
     todo()                    raise Todo — marks an exercise you haven't done
     check(name, fn, expected) run one exercise and report PASS / FAIL / TODO
     summary()                 print a scoreboard for this lesson's exercises
+
+For the interview problems in */problems/:
+
+    run_problem(tests, fn)    run or register a problem's tests
+    check_fast(...)           check() with a time limit
+    drive(cls, args, calls)   run a list of method calls against a class
+    build_list / build_tree   turn plain lists into linked lists and trees
 """
 
 from __future__ import annotations
 
 import ast
 import os
+import signal
 import sys
+import threading
+import time
 import traceback
+from collections import deque
 
 if sys.version_info < (3, 12):
     sys.exit(f"pylearn lessons need Python 3.12+ but this is "
@@ -70,7 +81,8 @@ class _Echo:
         # print() output must also come AFTER the statement that produced it,
         # so give the lesson module a print that flushes pending echo first.
         # Only the lesson's own namespace sees this; builtins are untouched.
-        import builtins, functools
+        import builtins
+        import functools
 
         @functools.wraps(builtins.print)
         def _print(*args, **kwargs):
@@ -208,6 +220,7 @@ def check(name: str, fn, expected, *args, **kwargs) -> None:
     """
     try:
         got = fn(*args, **kwargs)
+        ok = expected(got) if callable(expected) and not isinstance(expected, type) else got == expected
     except Todo:
         _results.append((name, "TODO"))
         print(f"  [TODO] {name}")
@@ -218,7 +231,6 @@ def check(name: str, fn, expected, *args, **kwargs) -> None:
         traceback.print_exc(limit=1)
         return
 
-    ok = expected(got) if callable(expected) and not isinstance(expected, type) else got == expected
     if ok:
         _results.append((name, "PASS"))
         print(f"  [PASS] {name}")
@@ -248,3 +260,163 @@ def exercises_block() -> None:
     _echo.flush(sys._getframe(1))
     _echo.active = False           # don't echo the exercise defs / check() lines
     section("EXERCISES  (edit this file: replace todo() with your code)")
+    _name_chapter_problems(sys._getframe(1).f_globals.get("__file__"))
+
+
+def _name_chapter_problems(lesson: str | None) -> None:
+    """If the lesson's chapter has a problems/ folder, say which problems are in it."""
+    if not lesson:
+        return
+    chapter = os.path.dirname(os.path.abspath(lesson))
+    folder = os.path.join(chapter, "problems")
+    if not os.path.isdir(folder):
+        return
+    number = os.path.basename(chapter)[:2]
+    names = sorted(f[:-3] for f in os.listdir(folder) if f.endswith(".py"))
+    print(f"  This chapter also has {len(names)} interview problems:")
+    for start in range(0, len(names), 3):
+        print("      " + ", ".join(names[start:start + 3]))
+    print(f"  Solve them in {os.path.basename(chapter)}/problems/, "
+          f"then: python3 learn.py test {number} <name>")
+
+
+# -------------------------------------------------------------- problems ---
+#
+# A problem file defines tests(solve), which calls check() on whatever solution
+# it is handed, and ends with run_problem(tests, your_function). Passing the
+# solution in as an argument lets the runner test the worked solution with the
+# same cases as yours.
+
+_problem: tuple | None = None
+
+
+def run_problem(tests, solve) -> None:
+    """Run the tests when the file is executed; otherwise just register them."""
+    global _problem
+    _problem = (tests, solve)
+    if sys._getframe(1).f_globals.get("__name__") == "__main__":
+        _results.clear()
+        tests(solve)
+        summary()
+
+
+class TooSlow(BaseException):
+    """BaseException so a bare `except Exception` in a solution cannot swallow it."""
+
+
+def _on_alarm(signum, frame):
+    raise TooSlow
+
+
+def check_fast(name: str, fn, expected, *args, limit: float = 1.0) -> None:
+    """check() with a time limit, for inputs where a brute-force answer is too slow."""
+    alarm = hasattr(signal, "SIGALRM") and threading.current_thread() is threading.main_thread()
+    started = time.perf_counter()
+    before = len(_results)
+    if alarm:
+        previous = signal.signal(signal.SIGALRM, _on_alarm)
+        signal.setitimer(signal.ITIMER_REAL, limit)
+    try:
+        check(name, fn, expected, *args)
+        slow = time.perf_counter() - started > limit
+    except TooSlow:
+        slow = True
+        del _results[before:]           # the alarm may land after check() recorded a result
+        _results.append((name, "FAIL"))
+    finally:
+        if alarm:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, previous)
+    if slow:
+        _results[-1] = (name, "FAIL")
+        print(f"  [FAIL] {name}")
+        print(f"         too slow: took more than {limit}s. A brute-force answer does not "
+              f"pass this one, so look for a faster idea.")
+
+
+def drive(cls, init_args: tuple, calls: list) -> list:
+    """
+    Build cls(*init_args), run each (method_name, *args) call in order and return
+    the list of results. Used to test problems that ask you to design a class.
+    """
+    obj = cls(*init_args)
+    return [getattr(obj, method)(*args) for method, *args in calls]
+
+
+# ------------------------------------------------- linked lists and trees ---
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+
+class GraphNode:
+    def __init__(self, val=0, neighbors=None):
+        self.val, self.neighbors = val, neighbors if neighbors is not None else []
+
+
+class RandomNode:
+    def __init__(self, val=0, next=None, random=None):
+        self.val, self.next, self.random = val, next, random
+
+
+def build_list(values: list, cycle_at: int = -1) -> ListNode | None:
+    """[1, 2, 3] -> 1 -> 2 -> 3. cycle_at=0 links the tail back to the head."""
+    nodes = [ListNode(v) for v in values]
+    for a, b in zip(nodes, nodes[1:]):
+        a.next = b
+    if nodes and cycle_at >= 0:
+        nodes[-1].next = nodes[cycle_at]
+    return nodes[0] if nodes else None
+
+
+def list_to_py(head: ListNode | None, limit: int = 100_000) -> list:
+    """Linked list back to a Python list. Stops at limit so a cycle cannot hang it."""
+    out = []
+    while head is not None and len(out) < limit:
+        out.append(head.val)
+        head = head.next
+    return out
+
+
+def build_tree(values: list) -> TreeNode | None:
+    """Level order with None for a missing child: [1, 2, 3, None, 4]."""
+    if not values or values[0] is None:
+        return None
+    root = TreeNode(values[0])
+    parents = deque([root])
+    i = 1
+    while parents and i < len(values):
+        parent = parents.popleft()
+        for side in ("left", "right"):
+            if i < len(values) and values[i] is not None:
+                child = TreeNode(values[i])
+                setattr(parent, side, child)
+                parents.append(child)
+            i += 1
+    return root
+
+
+def tree_to_list(root: TreeNode | None) -> list:
+    """The reverse of build_tree, with trailing Nones removed."""
+    out, queue = [], deque([root])
+    while queue:
+        node = queue.popleft()
+        out.append(None if node is None else node.val)
+        if node is not None:
+            queue.extend((node.left, node.right))
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+
+def find_node(root: TreeNode | None, val) -> TreeNode | None:
+    """The first node holding val (any tree, not only search trees)."""
+    if root is None or root.val == val:
+        return root
+    return find_node(root.left, val) or find_node(root.right, val)

@@ -18,3 +18,7 @@ Read in order: `01_string_methods.py`, `02_formatting.py`, `03_regex.py`,
 `04_unicode_and_bytes.py`, `05_text_processing_recipes.py`.
 
 Stuck on an exercise? `_solutions.md` has worked answers — try 15 minutes first.
+
+Interview problems, after the lessons: valid_anagram, valid_palindrome,
+encode_and_decode_strings.
+Solve them in `problems/`, then run `python3 learn.py test 05 <name>`.
