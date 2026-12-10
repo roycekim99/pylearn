@@ -10,6 +10,7 @@ import json
 import os
 import runpy
 import subprocess
+import tempfile
 import time
 import unittest
 from pathlib import Path
@@ -90,6 +91,34 @@ class TimeLimit(unittest.TestCase):
             toolkit.check_fast("spin", slow, 1, limit=0.05)
         self.assertEqual(toolkit._results, [("spin", "FAIL")])
         self.assertIn("too slow", out.getvalue())
+
+
+class Scoreboard(unittest.TestCase):
+    def problem(self, body):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        path = Path(folder.name) / "half_done.py"
+        path.write_text('"""Half done.\n\nPattern: Stack\n"""\n'
+                        "from toolkit import check, run_problem\n" + body)
+        return path
+
+    def test_unfinished_files_count_as_unsolved_within_the_limit(self):
+        tail = "def tests(solve):\n    check('a', solve, None)\nrun_problem(tests, f)\n"
+        bodies = {
+            "loop": "def f():\n    while True:\n        pass\n" + tail,
+            "loop at import": "while True:\n    pass\n",
+            "exit": "def f():\n    raise SystemExit\n" + tail,
+            "input": "def f():\n    input()\n" + tail,
+            "syntax": "def f():\n    # todo\n" + tail,
+        }
+        with mock.patch.object(learn, "PROBLEM_CPU_SECONDS", 0.1):
+            for name, body in bodies.items():
+                with self.subTest(name):
+                    path = self.problem(body)
+                    started = time.process_time()
+                    self.assertFalse(learn.solved(path))
+                    self.assertLess(time.process_time() - started, 1.0)
+                    self.assertEqual(learn.problem_pattern(path), "Stack")
 
 
 if __name__ == "__main__":

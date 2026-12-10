@@ -29,6 +29,7 @@ import io
 import os
 import re
 import runpy
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -158,6 +159,7 @@ def score(lesson: Path) -> tuple[int, int]:
 # them and starting an interpreter for each would make progress crawl.
 
 CHALLENGE = "challenge"        # the chapter folder suffix for the optional 75
+PROBLEM_CPU_SECONDS = 10.0     # scoreboard only; a stuck loop counts as unsolved
 
 
 def problems(chapter: Path) -> list[Path]:
@@ -192,13 +194,43 @@ def run_tests(tests, solve) -> list[tuple[str, str]]:
     return list(toolkit._results)
 
 
+class OutOfTime(BaseException):
+    """Not an Exception, so neither check() nor the solution catches it."""
+
+
+def _out_of_time(signum, frame):
+    raise OutOfTime
+
+
+@contextlib.contextmanager
+def cpu_limit(seconds: float):
+    """
+    Raise OutOfTime after this much CPU time. It uses the virtual timer because
+    check_fast() owns the real one. Windows has neither, so no limit there.
+    """
+    if not hasattr(signal, "SIGVTALRM"):
+        yield
+        return
+    previous = signal.signal(signal.SIGVTALRM, _out_of_time)
+    signal.setitimer(signal.ITIMER_VIRTUAL, seconds, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_VIRTUAL, 0)
+        signal.signal(signal.SIGVTALRM, previous)
+
+
 def solved(problem: Path) -> bool:
     quiet = io.StringIO()
+    stdin, sys.stdin = sys.stdin, io.StringIO()
     try:
-        with contextlib.redirect_stdout(quiet), contextlib.redirect_stderr(quiet):
+        with contextlib.redirect_stdout(quiet), contextlib.redirect_stderr(quiet), \
+                cpu_limit(PROBLEM_CPU_SECONDS):
             results = run_tests(*load_problem(problem))
-    except Exception:          # a half-edited file counts as not solved
+    except (Exception, SystemExit, OutOfTime):  # unfinished work is not solved
         return False
+    finally:
+        sys.stdin = stdin
     return bool(results) and all(status == "PASS" for _, status in results)
 
 
@@ -207,11 +239,9 @@ def problem_title(problem: Path) -> str:
 
 
 def problem_pattern(problem: Path) -> str:
-    doc = ast.get_docstring(ast.parse(problem.read_text(encoding="utf-8"))) or ""
-    for line in doc.splitlines():
-        if line.startswith("Pattern: "):
-            return line.removeprefix("Pattern: ")
-    return ""
+    """Read from the raw text, so a half-edited file keeps its group."""
+    found = re.search(r"^Pattern: (.*)$", problem.read_text(encoding="utf-8"), re.M)
+    return found.group(1) if found else ""
 
 
 def cmd_problems(wanted: list[Path]) -> None:
