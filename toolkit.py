@@ -219,6 +219,7 @@ def check(name: str, fn, expected, *args, **kwargs) -> None:
     """
     try:
         got = fn(*args, **kwargs)
+        ok = expected(got) if callable(expected) and not isinstance(expected, type) else got == expected
     except Todo:
         _results.append((name, "TODO"))
         print(f"  [TODO] {name}")
@@ -229,7 +230,6 @@ def check(name: str, fn, expected, *args, **kwargs) -> None:
         traceback.print_exc(limit=1)
         return
 
-    ok = expected(got) if callable(expected) and not isinstance(expected, type) else got == expected
     if ok:
         _results.append((name, "PASS"))
         print(f"  [PASS] {name}")
