@@ -26,4 +26,5 @@ python3 learn.py progress                 # whole course still lists
 ## Git
 
 - Remote: http://10.47.1.3:3000/roycekim99/pylearn (branch `main`).
-- Never commit solved exercises over the `todo()` bodies; solutions go in `_solutions.md`.
+- Never commit solved exercises over the `todo()` bodies; solutions go in `_solutions.md`
+  (lessons) or the chapter's `solutions/` folder (problems).
