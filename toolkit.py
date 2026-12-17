@@ -13,6 +13,8 @@ What it gives lessons:
     todo()                    raise Todo — marks an exercise you haven't done
     check(name, fn, expected) run one exercise and report PASS / FAIL / TODO
     summary()                 print a scoreboard for this lesson's exercises
+    need("httpx")             import an optional package, or say how to get it
+    skip("name", "why")       say that a check could not run here
 
 For the interview problems in */problems/:
 
@@ -25,6 +27,7 @@ For the interview problems in */problems/:
 from __future__ import annotations
 
 import ast
+import importlib
 import os
 import signal
 import sys
@@ -55,7 +58,7 @@ if sys.version_info < (3, 12):
 # Set PYLEARN_ECHO=0 to turn this off. Explained properly in Chapter 17.
 
 _ECHO_ON = os.environ.get("PYLEARN_ECHO", "1") != "0"
-_SKIP_CALLS = {"demo", "note", "section", "check", "summary", "exercises_block", "print"}
+_SKIP_CALLS = {"demo", "note", "section", "check", "summary", "exercises_block", "skip", "print"}
 
 
 class _Echo:
@@ -194,6 +197,25 @@ def demo(expr: str) -> object:
     except Exception as exc:  # show the error instead of crashing the lesson
         print(f"  {expr:<34} -> raises {type(exc).__name__}: {exc}")
         return None
+
+
+# --------------------------------------------------------------- optional ---
+# Only the chapters from 38 on use these. Everything before them needs no pip.
+
+def need(module: str, pip_name: str | None = None):
+    """Import an optional package, or print how to install it and return None."""
+    _echo.flush(sys._getframe(1))
+    try:
+        return importlib.import_module(module)
+    except ImportError:
+        print(f"  [SKIP] {module} is not installed. To add it: "
+              f"python3 -m pip install {pip_name or module}")
+        return None
+
+
+def skip(name: str, why: str) -> None:
+    """Report a check that cannot run here. It does not count in the score."""
+    print(f"  [SKIP] {name}: {why}")
 
 
 # ------------------------------------------------------------- exercises ---

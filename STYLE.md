@@ -81,6 +81,20 @@ Chapter folders: `NN_snake_case`. Lesson files: `NN_snake_case.py`. Two digits.
      the docs — say so in the docstring ("hint: look up str.partition").
 5. End with `summary()`.
 
+## Packages (chapters 38 and up)
+
+Chapters below 38 use the standard library only. From 38 a lesson may use a
+package, under these rules:
+
+- Get it with `need("name", "pip-name")`, which returns None when it is missing,
+  and report checks that cannot run with `skip(name, why)`.
+- Keep at least two exercises that need no package, so the scoreboard works.
+- List the pip command in the chapter README.
+- No network and no API keys by default. Talking to a real server needs an
+  explicit `PYLEARN_...` environment variable.
+- Every lesson has its answers in `_solutions.md`, and
+  `tests/test_fde_track.py` holds its thread and process budget.
+
 ## Voice
 
 - Second person, direct, no fluff. "You" not "we".

@@ -5,7 +5,10 @@ small runnable lesson files. You read a file, run it, watch what it prints,
 change something, run it again. Every lesson ends with exercises you solve
 *in the same file*, and a scoreboard tells you when you're done.
 
-No notebooks, no videos, no dependencies. Just Python 3.12+ and a text editor.
+No notebooks and no videos. Just Python 3.12+ and a text editor. Chapters 00 to
+20 need no installs. Some lessons from chapter 38 on use a package, and each of
+those chapters' READMEs says which one. Without it the lesson still runs and
+tells you what it skipped.
 
 > **Python version matters.** The lessons use 3.12+ syntax. `learn.py` will
 > re-launch itself under `python3.12`/`python3.13` if your default `python3` is
@@ -20,7 +23,7 @@ python3 learn.py            # list chapters
 python3 learn.py 01         # list lessons in chapter 01
 python3 learn.py 01 1       # run lesson 1 — read 01_basics/01_hello_variables.py alongside it
 python3 learn.py 01 all     # run every lesson in the chapter
-python3 learn.py next       # jump to the first lesson with unsolved exercises
+python3 learn.py next       # first unsolved lesson of the main quest
 python3 learn.py progress   # scoreboard for the whole course
 ```
 
@@ -30,13 +33,15 @@ To run a lesson file directly (without the runner) do it from this folder:
 PYTHONPATH=. python3 03_collections/02_dicts.py
 ```
 
-## Interview problems
+## Interview problems (side quest)
+
+All of these are optional. The main quest does not depend on any of them.
 
 Writing a function that is correct on the example is the easy part. These
 problems make you handle the empty list, the duplicate and the very large
 input, which is where real code breaks. There are 150 of them. The 75 in
-chapters 03 to 36 are the Blind 75 and are the required ones. The 75 in
-chapter 37 are the rest of the NeetCode 150 and are optional.
+chapters 03 to 36 are the Blind 75, the ones to do first. The 75 in chapter 37
+are the rest of the NeetCode 150.
 
 ```bash
 python3 learn.py problems             # every problem, [x] when you solved it
@@ -69,6 +74,12 @@ minutes before you print one.
 
 ## The map
 
+The course has a main quest and a side quest. The main quest is chapters 00 to
+20 and then 38 to 47, and `python3 learn.py next` follows it. The side quest is
+chapters 21 to 37, interview practice you can do whenever you like or not at all.
+
+### Main quest
+
 | Chapter | Theme | You'll be able to… |
 |---|---|---|
 | 00 | Start here | run lessons, read the runner, know the tools |
@@ -92,6 +103,29 @@ minutes before you print one.
 | 18 | Performance | timeit, cProfile, memory, when to reach for C |
 | 19 | Idioms & hacks | the tricks experienced Pythonistas actually use *(not yet written)* |
 | 20 | Capstone | build a small homelab monitor CLI, step by step *(1 lesson written)* |
+| 38 | HTTP and JSON APIs | call an API, handle errors, retries and paging |
+| 39 | Command line tools | subcommands, streams, exit codes, testable `main` |
+| 40 | Async and httpx | run requests together, with limits and timeouts |
+| 41 | FastAPI | typed routes, validation, dependencies |
+| 42 | SQL and Postgres | queries, safe parameters, transactions, indexes |
+| 43 | Redis | expiry, caches, rate limits, queues |
+| 44 | LLM APIs and tool use | messages, tools, the agent loop |
+| 45 | Embeddings with numpy | cosine similarity, search over chunks |
+| 46 | Logging and OpenTelemetry | JSON logs, request ids, spans |
+| 47 | Packaging with Docker | pyproject, Dockerfile, settings and health |
+
+Chapters 00–08 are the foundation. 09–13 make you fluent. 14–19 make you
+dangerous. 20 proves it. Chapters 38 to 47 are the FDE track: the Python a
+forward deployed engineer uses to build and run services around a model. Each
+chapter's README says which goal of the FDE roadmap it feeds.
+
+### Side quest (optional)
+
+Chapters 21 to 36 teach the patterns interview problems use, and 37 is 75 more
+problems with no lessons.
+
+| Chapter | Theme | You'll be able to… |
+|---|---|---|
 | 21 | Two pointers | walk a list from both ends |
 | 22 | Sliding window | scan a moving range of a list or string |
 | 23 | Stacks | match and undo with last in, first out |
@@ -110,11 +144,7 @@ minutes before you print one.
 | 36 | Math and geometry | move around a grid |
 | 37 | Challenge | solve 75 more with no lessons |
 
-Chapters 00–08 are the foundation. 09–13 make you fluent. 14–19 make you
-dangerous. 20 proves it. Chapters 21 to 36 teach the patterns interview problems
-use, and 37 is the optional set.
-
-### Where the required problems are
+### Where the Blind 75 problems are
 
 | Chapter | Problems |
 |---|---|

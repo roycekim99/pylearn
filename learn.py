@@ -9,6 +9,9 @@ learn.py — the chapter runner for pylearn.
     python learn.py next            run the first lesson with unfinished exercises
     python learn.py progress        scoreboard across the whole course
 
+The main quest is chapters 00-20, then 38-47. Chapters 21-37 are an optional
+side quest: interview practice that `next` never sends you into.
+
 Interview problems:
 
     python learn.py problems            list every problem and whether you solved it
@@ -120,6 +123,22 @@ def find_lesson(chapter: Path, number: str) -> Path:
         if ls.name.startswith(number.zfill(2) + "_"):
             return ls
     sys.exit(f"no lesson {number!r} in {chapter.name}. Run `python learn.py {chapter.name[:2]}`.")
+
+
+# Interview practice. The folders keep their numbers; only the order differs.
+SIDE_QUEST = range(21, 38)
+SIDE_TITLE = "Side quest (optional): interview practice, chapters 21-37"
+
+
+def is_side_quest(chapter: Path) -> bool:
+    return int(chapter.name[:2]) in SIDE_QUEST
+
+
+def quests() -> list[tuple[str, list[Path]]]:
+    """[(heading, chapters)] in the order to show them: main quest first."""
+    found = chapters()
+    return [("Main quest", [c for c in found if not is_side_quest(c)]),
+            (SIDE_TITLE, [c for c in found if is_side_quest(c)])]
 
 
 # ------------------------------------------------------------- running ---
@@ -288,7 +307,7 @@ def problem_progress() -> None:
         totals[key][1] += len(found)
         bar = "#" * done + "." * (len(found) - done)
         rows.append(f"  {ch.name[:2]}  {chapter_title(ch):<40} {done:>3}/{len(found):<3} {bar}")
-    print("\nproblems")
+    print("\nproblems (all optional, part of the side quest)")
     print("\n".join(rows))
     print()
     for label, (done, total) in totals.items():
@@ -298,12 +317,14 @@ def problem_progress() -> None:
 # ------------------------------------------------------------ commands ---
 
 def cmd_list_chapters() -> None:
-    print("pylearn — chapters  (run one with: python learn.py <nn>)\n")
-    for ch in chapters():
-        n = len(lessons(ch))
-        count = len(problems(ch))
-        extra = f"  {count:>2} problems" if count else ""
-        print(f"  {ch.name[:2]}  {chapter_title(ch):<44} {n:>2} lessons{extra}")
+    print("pylearn — chapters  (run one with: python learn.py <nn>)")
+    for heading, found in quests():
+        print(f"\n{heading}")
+        for ch in found:
+            n = len(lessons(ch))
+            count = len(problems(ch))
+            extra = f"  {count:>2} problems" if count else ""
+            print(f"  {ch.name[:2]}  {chapter_title(ch):<44} {n:>2} lessons{extra}")
     print("\nOther commands: next, progress, problems, test <nn> <name>, solution <nn> <name>")
 
 
@@ -323,29 +344,32 @@ def cmd_list_lessons(chapter: Path) -> None:
 
 def cmd_progress() -> None:
     print("pylearn — progress (this runs every lesson quietly; be patient)\n")
-    grand_p = grand_t = 0
-    for ch in chapters():
-        p = t = 0
-        for ls in lessons(ch):
-            a, b = score(ls)
-            p, t = p + a, t + b
-        grand_p, grand_t = grand_p + p, grand_t + t
-        if not t and not lessons(ch):
-            continue
-        bar = "#" * p + "." * (t - p)
-        print(f"  {ch.name[:2]}  {chapter_title(ch):<40} {p:>3}/{t:<3} {bar}")
-    print(f"\n  total: {grand_p}/{grand_t}")
+    for heading, found in quests():
+        print(f"\n{heading}")
+        grand_p = grand_t = 0
+        for ch in found:
+            p = t = 0
+            for ls in lessons(ch):
+                a, b = score(ls)
+                p, t = p + a, t + b
+            grand_p, grand_t = grand_p + p, grand_t + t
+            if not t and not lessons(ch):
+                continue
+            bar = "#" * p + "." * (t - p)
+            print(f"  {ch.name[:2]}  {chapter_title(ch):<40} {p:>3}/{t:<3} {bar}")
+        print(f"\n  total: {grand_p}/{grand_t}")
     problem_progress()
 
 
 def cmd_next() -> None:
-    for ch in chapters():
+    for ch in quests()[0][1]:             # main quest only
         for ls in lessons(ch):
             p, t = score(ls)
             if p < t:
                 run_lesson(ls)
                 return
-    print("Everything passes. Go build something!")
+    print("Main quest complete. Go build something!")
+    print("For interview practice, the side quest starts at: python learn.py 21")
 
 
 def main(argv: list[str]) -> None:
