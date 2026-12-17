@@ -58,15 +58,15 @@ class Reboot:
     def run(self, host): return f"reboot {host}"
 
 demo("sorted(PLUGINS)")
-demo("PLUGINS['ping']().run('nas')")
+demo("PLUGINS['ping']().run('storage-01')")
 
 # Dispatch by name, e.g. from a CLI argument or a config file:
 def run_plugin(name, host):
     cls = PLUGINS.get(name)
     return cls().run(host) if cls else f"no plugin {name!r}"
 
-demo("run_plugin('reboot', 'raspi')")
-demo("run_plugin('dance', 'raspi')")
+demo("run_plugin('reboot', 'gateway-01')")
+demo("run_plugin('dance', 'gateway-01')")
 # With arguments (@plugin_named("status")) it's the factory pattern of lesson 03.
 
 # ===========================================================================
@@ -90,12 +90,12 @@ class Connection:
     def __init__(self, host):
         self.host = host
 
-demo("Connection('nas') is Connection('nas')")
+demo("Connection('storage-01') is Connection('storage-01')")
 demo("len(Connection.instances)")
 
 # ... but the name `Connection` is now a function, so these break:
 demo("type(Connection).__name__")
-demo("isinstance(Connection('nas'), Connection)")   # TypeError: not a class
+demo("isinstance(Connection('storage-01'), Connection)")   # TypeError: not a class
 note("To keep a real class, override cls.__new__ or use a metaclass (Ch 17).",
      "For most code, functools.cache on a factory FUNCTION is simpler still.")
 
@@ -116,7 +116,7 @@ demo("'__init__' in vars(Plain)")           # no generated __init__ yet
 Host = dataclass(Plain)                     # apply it by hand -- same as @dataclass
 demo("Host is Plain")                        # it mutated and returned the same class
 demo("'__init__' in vars(Host), '__eq__' in vars(Host)")
-demo("Host('nas', 2049)")
+demo("Host('storage-01', 2049)")
 demo("[f.name for f in dataclasses.fields(Host)]")
 note("Being a plain function, you can write your own that reads __annotations__.")
 
@@ -204,8 +204,8 @@ def _add_str_ok():
     class P:
         def __init__(self):
             self.x = 1
-            self.name = "nas"
-    return str(P()) == "P: x=1, name='nas'" and P.__name__ == "P"
+            self.name = "storage-01"
+    return str(P()) == "P: x=1, name='storage-01'" and P.__name__ == "P"
 
 
 def _registry_ok():

@@ -42,10 +42,10 @@ def apply_twice(fn, x):
     return fn(fn(x))
 
 demo("apply_twice(square_def, 3)")
-demo("apply_twice(lambda s: s + '!', 'nas')")
-demo("apply_twice(str.upper, 'nas')")       # methods are functions too
+demo("apply_twice(lambda s: s + '!', 'storage-01')")
+demo("apply_twice(str.upper, 'storage-01')")       # methods are functions too
 
-hosts = ["nas", "raspi", "jetson", "hp2"]
+hosts = ["storage-01", "gateway-01", "app-01", "build-01"]
 demo("list(map(len, hosts))")               # map(fn, iterable): apply to each
 demo("list(filter(lambda h: 'a' in h, hosts))")   # keep where fn is truthy
 demo("[len(h) for h in hosts]")             # the comprehension form is usually clearer
@@ -61,7 +61,7 @@ demo("sorted(hosts, key=lambda h: h[-1])")  # by last character
 demo("max(hosts, key=len)")                 # longest (first on ties)
 demo("min(hosts, key=lambda h: (len(h), h))")   # tuple key: length, then alpha
 
-loads = [{"name": "nas", "load": 0.4}, {"name": "hp2", "load": 3.1}, {"name": "pve", "load": 0.4}]
+loads = [{"name": "storage-01", "load": 0.4}, {"name": "build-01", "load": 3.1}, {"name": "hv-01", "load": 0.4}]
 demo("[d['name'] for d in sorted(loads, key=lambda d: d['load'])]")
 # Descending by load, ascending by name on ties: negate the number.
 demo("[d['name'] for d in sorted(loads, key=lambda d: (-d['load'], d['name']))]")
@@ -88,7 +88,7 @@ def compose(f, g):
     return lambda x: f(g(x))
 
 shout = compose(str.upper, str.strip)
-demo("shout('  nas ')")
+demo("shout('  storage-01 ')")
 
 # ===========================================================================
 # 5. The operator module (preview)
@@ -99,7 +99,7 @@ section("5. The operator module (preview)")
 # so you don't need a lambda for the common cases.
 demo("operator.add(2, 3)")
 demo("sorted(loads, key=operator.itemgetter('load'))[0]['name']")
-pairs = [("nas", 0.4), ("hp2", 3.1)]
+pairs = [("storage-01", 0.4), ("build-01", 3.1)]
 demo("max(pairs, key=operator.itemgetter(1))")
 demo("list(map(operator.itemgetter(0), pairs))")
 demo("sorted(['b', 'A'], key=operator.methodcaller('lower'))")
@@ -133,13 +133,13 @@ exercises_block()
 
 def ex_sort_by_last_char(words: list) -> list:
     """New list sorted by each word's LAST character (stable).
-    ex_sort_by_last_char(['nas', 'pve', 'hp2']) -> ['hp2', 'pve', 'nas'] ('2' < 'e' < 's')."""
+    ex_sort_by_last_char(['storage-03', 'hv-02', 'build-01']) -> ['build-01', 'hv-02', 'storage-03'] ('1' < '2' < '3')."""
     todo()
 
 
 def ex_longest_word(words: list) -> str:
     """The longest word; first one on ties. Use max with key, no loop.
-    ex_longest_word(['nas', 'jetson', 'raspi5']) -> 'jetson'."""
+    ex_longest_word(['hv-01', 'storage-01', 'gateway-05']) -> 'storage-01'."""
     todo()
 
 
@@ -158,8 +158,8 @@ def ex_sort_hosts(hosts: list) -> list:
     """
     hosts is a list of dicts with 'name' and 'load'. Return the NAMES
     ordered by load descending, then name ascending.
-    ex_sort_hosts([{'name': 'nas', 'load': 0.4}, {'name': 'hp2', 'load': 3.1},
-                   {'name': 'pve', 'load': 0.4}]) -> ['hp2', 'nas', 'pve'].
+    ex_sort_hosts([{'name': 'storage-01', 'load': 0.4}, {'name': 'build-01', 'load': 3.1},
+                   {'name': 'hv-01', 'load': 0.4}]) -> ['build-01', 'hv-01', 'storage-01'].
     """
     todo()
 
@@ -167,16 +167,16 @@ def ex_sort_hosts(hosts: list) -> list:
 # check(name, fn, expected, *args) calls fn(*args) and compares the result with
 # expected (a value, or a predicate function). summary() prints the score.
 
-check("sort_by_last_char", ex_sort_by_last_char, ["hp2", "pve", "nas"], ["nas", "pve", "hp2"])
+check("sort_by_last_char", ex_sort_by_last_char, ["build-01", "hv-02", "storage-03"], ["storage-03", "hv-02", "build-01"])
 check("sort_by_last_char empty", ex_sort_by_last_char, [], [])
-check("longest_word", ex_longest_word, "jetson", ["nas", "jetson", "raspi5"])
+check("longest_word", ex_longest_word, "storage-01", ["hv-01", "storage-01", "gateway-05"])
 check("longest_word tie", ex_longest_word, "abc", ["abc", "xyz"])
 check("make_power cube", lambda: ex_make_power(3)(2), 8)
 check("make_power zero", lambda: ex_make_power(0)(99), 1)
 check("apply_n", ex_apply_n, 8, lambda v: v * 2, 3, 1)
 check("apply_n zero times", ex_apply_n, "x", str.upper, 0, "x")
-check("sort_hosts", ex_sort_hosts, ["hp2", "nas", "pve"],
-      [{"name": "nas", "load": 0.4}, {"name": "hp2", "load": 3.1}, {"name": "pve", "load": 0.4}])
+check("sort_hosts", ex_sort_hosts, ["build-01", "hv-01", "storage-01"],
+      [{"name": "storage-01", "load": 0.4}, {"name": "build-01", "load": 3.1}, {"name": "hv-01", "load": 0.4}])
 check("sort_hosts empty", ex_sort_hosts, [], [])
 
 summary()

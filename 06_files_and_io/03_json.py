@@ -26,7 +26,7 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. dumps and loads: Python <-> text")
 
-host = {"name": "nas", "ip": "10.47.1.5", "up": True, "load": 0.42, "tags": ["nfs", "vault"], "gpu": None}
+host = {"name": "storage-01", "ip": "10.20.1.5", "up": True, "load": 0.42, "tags": ["nfs", "backup"], "gpu": None}
 text = json.dumps(host)
 demo("text")                        # one line; True -> true, None -> null
 demo("type(text)")
@@ -126,7 +126,7 @@ note("default= makes dumping work; the shape you get back is still plain dicts."
 # ===========================================================================
 section("6. Reading errors: JSONDecodeError tells you where")
 
-demo("json.loads(\"{'name': 'nas'}\")")           # single quotes: invalid
+demo("json.loads(\"{'name': 'storage-01'}\")")           # single quotes: invalid
 demo("json.loads('{\"a\": 1,}')")                  # trailing comma: invalid
 demo("json.loads('')")                             # empty input: Expecting value
 try:
@@ -142,11 +142,11 @@ section("7. Navigating nested JSON safely")
 
 payload = json.loads("""
 {"status": "ok",
- "data": {"hosts": [{"name": "nas", "disks": [{"dev": "sda", "pct": 91}]},
-                    {"name": "raspi"}]}}
+ "data": {"hosts": [{"name": "storage-01", "disks": [{"dev": "sda", "pct": 91}]},
+                    {"name": "gateway-01"}]}}
 """)
 demo("payload['data']['hosts'][0]['disks'][0]['pct']")
-demo("payload['data']['hosts'][1]['disks']")        # KeyError: raspi has no disks
+demo("payload['data']['hosts'][1]['disks']")        # KeyError: gateway-01 has no disks
 demo("payload['data']['hosts'][1].get('disks', [])")   # .get with a default survives it
 demo("[h['name'] for h in payload.get('data', {}).get('hosts', [])]")
 shutil.rmtree(tmp)
@@ -179,7 +179,7 @@ def ex_pretty(obj) -> str:
 def ex_int_keys(text: str) -> dict:
     """
     Parse a JSON object whose keys are numeric strings and return a dict
-    with INT keys. ex_int_keys('{"1": "nas", "2": "pi"}') -> {1: 'nas', 2: 'pi'}
+    with INT keys. ex_int_keys('{"1": "storage-01", "2": "pi"}') -> {1: 'storage-01', 2: 'pi'}
     """
     todo()
 
@@ -217,7 +217,7 @@ def ex_safe_loads(text: str, fallback):
 check("pretty", ex_pretty, '{\n  "a": [\n    1,\n    2\n  ],\n  "b": 1\n}', {"b": 1, "a": [1, 2]})
 check("pretty: empty", ex_pretty, "{}", {})
 
-check("int_keys", ex_int_keys, {1: "nas", 2: "pi"}, '{"1": "nas", "2": "pi"}')
+check("int_keys", ex_int_keys, {1: "storage-01", 2: "pi"}, '{"1": "storage-01", "2": "pi"}')
 
 def _save_load_check(d):
     p = d / "x.json"

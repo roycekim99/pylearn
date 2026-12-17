@@ -55,7 +55,7 @@ demo("s[:6:-1]")
 
 # Palindrome test in one line, and reversing words vs characters:
 demo("'racecar' == 'racecar'[::-1]")
-demo("' '.join('nas is up'.split()[::-1])")
+demo("' '.join('storage-01 is up'.split()[::-1])")
 
 # ===========================================================================
 # 4. slice objects
@@ -64,8 +64,8 @@ section("4. slice objects")
 
 # s[a:b:c] is sugar for s[slice(a, b, c)]. A slice is a real object you can
 # name, store and reuse — great for fixed-width records.
-line = "2026-12-02 10:37 nas    OK   "
-DATE, TIME, HOST, STATUS = slice(0, 10), slice(11, 16), slice(17, 24), slice(24, 28)
+line = "2026-12-02 10:37 storage-01    OK   "
+DATE, TIME, HOST, STATUS = slice(0, 10), slice(11, 16), slice(17, 31), slice(31, 35)
 demo("line[DATE]")
 demo("line[TIME]")
 demo("line[HOST].strip()")
@@ -172,9 +172,9 @@ def ex_replace_range(items: list, start: int, stop: int, new: list) -> list:
 def ex_parse_fixed(line: str) -> dict:
     """
     Parse a fixed-width record using slice objects:
-      columns 0-9 date, 11-15 time, 17-23 host (strip spaces), 24-27 status.
-    ex_parse_fixed('2026-12-02 10:37 nas    OK  ') ->
-    {'date': '2026-12-02', 'time': '10:37', 'host': 'nas', 'status': 'OK'}
+      columns 0-9 date, 11-15 time, 17-30 host (strip spaces), 31-34 status.
+    ex_parse_fixed('2026-12-02 10:37 storage-01    OK  ') ->
+    {'date': '2026-12-02', 'time': '10:37', 'host': 'storage-01', 'status': 'OK'}
     (status is stripped too).
     """
     todo()
@@ -194,10 +194,10 @@ check("replace_range", ex_replace_range, [1, "x", 4], [1, 2, 3, 4], 1, 3, ["x"])
 _orig = [1, 2, 3]
 check("replace_range leaves input alone", lambda: (ex_replace_range(_orig, 0, 1, []), _orig)[1], [1, 2, 3])
 check("parse_fixed", ex_parse_fixed,
-      {"date": "2026-12-02", "time": "10:37", "host": "nas", "status": "OK"},
-      "2026-12-02 10:37 nas    OK  ")
+      {"date": "2026-12-02", "time": "10:37", "host": "storage-01", "status": "OK"},
+      "2026-12-02 10:37 storage-01    OK  ")
 check("parse_fixed other host", ex_parse_fixed,
-      {"date": "2026-01-31", "time": "23:59", "host": "jetson", "status": "WARN"},
-      "2026-01-31 23:59 jetson WARN")
+      {"date": "2026-01-31", "time": "23:59", "host": "app-01", "status": "WARN"},
+      "2026-01-31 23:59 app-01        WARN")
 
 summary()

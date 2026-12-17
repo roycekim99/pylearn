@@ -39,7 +39,7 @@ section("2. Comparisons and boolean operators")
 
 demo("cpu_temp > 70")
 demo("cpu_temp == 71.0")          # int vs float compare by value
-demo("'nas' != 'NAS'")            # strings are case-sensitive
+demo("'storage-01' != 'STORAGE-01'")            # strings are case-sensitive
 demo("10 <= cpu_temp < 80")       # chained comparison: both halves must hold
 demo("cpu_temp > 50 and cpu_temp < 80")
 demo("cpu_temp < 50 or cpu_temp > 90")
@@ -52,10 +52,10 @@ demo("divisor != 0 and 10 / divisor > 1")
 
 # Classic bug: `x == 1 or 2` does NOT mean "x is 1 or 2". It means
 # `(x == 1) or 2`, and 2 is always truthy, so the whole thing is always true.
-host = "jetson"
-demo("host == 'nas' or 'raspi'")           # -> 'raspi', which is truthy. Bug!
-demo("host == 'nas' or host == 'raspi'")   # correct
-demo("host in ('nas', 'raspi')")           # idiomatic
+host = "app-01"
+demo("host == 'storage-01' or 'gateway-01'")           # -> 'gateway-01', which is truthy. Bug!
+demo("host == 'storage-01' or host == 'gateway-01'")   # correct
+demo("host in ('storage-01', 'gateway-01')")           # idiomatic
 
 # ===========================================================================
 # 3. Truthiness (preview)
@@ -103,8 +103,8 @@ def guarded_can_deploy(host, online, disk_free_gb):
         return "not enough disk"
     return f"deploying to {host}"      # the happy path, un-indented
 
-demo("nested_can_deploy('nas', True, 40)")
-demo("guarded_can_deploy('nas', True, 40)")
+demo("nested_can_deploy('storage-01', True, 40)")
+demo("guarded_can_deploy('storage-01', True, 40)")
 demo("guarded_can_deploy(None, True, 40)")
 note("Same behaviour. The guarded version is easier to read, extend and test.")
 

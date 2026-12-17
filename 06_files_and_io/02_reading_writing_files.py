@@ -18,7 +18,7 @@ from pathlib import Path
 from toolkit import section, note, demo, todo, check, summary, exercises_block
 
 tmp = Path(tempfile.mkdtemp(prefix="pylearn_"))      # cleaned up at the end
-log = tmp / "butler.log"
+log = tmp / "monitor.log"
 
 # ===========================================================================
 # 1. Modes, and why `with`
@@ -54,7 +54,7 @@ demo("log.stat().st_size")          # ...and the content is gone
 note("Opening with 'w' empties the file IMMEDIATELY, before you write.",
      "Use 'a' to add, 'x' to refuse to overwrite, or write to a temp file",
      "and rename (lesson 05).")
-log.write_text("boot ok\nnfs mounted\nbutler up\n", encoding="utf-8")
+log.write_text("boot ok\nnfs mounted\nmonitor up\n", encoding="utf-8")
 demo("open(log, 'x')")              # FileExistsError protects you
 
 # ===========================================================================
@@ -86,8 +86,8 @@ demo("len(first), len(second), third")
 section("4. Append, and print() straight into a file")
 
 with open(log, "a", encoding="utf-8") as f:
-    f.write("telegram connected\n")
-    print("ollama ready", file=f)                  # print adds the newline for you
+    f.write("chat connected\n")
+    print("model ready", file=f)                  # print adds the newline for you
     f.writelines(["a\n", "b\n"])                   # writelines adds NOTHING between
 demo("log.read_text(encoding='utf-8').splitlines()[-4:]")
 

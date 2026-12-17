@@ -74,8 +74,8 @@ demo("None()")                           # calling something that isn't callable
 demo("[1, 2, 3]['0']")                   # list index must be int, not str
 def ping(host, count=1): return (host, count)
 demo("ping()")                           # missing argument
-demo("ping('nas', 1, 2)")                # too many
-demo("ping(host='nas', hots=3)")         # unknown keyword (spot the typo)
+demo("ping('storage-01', 1, 2)")                # too many
+demo("ping(host='storage-01', hots=3)")         # unknown keyword (spot the typo)
 note("TypeError means: the TYPES don't fit the operation. Check what each",
      "operand actually is with type(); it is often None from a function",
      "that forgot to `return`.")
@@ -99,9 +99,9 @@ note("ValueError: the type is acceptable but this particular value isn't.")
 # ===========================================================================
 section("5. LookupError family: KeyError and IndexError")
 
-hosts = {"nas": "10.47.1.5", "raspi": "10.47.1.3"}
-demo("hosts['jetson']")                  # KeyError shows the missing KEY (repr'd)
-demo("hosts.get('jetson')")              # the safe alternative returns None
+hosts = {"storage-01": "10.20.1.5", "gateway-01": "10.20.1.3"}
+demo("hosts['app-01']")                  # KeyError shows the missing KEY (repr'd)
+demo("hosts.get('app-01')")              # the safe alternative returns None
 ports = [22, 80, 443]
 demo("ports[3]")                         # valid indexes are 0..2
 demo("ports[-4]")
@@ -114,7 +114,7 @@ note("Both inherit from LookupError, so `except LookupError` catches either.")
 # ===========================================================================
 section("6. AttributeError — the object has no such attribute")
 
-demo("'nas'.uppercase()")                # 3.12 suggests 'upper'
+demo("'storage-01'.uppercase()")                # 3.12 suggests 'upper'
 demo("None.strip()")
 note("'NoneType' object has no attribute X is THE classic. Something returned",
      "None — re.match that failed, dict.get on a missing key, a function",

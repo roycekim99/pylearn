@@ -1,10 +1,10 @@
 """
-How this course works (run me first)
+How this course works
 
 This lesson explains the mechanics: the runner, the toolkit helpers, and the
 exercise scoreboard. Read the file, then run it with
 
-    python3 learn.py 00 1
+    python3 learn.py 00 2
 
 and match every printed line back to the code that produced it.
 """
@@ -29,22 +29,22 @@ note("note() is for one-line explanations that should appear in the output.")
 # both the expression and its value. This is the workhorse of the course.
 demo("2 + 2")
 demo("'py' * 3")
-demo("len('homelab')")
+demo("len('lab')")
 
 # demo() can see variables you define in the lesson:
-hosts = ["nas", "raspi", "jetson"]
+hosts = ["storage-01", "gateway-01", "app-01"]
 demo("hosts[0]")
 demo("hosts[-1]")                    # negative index counts from the end
 
-# Look at the output just above: before `hosts[0] -> 'nas'` you saw a line
-#     > hosts = ["nas", "raspi", "jetson"]
+# Look at the output just above: before `hosts[0] -> 'storage-01'` you saw a line
+#     > hosts = ["storage-01", "gateway-01", "app-01"]
 # Lines starting with `>` are NOT printed by the lesson. The toolkit echoes
 # the lesson's own statements as they are reached, so you can always see which
 # statement produced which result without flipping back to the source.
 # (Set PYLEARN_ECHO=0 to turn that off once you no longer need it.)
-hosts.append("hp2")
+hosts.append("build-01")
 demo("hosts")
-note("The `> hosts.append(\"hp2\")` line above is why hosts grew. Statements",
+note("The `> hosts.append(\"build-01\")` line above is why hosts grew. Statements",
      "are echoed; expressions in demo() show their value after an arrow.")
 
 # demo() also catches errors and shows them instead of crashing:
@@ -122,6 +122,6 @@ def ex_last_host(hosts: list) -> str:
 check("greeting", ex_greeting, "hello, pylearn")
 check("double", ex_double, 42, 21)
 check("double zero", ex_double, 0, 0)
-check("last_host", ex_last_host, "jetson", ["nas", "raspi", "jetson"])
+check("last_host", ex_last_host, "app-01", ["storage-01", "gateway-01", "app-01"])
 
 summary()

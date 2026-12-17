@@ -58,7 +58,7 @@ def ex_mask_secret(secret: str) -> str:
     return "*" * (len(secret) - 4) + secret[-4:]
 
 def ex_table_row(host: str, ip: str, up: bool) -> str:
-    return f"{host:<8}{ip:<15}{'UP' if up else 'DOWN'}"
+    return f"{host:<12}{ip:<15}{'UP' if up else 'DOWN'}"
 ```
 
 ## 04_input_output.py

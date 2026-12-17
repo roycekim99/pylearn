@@ -98,11 +98,11 @@ def run(parts):
         case [cmd, *_]:
             return f"unknown command {cmd!r}"
 
-demo("run('ping nas'.split())")
+demo("run('ping storage-01'.split())")
 demo("run(['cp', 'a.txt', 'b.txt'])")
 demo("run(['rm', 'x', 'y', 'z'])")
 demo("run(['rm'])")                    # guard fails -> falls to [cmd, *_]
-demo("run(('ping', 'hp2'))")           # tuples match sequence patterns too
+demo("run(('ping', 'build-01'))")           # tuples match sequence patterns too
 note("Strings are NOT treated as sequences here: case [a, b] won't match 'ab'.")
 
 # ===========================================================================
@@ -125,7 +125,7 @@ def handle(event):
         case _:
             return "ignored"
 
-demo("handle({'type': 'login', 'user': 'royce', 'ip': '10.47.1.9'})")
+demo("handle({'type': 'login', 'user': 'admin', 'ip': '10.20.1.9'})")
 demo("handle({'type': 'error', 'code': 503})")
 demo("handle({'type': 'error'})")
 demo("handle({'type': 'metric', 'cpu': 0.3, 'mem': 0.7})")
@@ -173,15 +173,15 @@ section("6. Nesting and `as`")
 # Patterns nest to any depth; `as` names the sub-pattern that matched.
 def route(packet):
     match packet:
-        case ("deliver", ("nas" | "raspi") as host, int(port)) if port < 1024:
+        case ("deliver", ("storage-01" | "gateway-01") as host, int(port)) if port < 1024:
             return f"privileged port {port} on {host}"
         case ("deliver", host, port):
             return f"{host}:{port}"
         case _:
             return "drop"
 
-demo("route(('deliver', 'nas', 22))")
-demo("route(('deliver', 'hp2', 22))")
+demo("route(('deliver', 'storage-01', 22))")
+demo("route(('deliver', 'build-01', 22))")
 
 # ===========================================================================
 # EXERCISES
@@ -210,7 +210,7 @@ def ex_run_command(parts: list) -> str:
       ['cp', src, dst]  -> 'copy <src> -> <dst>'
       []                -> 'empty'
       anything else     -> 'unknown'
-    ex_run_command(['ping', 'nas']) -> 'pinging nas'.
+    ex_run_command(['ping', 'storage-01']) -> 'pinging storage-01'.
     """
     todo()
 
@@ -234,11 +234,11 @@ check("status 204", ex_status_class, "success", 204)
 check("status 302", ex_status_class, "redirect", 302)
 check("status 404", ex_status_class, "client error", 404)
 check("status 99", ex_status_class, "unknown", 99)
-check("run ping", ex_run_command, "pinging nas", ["ping", "nas"])
+check("run ping", ex_run_command, "pinging storage-01", ["ping", "storage-01"])
 check("run cp", ex_run_command, "copy a -> b", ["cp", "a", "b"])
 check("run empty", ex_run_command, "empty", [])
 check("run unknown", ex_run_command, "unknown", ["ping", "a", "b"])
-check("event login", ex_event_summary, "royce logged in", {"type": "login", "user": "royce"})
+check("event login", ex_event_summary, "admin logged in", {"type": "login", "user": "admin"})
 check("event error code", ex_event_summary, "error 500", {"type": "error", "code": 500, "x": 1})
 check("event error no code", ex_event_summary, "error ?", {"type": "error"})
 check("event other", ex_event_summary, "ignored", {"kind": "login"})

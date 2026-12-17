@@ -29,13 +29,13 @@ def loud(fn):
     return wrapper
 
 shout_hi = loud(say_hi)
-demo("say_hi('royce')")
-demo("shout_hi('royce')")
+demo("say_hi('admin')")
+demo("shout_hi('admin')")
 demo("shout_hi.__name__")          # it's `wrapper` -- lesson 02 fixes that
 
 # Rebinding the original name is what @ does for you:
 say_hi = loud(say_hi)
-demo("say_hi('nas')")
+demo("say_hi('storage-01')")
 
 # ===========================================================================
 # 2. The @ syntax
@@ -49,7 +49,7 @@ section("2. The @ syntax")
 def greet(name):
     return f"welcome {name}"
 
-demo("greet('jetson')")
+demo("greet('app-01')")
 note("'decorate' = pass the function through the decorator at def time",
      "and bind the result to the same name. Nothing else happens.")
 
@@ -162,7 +162,7 @@ def ex_uppercase_result(fn):
     """
     Decorator: return a wrapper that calls fn with any arguments and returns
     its string result upper-cased.
-    @ex_uppercase_result def host(): return "nas"   ->  host() == "NAS"
+    @ex_uppercase_result def host(): return "storage-01"   ->  host() == "STORAGE-01"
     """
     todo()
 
@@ -199,7 +199,7 @@ def ex_retry(fn):
 
 def _upper_ok():
     w = ex_uppercase_result(lambda a, b="": a + b)
-    return w("na", b="s") == "NAS"
+    return w("na", b="s") == "STORAGE-01"
 
 
 def _count_ok():

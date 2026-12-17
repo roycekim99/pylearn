@@ -24,7 +24,7 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. Word frequency — and a preview of Counter")
 
-text = "The NAS is up. The Pi is up. The Jetson is... up, mostly."
+text = "The STORAGE01 is up. The Pi is up. The App01 is... up, mostly."
 # Step 1: normalise case. Step 2: pull out words (letters/digits/apostrophes
 # only) so punctuation does not create 'up.' and 'up,' as separate words.
 words = re.findall(r"[a-z0-9']+", text.casefold())
@@ -39,7 +39,7 @@ demo("counts['the'], counts['up']")
 # The stdlib way: Counter is a dict subclass that does exactly this.
 freq = Counter(words)
 demo("freq.most_common(3)")
-demo("freq['jetson'], freq['missing']")      # missing keys count 0, no KeyError
+demo("freq['app01'], freq['missing']")      # missing keys count 0, no KeyError
 note("Counter lives in chapter 14 (stdlib tour); you only need most_common() now.")
 
 # ===========================================================================
@@ -48,8 +48,8 @@ note("Counter lives in chapter 14 (stdlib tour); you only need most_common() now
 section("2. Parsing key=value config text")
 
 config_text = """
-# butler.conf — lines starting with # are comments
-host = jetson-orin.local
+# monitor.conf — lines starting with # are comments
+host = app-01.local
 port=8080
 debug = true            # trailing comments are allowed
 greeting = a = b        # value contains '='
@@ -110,8 +110,8 @@ note("This shape — one regex, finditer, dispatch on lastgroup — scales to",
 # ===========================================================================
 section("4. textwrap: paragraphs that fit a terminal")
 
-para = ("The Jetson Orin runs the butler: a Telegram bot, a Claude proxy and "
-        "Ollama for local models. It mounts the NAS over NFS and logs to the vault.")
+para = ("The lab server runs a small monitor: it checks every host, writes a log "
+        "and sends you a message. It mounts the storage box over NFS for reports.")
 print(textwrap.fill(para, width=48))
 print()
 print(textwrap.fill(para, width=48, initial_indent="  * ", subsequent_indent="    "))
@@ -121,7 +121,7 @@ demo("textwrap.wrap('abcdefghij', 4)")            # list of lines instead of one
 # strings written inside indented code.
 def usage() -> str:
     return textwrap.dedent("""\
-        usage: butler [-v] COMMAND
+        usage: monitor [-v] COMMAND
           status   show all hosts
           ping     ping one host
         """)
@@ -138,7 +138,7 @@ Host report for $host
   disk:   ${disk}%
   uptime: $uptime
 """)
-print(report.substitute(host="nas", disk=91, uptime="41 days"))
+print(report.substitute(host="storage-01", disk=91, uptime="41 days"))
 note("Template is the right tool when the layout lives in a file a non-",
      "programmer edits: no code can run from inside it (unlike f-strings).")
 
@@ -147,14 +147,14 @@ note("Template is the right tool when the layout lives in a file a non-",
 # ===========================================================================
 section("6. difflib: what changed, and 'did you mean'")
 
-before = "port=8080\nhost=nas\ndebug=false\n".splitlines(keepends=True)
-after = "port=9090\nhost=nas\ndebug=false\nretries=3\n".splitlines(keepends=True)
+before = "port=8080\nhost=storage-01\ndebug=false\n".splitlines(keepends=True)
+after = "port=9090\nhost=storage-01\ndebug=false\nretries=3\n".splitlines(keepends=True)
 print("".join(difflib.unified_diff(before, after, "old.conf", "new.conf", n=1)))
 
 commands = ["status", "start", "stop", "restart", "logs"]
 demo("difflib.get_close_matches('statsu', commands, n=1)")
 demo("difflib.get_close_matches('xyz', commands, n=1)")
-demo("round(difflib.SequenceMatcher(None, 'jetson', 'jetsen').ratio(), 2)")
+demo("round(difflib.SequenceMatcher(None, 'app-01', 'ap-01').ratio(), 2)")
 note("get_close_matches powers 'unknown command; did you mean ...?' in one line.")
 
 # ===========================================================================
@@ -175,7 +175,7 @@ def parse_line(line: str) -> dict | None:
 
 log_text = """\
 2026-12-02 10:15:03 [ERROR] nginx: upstream timed out
-2026-12-02 10:15:04 [INFO] butler: retrying in 5s
+2026-12-02 10:15:04 [INFO] monitor: retrying in 5s
 garbage line that will be skipped
 2026-12-02 10:15:09 [ERROR] nginx: upstream timed out
 2026-12-02 10:15:10 [WARN] disk: /dev/sda1 at 91%
@@ -208,7 +208,7 @@ def ex_parse_config(text: str) -> dict:
     """
     Parse key=value lines into a dict of stripped strings. Skip blank lines
     and lines starting with '#'. Values may contain '='.
-    ex_parse_config('# c\\nport = 8080\\nname=nas\\n') -> {'port': '8080', 'name': 'nas'}
+    ex_parse_config('# c\\nport = 8080\\nname=storage-01\\n') -> {'port': '8080', 'name': 'storage-01'}
     """
     todo()
 
@@ -248,7 +248,7 @@ def ex_level_counts(log_text: str) -> dict:
 check("top_words", ex_top_words, [("the", 2)], "The cat and the hat.", 1)
 check("top_words: punctuation", ex_top_words, [("up", 3)], "up. Up, UP! down", 1)
 
-check("parse_config", ex_parse_config, {"port": "8080", "name": "nas"}, "# c\nport = 8080\nname=nas\n")
+check("parse_config", ex_parse_config, {"port": "8080", "name": "storage-01"}, "# c\nport = 8080\nname=storage-01\n")
 check("parse_config: value with =", ex_parse_config, {"url": "a=b"}, "\nurl = a=b\n")
 
 check("tokenize", ex_tokenize, ["12", "+", "3", "*", "(", "4", "-", "1", ")"], "12+ 3*(4-1)")

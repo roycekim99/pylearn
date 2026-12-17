@@ -1,6 +1,6 @@
 # pylearn
 
-A Python learning curriculum Royce is building for himself: numbered chapter
+A Python learning curriculum by Royce Kim: numbered chapter
 folders of small runnable lesson files, each ending in exercises and a scoreboard.
 Chapters can also hold interview problems in `problems/`, with worked solutions
 in `solutions/`.
@@ -24,10 +24,10 @@ python3.12 -m unittest -v                 # worked solutions pass, problem count
 
 ## Known gaps
 
-- Chapter 10 (iterators and generators) is in the README map but has no folder yet.
+- Chapter 07 has 2 lessons, chapter 09 has 4 of 6, chapter 20 has 1.
 
 ## Git
 
-- Remote: http://10.47.1.3:3000/roycekim99/pylearn (branch `main`).
+- Public copy: https://github.com/roycekim99/pylearn (branch `main`).
 - Never commit solved exercises over the `todo()` bodies; solutions go in `_solutions.md`
   (lessons) or the chapter's `solutions/` folder (problems).

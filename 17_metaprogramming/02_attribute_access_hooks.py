@@ -88,7 +88,7 @@ class Frozen:
         raise AttributeError(f"{type(self).__name__} is frozen; cannot delete {name}")
 
 
-host = Frozen(name="nas", ip="10.47.1.5")
+host = Frozen(name="storage-01", ip="10.20.1.5")
 demo("host.name")
 demo("setattr(host, 'name', 'other')")   # same as  host.name = 'other'
 demo("delattr(host, 'ip')")              # same as  del host.ip
@@ -118,7 +118,7 @@ class AttrDict(dict):
         del self[name]
 
 
-d = AttrDict(host="raspi", port=8123)
+d = AttrDict(host="gateway-01", port=8123)
 demo("d.host")
 d.port = 8443
 demo("d['port']")
@@ -223,7 +223,7 @@ def ex_readonly_view(target):
 def ex_case_insensitive(**fields):
     """
     Return an object whose attributes can be read in any letter case:
-    o = ex_case_insensitive(Host='nas'); o.host == o.HOST == o.Host == 'nas'.
+    o = ex_case_insensitive(Host='storage-01'); o.host == o.HOST == o.Host == 'storage-01'.
     Unknown names raise AttributeError. Setting o.PORT = 1 then reading
     o.port -> 1. Hint: normalise names in both __getattr__ and __setattr__,
     and store the real dict with object.__setattr__ to avoid recursion.
@@ -266,7 +266,7 @@ def _readonly_checks():
 
 
 def _case_checks():
-    o = ex_case_insensitive(Host="nas")
+    o = ex_case_insensitive(Host="storage-01")
     o.PORT = 1
     return o.host, o.HOST, o.port, hasattr(o, "nope")
 
@@ -280,7 +280,7 @@ def _counter_checks():
 
 check("default_dict_obj", _default_obj_checks, (0, 5, True))
 check("readonly_view", _readonly_checks, (2, True, False))
-check("case_insensitive", _case_checks, ("nas", "nas", 1, False))
+check("case_insensitive", _case_checks, ("storage-01", "storage-01", 1, False))
 check("access_counter", _counter_checks, {"upper": 2, "lower": 1})
 
 summary()

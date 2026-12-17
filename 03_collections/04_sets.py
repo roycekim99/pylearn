@@ -31,7 +31,7 @@ demo("tags[0]")                      # TypeError: not subscriptable
 demo("sorted(tags)")                 # want order? sort into a list
 
 # Dedupe but KEEP original order: dict keys are unique AND ordered.
-hosts = ["nas", "raspi", "nas", "hp2", "raspi"]
+hosts = ["storage-01", "gateway-01", "storage-01", "build-01", "gateway-01"]
 demo("list(set(hosts))")             # order lost (may even look right by luck)
 demo("list(dict.fromkeys(hosts))")   # order kept
 
@@ -63,16 +63,16 @@ note("The gap grows with size. Checking many items against a big list is",
 # ===========================================================================
 section("3. Set algebra")
 
-lan = {"nas", "raspi", "hp2", "jetson"}
-monitored = {"nas", "jetson", "tcon"}
+lan = {"storage-01", "gateway-01", "build-01", "app-01"}
+monitored = {"storage-01", "app-01", "kiosk"}
 demo("lan | monitored")              # union: in either
 demo("lan & monitored")              # intersection: in both
 demo("lan - monitored")              # difference: in lan but not monitored
 demo("monitored - lan")              # (not symmetric!)
 demo("lan ^ monitored")              # symmetric difference: in exactly one
 demo("lan.union(monitored)")         # method spellings exist too ...
-demo("lan.intersection(['nas', 'x'])")   # ... and accept ANY iterable
-demo("lan & ['nas', 'x']")           # operators require both sides to be sets
+demo("lan.intersection(['storage-01', 'x'])")   # ... and accept ANY iterable
+demo("lan & ['storage-01', 'x']")           # operators require both sides to be sets
 note("Operators: readable, strict. Methods: accept lists/tuples/generators.")
 
 # ===========================================================================
@@ -80,12 +80,12 @@ note("Operators: readable, strict. Methods: accept lists/tuples/generators.")
 # ===========================================================================
 section("4. Subset, superset, disjoint")
 
-core = {"nas", "jetson"}
+core = {"storage-01", "app-01"}
 demo("core <= lan")                  # subset
 demo("core < lan")                   # PROPER subset (not equal)
 demo("lan >= core")                  # superset
 demo("core.issubset(lan)")
-demo("lan.isdisjoint({'pve', 'kvm'})")   # no elements in common
+demo("lan.isdisjoint({'hv-01', 'kvm'})")   # no elements in common
 demo("{1, 2} == {2, 1}")             # equality ignores order
 
 # ===========================================================================
@@ -93,11 +93,11 @@ demo("{1, 2} == {2, 1}")             # equality ignores order
 # ===========================================================================
 section("5. Mutating a set")
 
-s = {"nas"}
-s.add("hp2")
-s.add("nas")                         # already there: silently ignored
+s = {"storage-01"}
+s.add("build-01")
+s.add("storage-01")                         # already there: silently ignored
 demo("s")
-s.update(["pve", "kvm"], "ab")       # update takes several iterables (note 'ab' -> 'a','b')
+s.update(["hv-01", "kvm"], "ab")       # update takes several iterables (note 'ab' -> 'a','b')
 demo("sorted(s)")
 demo("s.discard('zzz')")             # missing: no error
 demo("s.remove('zzz')")              # missing: KeyError
@@ -114,9 +114,9 @@ demo("{(0, 0), (0, 1), (0, 0)}")     # tuples: fine
 demo("{[0, 0]}")                     # lists: TypeError (unhashable)
 demo("{{1, 2}}")                     # sets aren't hashable either, so ...
 demo("{frozenset({1, 2}), frozenset({2, 1})}")   # ... use frozenset for sets-of-sets
-fs = frozenset(["nas", "hp2"])
-demo("fs | {'pve'}")                 # all the read-only operations work
-demo("fs.add('pve')")                # but no mutation: AttributeError
+fs = frozenset(["storage-01", "build-01"])
+demo("fs | {'hv-01'}")                 # all the read-only operations work
+demo("fs.add('hv-01')")                # but no mutation: AttributeError
 note("frozenset = immutable set. Use it for dict keys and set members.")
 
 # ===========================================================================
@@ -131,8 +131,8 @@ def grow_while_iterating(st):
         st.add(x * 10)
 demo("grow_while_iterating({1, 2})")  # RuntimeError
 # 4. Expecting set(str) to keep the string whole:
-demo("set('nas')")                   # characters, not the word
-demo("{'nas'}")                      # what you meant
+demo("set('storage-01')")                   # characters, not the word
+demo("{'storage-01'}")                      # what you meant
 
 # ===========================================================================
 # EXERCISES
@@ -145,13 +145,13 @@ exercises_block()
 
 def ex_common(a: list, b: list) -> list:
     """Return the sorted list of items present in BOTH lists, no duplicates.
-    ex_common(['nas', 'hp2', 'nas'], ['hp2', 'pve', 'nas']) -> ['hp2', 'nas']."""
+    ex_common(['storage-01', 'build-01', 'storage-01'], ['build-01', 'hv-01', 'storage-01']) -> ['build-01', 'storage-01']."""
     todo()
 
 
 def ex_missing_from(expected: list, present: list) -> set:
     """Return the set of items in `expected` that are not in `present`.
-    ex_missing_from(['nas', 'hp2', 'pve'], ['hp2']) -> {'nas', 'pve'}."""
+    ex_missing_from(['storage-01', 'build-01', 'hv-01'], ['build-01']) -> {'storage-01', 'hv-01'}."""
     todo()
 
 
@@ -165,7 +165,7 @@ def ex_count_unordered_pairs(pairs: list) -> int:
     """
     pairs is a list of 2-tuples where (a, b) and (b, a) mean the same
     link. Return how many DISTINCT links there are.
-    ex_count_unordered_pairs([('nas', 'hp2'), ('hp2', 'nas'), ('nas', 'pve')]) -> 2.
+    ex_count_unordered_pairs([('storage-01', 'build-01'), ('build-01', 'storage-01'), ('storage-01', 'hv-01')]) -> 2.
     Hint: a set of frozensets.
     """
     todo()
@@ -183,15 +183,15 @@ def ex_first_seen_dupe(items: list):
 # check(name, fn, expected, *args) calls fn(*args) and compares the result with
 # expected (a value, or a predicate function). summary() prints the score.
 
-check("common", ex_common, ["hp2", "nas"], ["nas", "hp2", "nas"], ["hp2", "pve", "nas"])
+check("common", ex_common, ["build-01", "storage-01"], ["storage-01", "build-01", "storage-01"], ["build-01", "hv-01", "storage-01"])
 check("common none", ex_common, [], ["a"], ["b"])
-check("missing_from", ex_missing_from, {"nas", "pve"}, ["nas", "hp2", "pve"], ["hp2"])
-check("missing_from nothing", ex_missing_from, set(), ["nas"], ["nas", "hp2"])
+check("missing_from", ex_missing_from, {"storage-01", "hv-01"}, ["storage-01", "build-01", "hv-01"], ["build-01"])
+check("missing_from nothing", ex_missing_from, set(), ["storage-01"], ["storage-01", "build-01"])
 check("has_duplicates yes", ex_has_duplicates, True, [1, 2, 1])
 check("has_duplicates no", ex_has_duplicates, False, [1, 2, 3])
 check("has_duplicates empty", ex_has_duplicates, False, [])
 check("count_unordered_pairs", ex_count_unordered_pairs, 2,
-      [("nas", "hp2"), ("hp2", "nas"), ("nas", "pve")])
+      [("storage-01", "build-01"), ("build-01", "storage-01"), ("storage-01", "hv-01")])
 check("count_unordered_pairs self-link", ex_count_unordered_pairs, 1, [("a", "a"), ("a", "a")])
 check("first_seen_dupe", ex_first_seen_dupe, 1, [3, 1, 4, 1, 5, 3])
 check("first_seen_dupe none", ex_first_seen_dupe, None, [1, 2, 3])

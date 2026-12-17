@@ -112,7 +112,7 @@ note("Use importlib.import_module('pkg.mod') for dynamic imports; __import__",
 section("5. A meta_path finder that serves modules from strings")
 
 SOURCES = {
-    "virtual_cfg": "HOST = 'nas'\nPORT = 2049\ndef url(): return f'nfs://{HOST}:{PORT}'\n",
+    "virtual_cfg": "HOST = 'storage-01'\nPORT = 2049\ndef url(): return f'nfs://{HOST}:{PORT}'\n",
 }
 
 

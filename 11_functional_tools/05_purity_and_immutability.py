@@ -31,10 +31,10 @@ def add_tag_impure(tags, tag):
 def add_tag(tags, tag):
     return [*tags, tag]
 
-mine = ["homelab"]
-add_tag_impure(mine, "nas")
+mine = ["lab"]
+add_tag_impure(mine, "storage-01")
 demo("mine")                               # caller's list was changed
-demo("add_tag(mine, 'jetson')")
+demo("add_tag(mine, 'app-01')")
 demo("mine")                               # unchanged
 demo("add_tag(mine, 'x') == add_tag(mine, 'x')")
 
@@ -85,11 +85,11 @@ demo("{frozenset({1, 2}), frozenset({2, 1})}")   # equal sets collapse to one
 
 # MappingProxyType: a read-only VIEW of a dict. The dict itself can still
 # change (and the view sees it); the view just refuses writes.
-config = {"host": "nas", "port": 2049}
+config = {"host": "storage-01", "port": 2049}
 frozen = MappingProxyType(config)
 demo("frozen['host']")
 # (demo() evaluates expressions, so the assignment is spelled via operator.setitem)
-demo("operator.setitem(frozen, 'host', 'raspi')")   # TypeError: read-only
+demo("operator.setitem(frozen, 'host', 'gateway-01')")   # TypeError: read-only
 config["port"] = 111                        # ... but the underlying dict can change
 demo("frozen['port']")
 note("MappingProxyType is how class.__dict__ is exposed. To get a truly",
@@ -102,19 +102,19 @@ section("4. Copying vs sharing")
 
 # 'Immutable' tuple containing a mutable list: the tuple can't rebind its
 # slots, but the list inside is still a list.
-row = ("nas", [22, 80])
+row = ("storage-01", [22, 80])
 row[1].append(443)                          # mutating the inner list: fine
 demo("row")
 demo("operator.setitem(row, 1, [])")        # TypeError: the SLOT is immutable
 
 # Shallow copy shares nested objects; deepcopy duplicates them.
-inventory = {"nas": [22, 80], "raspi": [22]}
+inventory = {"storage-01": [22, 80], "gateway-01": [22]}
 shallow = copy.copy(inventory)              # same as inventory.copy() / dict(inventory)
 deep = copy.deepcopy(inventory)
-inventory["nas"].append(443)
-demo("shallow['nas']")                      # saw the change: shared inner list
-demo("deep['nas']")                         # independent
-demo("shallow['nas'] is inventory['nas']")
+inventory["storage-01"].append(443)
+demo("shallow['storage-01']")                      # saw the change: shared inner list
+demo("deep['storage-01']")                         # independent
+demo("shallow['storage-01'] is inventory['storage-01']")
 
 # ===========================================================================
 # 5. Functional pipelines with generators
@@ -123,7 +123,7 @@ section("5. Functional pipelines with generators")
 
 # Pure stages, chained lazily. Nothing runs until something consumes the
 # end of the pipeline; each stage is independently testable.
-lines = ["nas 71.5", "raspi 55.2", "bad-line", "jetson 48.0", "nas 73.0"]
+lines = ["storage-01 71.5", "gateway-01 55.2", "bad-line", "app-01 48.0", "storage-01 73.0"]
 
 def parse(lines):
     for line in lines:
@@ -137,7 +137,7 @@ def only(host, pairs):
 def temps(pairs):
     return (t for _, t in pairs)
 
-pipeline = temps(only("nas", parse(lines)))
+pipeline = temps(only("storage-01", parse(lines)))
 demo("pipeline")                            # a generator: nothing computed yet
 demo("max(pipeline)")
 demo("sum(temps(parse(lines))) / sum(1 for _ in parse(lines))")
@@ -189,10 +189,10 @@ def ex_frozen_snapshot(d: dict) -> MappingProxyType:
 
 def ex_mean_temp(lines: list[str]) -> float:
     """
-    Each line is "host temp" (e.g. "nas 71.5"). Skip malformed lines (no
+    Each line is "host temp" (e.g. "storage-01 71.5"). Skip malformed lines (no
     space, or temp not a number). Return the mean of the valid temps, or
     0.0 if there are none. Build it as a generator pipeline, not a loop
-    with counters. ex_mean_temp(["nas 70", "bad", "raspi 50"]) -> 60.0
+    with counters. ex_mean_temp(["storage-01 70", "bad", "gateway-01 50"]) -> 60.0
     """
     todo()
 
@@ -227,7 +227,7 @@ def _snapshot_ok():
 
 
 check("frozen_snapshot is independent and read-only", _snapshot_ok, True)
-check("mean_temp", ex_mean_temp, 60.0, ["nas 70", "bad", "raspi 50", "x notanumber"])
+check("mean_temp", ex_mean_temp, 60.0, ["storage-01 70", "bad", "gateway-01 50", "x notanumber"])
 check("mean_temp empty", ex_mean_temp, 0.0, ["bad"])
 check("deep_freeze nested", ex_deep_freeze, ((1, 2), (3, (4,))), [[1, 2], [3, [4]]])
 check("deep_freeze scalar", ex_deep_freeze, "x", "x")

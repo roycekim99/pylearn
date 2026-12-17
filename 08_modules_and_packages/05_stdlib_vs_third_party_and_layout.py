@@ -94,7 +94,7 @@ root = Path(tempfile.mkdtemp(prefix="pylearn_layout_"))
 sys.path.insert(0, str(root))
 importlib.invalidate_caches()
 import labmon
-demo("labmon.uptime('nas')")                   # users never see _core
+demo("labmon.uptime('storage-01')")                   # users never see _core
 demo("labmon.__all__")
 note("Keep __init__.py small: re-exports, __version__, maybe a docstring.",
      "Heavy work there slows down EVERY import of any submodule.")

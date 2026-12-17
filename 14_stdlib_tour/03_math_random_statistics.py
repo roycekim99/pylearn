@@ -55,7 +55,7 @@ demo("random.random()")                        # float in [0.0, 1.0)
 demo("random.randint(1, 6)")                   # INCLUSIVE both ends (unlike range)
 demo("random.randrange(1, 6)")                 # like range: 6 excluded
 demo("random.uniform(18.0, 24.0)")
-hosts = ["nas", "raspi", "jetson", "hp2"]
+hosts = ["storage-01", "gateway-01", "app-01", "build-01"]
 demo("random.choice(hosts)")
 demo("random.choices(hosts, weights=[5, 1, 1, 1], k=3)")   # with replacement
 demo("random.sample(hosts, k=2)")                           # without replacement

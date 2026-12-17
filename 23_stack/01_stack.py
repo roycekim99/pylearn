@@ -119,7 +119,7 @@ def ex_simplify_path(path: str) -> str:
     """
     Clean up an absolute path: "." means here, ".." means one folder up, and
     repeated or trailing "/" are dropped. ".." at the root stays at the root.
-    ex_simplify_path("/home//royce/../pi/./") -> "/home/pi"
+    ex_simplify_path("/home//admin/../pi/./") -> "/home/pi"
     Hint: look up str.split.
     """
     todo()
@@ -131,6 +131,6 @@ check("backspace", ex_backspace, "cat", "cax<t")
 check("backspace on empty", ex_backspace, "b", "<<a<<b")
 check("browser", ex_browser, "news", ["news", "mail", "back"])
 check("browser back at home", ex_browser, "home", ["back", "back"])
-check("simplify_path", ex_simplify_path, "/home/pi", "/home//royce/../pi/./")
+check("simplify_path", ex_simplify_path, "/home/pi", "/home//admin/../pi/./")
 check("simplify_path above root", ex_simplify_path, "/", "/../..")
 summary()

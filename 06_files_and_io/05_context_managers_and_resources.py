@@ -116,10 +116,10 @@ section("5. shutil: copy, move, delete trees, disk usage")
 
 src = tmp / "conf"
 src.mkdir()
-(src / "butler.toml").write_text("debug = true\n", encoding="utf-8")
-demo("shutil.copy(src / 'butler.toml', tmp / 'copy.toml').name")   # content + permissions
-demo("shutil.copy2(src / 'butler.toml', tmp / 'copy2.toml').name") # also timestamps
-demo("shutil.copyfile(src / 'butler.toml', tmp / 'copy3.toml')")   # content only, needs a FILE dst
+(src / "monitor.toml").write_text("debug = true\n", encoding="utf-8")
+demo("shutil.copy(src / 'monitor.toml', tmp / 'copy.toml').name")   # content + permissions
+demo("shutil.copy2(src / 'monitor.toml', tmp / 'copy2.toml').name") # also timestamps
+demo("shutil.copyfile(src / 'monitor.toml', tmp / 'copy3.toml')")   # content only, needs a FILE dst
 demo("shutil.copytree(src, tmp / 'conf_backup').name")
 demo("shutil.move(str(tmp / 'copy3.toml'), str(tmp / 'moved.toml'))")   # rename, or copy+delete across disks
 demo("sorted(x.name for x in tmp.iterdir())")

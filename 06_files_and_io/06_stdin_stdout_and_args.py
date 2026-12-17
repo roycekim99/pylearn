@@ -7,7 +7,7 @@ sys.stdin only when it is not a terminal, input() that cannot hang,
 redirect_stdout for capturing output, and exit codes via sys.exit. You
 should know open() and basic functions.
 
-Why it matters: `butler status | grep ERROR` only works if your script
+Why it matters: `monitor status | grep ERROR` only works if your script
 plays by the Unix rules — data on stdout, noise on stderr, non-zero on fail.
 """
 
@@ -42,7 +42,7 @@ def parse(argv):
             opts["files"].append(arg)
     return opts
 
-demo("parse(['-v', '--host', 'nas', 'a.log', 'b.log'])")
+demo("parse(['-v', '--host', 'storage-01', 'a.log', 'b.log'])")
 demo("parse([])")
 
 # ===========================================================================
@@ -60,7 +60,7 @@ note("Try it:  python3 06_files_and_io/06_stdin_stdout_and_args.py > /dev/null",
      "Only the stderr line survives. That is why warnings go to stderr.")
 
 # print has four knobs you will use: sep, end, file, flush.
-print("nas", "raspi", "jetson", sep=" | ", end=" <-\n")
+print("storage-01", "gateway-01", "app-01", sep=" | ", end=" <-\n")
 print("progress: 50%", end="\r", flush=True)    # \r returns to line start; flush pushes it NOW
 print("progress: 100%")
 note("stdout is line-buffered on a terminal but BLOCK-buffered into a pipe or",
@@ -81,7 +81,7 @@ if not sys.stdin.isatty():
     demo("len(piped)")                          # 0 under learn.py (/dev/null)
 else:
     note("stdin is a terminal: skipping the read so this lesson never hangs.",
-         "Try:  echo 'nas raspi' | PYTHONPATH=. python3 06_files_and_io/06_stdin_stdout_and_args.py")
+         "Try:  echo 'storage-01 gateway-01' | PYTHONPATH=. python3 06_files_and_io/06_stdin_stdout_and_args.py")
 note("Idiom:  for line in sys.stdin:  — streams line by line like any file.",
      "Idiom:  sys.stdin.buffer.read()  — raw bytes instead of decoded text.")
 
@@ -102,7 +102,7 @@ def ask(prompt: str, default: str) -> str:
         return default
     return answer.strip() or default
 
-demo("ask('host? ', 'nas')")
+demo("ask('host? ', 'storage-01')")
 note("Set PYLEARN_ASK=1 when running this file by hand to actually be asked.",
      "input() returns a str; convert and validate it yourself.")
 
@@ -143,7 +143,7 @@ demo("run('raise ValueError(\"boom\")')[0]")              # uncaught exception -
 demo("run('print(\"ok\")')")                               # normal end -> 0
 # Feeding stdin to a child: this is what a pipe looks like from the inside.
 r = subprocess.run([sys.executable, "-c", "import sys; print(sys.stdin.isatty(), sys.stdin.read().split())"],
-                   input="nas raspi\n", capture_output=True, text=True)
+                   input="storage-01 gateway-01\n", capture_output=True, text=True)
 demo("r.stdout.strip()")
 note("Convention: 0 success, 1 generic failure, 2 bad usage (argparse uses it),",
      "64-78 are the BSD sysexits (EX_USAGE=64, EX_NOINPUT=66, EX_CONFIG=78).",
@@ -162,7 +162,7 @@ note("def main(argv: list[str]) -> int:",
      "if __name__ == '__main__':",
      "    sys.exit(main(sys.argv[1:]))",
      "",
-     "main() takes argv as a parameter so tests can call main(['--host', 'nas'])",
+     "main() takes argv as a parameter so tests can call main(['--host', 'storage-01'])",
      "without touching the real command line. Chapter 08 covers __main__.")
 
 # ===========================================================================
@@ -179,7 +179,7 @@ def ex_parse_args(argv: list) -> dict:
     Hand-roll a tiny parser. Return {'host': str|None, 'verbose': bool,
     'files': list}. '--host X' sets host, '-v' sets verbose True, anything
     else is a positional file (in order).
-    ex_parse_args(['--host', 'nas', '-v', 'a.log']) -> {'host': 'nas', 'verbose': True, 'files': ['a.log']}
+    ex_parse_args(['--host', 'storage-01', '-v', 'a.log']) -> {'host': 'storage-01', 'verbose': True, 'files': ['a.log']}
     ex_parse_args([]) -> {'host': None, 'verbose': False, 'files': []}
     """
     todo()
@@ -213,8 +213,8 @@ def ex_warn(msg: str) -> None:
 # check(name, fn, expected, *args) calls fn(*args) and compares the result with
 # expected (a value, or a predicate function). summary() prints the score.
 
-check("parse_args", ex_parse_args, {"host": "nas", "verbose": True, "files": ["a.log"]},
-      ["--host", "nas", "-v", "a.log"])
+check("parse_args", ex_parse_args, {"host": "storage-01", "verbose": True, "files": ["a.log"]},
+      ["--host", "storage-01", "-v", "a.log"])
 check("parse_args: empty", ex_parse_args, {"host": None, "verbose": False, "files": []}, [])
 check("parse_args: files before flag", ex_parse_args,
       {"host": "pi", "verbose": False, "files": ["x", "y"]}, ["x", "--host", "pi", "y"])

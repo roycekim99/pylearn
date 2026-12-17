@@ -44,10 +44,10 @@ log = logging.getLogger("lesson")       # a named logger; the root is getLogger(
 # The five standard levels, lowest to highest. Each is also an int.
 demo("logging.DEBUG, logging.INFO, logging.WARNING, logging.ERROR, logging.CRITICAL")
 log.debug("you will NOT see this — below the INFO threshold")
-log.info("nas backup started")
+log.info("storage-01 backup started")
 log.warning("disk %d%% full", 91)       # %% for a literal % when args are given
 log.error("rsync exited 23")
-log.critical("vault unreachable")
+log.critical("disk unreachable")
 demo("log.isEnabledFor(logging.DEBUG)")
 demo("logging.getLevelName(30)")
 demo("log.getEffectiveLevel()")         # inherited from root: 20
@@ -66,7 +66,7 @@ demo("net.parent is app")
 demo("logging.getLogger('app.net') is net")   # same name -> same object (a registry)
 app.setLevel(logging.WARNING)           # quiet a whole subtree at once
 net.info("handshake ok")                # dropped: effective level is WARNING
-net.warning("retrying 10.47.1.5")
+net.warning("retrying 10.20.1.5")
 demo("net.getEffectiveLevel()")
 app.setLevel(logging.NOTSET)            # back to inheriting
 note("In a real module write: log = logging.getLogger(__name__) at the top.",
@@ -79,7 +79,7 @@ section("4. Handlers: the same record to a file")
 
 # A logger can have many handlers; each can have its own level and format.
 tmpdir = tempfile.TemporaryDirectory()
-logfile = Path(tmpdir.name) / "butler.log"
+logfile = Path(tmpdir.name) / "monitor.log"
 fh = logging.FileHandler(logfile, encoding="utf-8")
 fh.setLevel(logging.WARNING)            # only warnings+ reach the file
 fh.setFormatter(logging.Formatter("%(levelname)s|%(name)s|%(message)s"))
@@ -103,7 +103,7 @@ section("5. Logging exceptions")
 # Inside an except block, log.exception() = log.error(..., exc_info=True):
 # the traceback is appended to the record. Never log just str(exc).
 try:
-    {"nas": 1}["raspi"]
+    {"storage-01": 1}["gateway-01"]
 except KeyError:
     log.exception("lookup failed")      # see the traceback lines below
 try:
@@ -130,7 +130,7 @@ log.debug("report: %s", big)            # dropped -> __str__ never called
 demo("Expensive.calls")
 log.debug(f"report: {big}")             # f-string evaluated BEFORE the call
 demo("Expensive.calls")
-log.info("host=%s port=%d load=%.2f", "nas", 22, 0.4567)
+log.info("host=%s port=%d load=%.2f", "storage-01", 22, 0.4567)
 note("Bonus: with %-args, tools like Sentry group identical messages together.",
      "For big apps, configure everything from a dict: logging.config.dictConfig({...}).")
 

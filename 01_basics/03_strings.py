@@ -26,14 +26,14 @@ Line two
 Line three"""
 demo("multi.count('\\n')")            # triple quotes allow real newlines
 demo("'abc' 'def'")                   # adjacent literals concatenate at compile time
-demo("len('homelab')")
+demo("len('lab')")
 
 # ===========================================================================
 # 2. Indexing and slicing
 # ===========================================================================
 section("2. Indexing and slicing")
 
-s = "jetson-orin"
+s = "app-01-prod"
 demo("s[0]")                          # first character (index 0!)
 demo("s[-1]")                         # last
 demo("s[0:6]")                        # slice: start inclusive, stop EXCLUSIVE
@@ -52,7 +52,7 @@ section("3. Strings are immutable")
 
 demo("s.upper()")                     # every method returns a NEW string
 demo("s")                             # s unchanged
-s2 = s.replace("orin", "nano")        # to 'change' a string, rebind the name
+s2 = s.replace("prod", "test")        # to 'change' a string, rebind the name
 demo("s2")
 
 # ===========================================================================
@@ -60,16 +60,16 @@ demo("s2")
 # ===========================================================================
 section("4. Everyday methods")
 
-line = "  nas, raspi ,jetson  "
+line = "  storage-01, gateway-01 ,app-01  "
 demo("line.strip()")                  # remove surrounding whitespace
 demo("line.split(',')")               # -> list of pieces (chapter 03: lists)
 demo("[p.strip() for p in line.split(',')]")
 demo("', '.join(['a', 'b', 'c'])")   # join is a STRING method taking a list
 demo("'Hello'.lower(), 'hello'.capitalize(), 'hello world'.title()")
-demo("'jetson'.startswith('jet'), 'jetson'.endswith('x')")
-demo("'jetson'.find('t'), 'jetson'.find('z')")   # -1 when not found
-demo("'jetson'.index('z')")                      # index raises instead
-demo("'orin' in s")                   # membership test: the pythonic 'contains'
+demo("'app-01'.startswith('app'), 'app-01'.endswith('x')")
+demo("'app-01'.find('p'), 'app-01'.find('z')")   # -1 when not found
+demo("'app-01'.index('z')")                      # index raises instead
+demo("'prod' in s")                   # membership test: the pythonic 'contains'
 demo("'7'.isdigit(), 'ab'.isalpha(), ''.isdigit()")
 demo("'42'.zfill(5), 'hi'.center(8, '*')")
 
@@ -78,7 +78,7 @@ demo("'42'.zfill(5), 'hi'.center(8, '*')")
 # ===========================================================================
 section("5. f-strings")
 
-name, cores, load = "jetson", 6, 0.73456
+name, cores, load = "app-01", 6, 0.73456
 # Prefix f, put expressions in {braces}. Any expression works.
 demo("f'{name} has {cores} cores'")
 demo("f'{cores * 2} threads'")
@@ -133,9 +133,9 @@ def ex_mask_secret(secret: str) -> str:
 
 def ex_table_row(host: str, ip: str, up: bool) -> str:
     """
-    Return one fixed-width row: host left-aligned in 8, ip left-aligned in 15,
-    then 'UP' or 'DOWN'. ex_table_row('nas', '10.0.0.5', True)
-    -> 'nas     10.0.0.5       UP'   (exactly: 8 + 15 chars then status)
+    Return one fixed-width row: host left-aligned in 12, ip left-aligned in 15,
+    then 'UP' or 'DOWN'. ex_table_row('storage-01', '10.0.0.5', True)
+    -> 'storage-01  10.0.0.5       UP'   (exactly: 12 + 15 chars then status)
     """
     todo()
 
@@ -146,10 +146,10 @@ def ex_table_row(host: str, ip: str, up: bool) -> str:
 check("initials", ex_initials, "G.H.", "Grace Hopper")
 check("initials lowercase", ex_initials, "A.L.", "ada lovelace")
 check("palindrome", ex_is_palindrome, True, "Level")
-check("not palindrome", ex_is_palindrome, False, "jetson")
+check("not palindrome", ex_is_palindrome, False, "app-01")
 check("mask_secret", ex_mask_secret, "*********oken", "hunter2-token")
 check("mask_secret short", ex_mask_secret, "abc", "abc")
-check("table_row up", ex_table_row, "nas     10.0.0.5       UP", "nas", "10.0.0.5", True)
-check("table_row down", ex_table_row, "raspi   10.0.0.3       DOWN", "raspi", "10.0.0.3", False)
+check("table_row up", ex_table_row, "storage-01  10.0.0.5       UP", "storage-01", "10.0.0.5", True)
+check("table_row down", ex_table_row, "gateway-01  10.0.0.3       DOWN", "gateway-01", "10.0.0.3", False)
 
 summary()

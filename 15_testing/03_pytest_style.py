@@ -68,11 +68,11 @@ def test_unknown_unit():
 @pytest.fixture
 def hosts_file(tmp_path):
     p = tmp_path / "hosts.txt"
-    p.write_text("nas\\nraspi\\n")
+    p.write_text("storage-01\\ngateway-01\\n")
     return p
 
 def test_fixture_gives_fresh_file(hosts_file):
-    assert hosts_file.read_text().splitlines() == ["nas", "raspi"]
+    assert hosts_file.read_text().splitlines() == ["storage-01", "gateway-01"]
 
 def test_this_one_fails_on_purpose():
     readings = [21.5, 22.0]
@@ -131,7 +131,7 @@ section("4. No magic: a 30-line pytest")
 # each, catch AssertionError (fail) or any other exception (error). Here is
 # that loop over THIS file's namespace, applied to in-file pytest-style tests.
 def test_upper_is_idempotent():
-    assert "nas".upper().upper() == "NAS"
+    assert "storage-01".upper().upper() == "STORAGE-01"
 
 def test_sorted_is_stable_on_ties():
     pairs = [("a", 2), ("b", 1), ("c", 2)]

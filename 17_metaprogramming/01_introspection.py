@@ -96,7 +96,7 @@ demo("sig.parameters['level'].default")
 demo("sig.parameters['tags'].kind.name")
 demo("sig.return_annotation")
 # bind() checks a call *without* calling. Great for validating config.
-demo("sig.bind('nas', 2).arguments")
+demo("sig.bind('storage-01', 2).arguments")
 demo("sig.bind()")                    # missing required arg -> TypeError
 
 demo("inspect.isfunction(alert)")

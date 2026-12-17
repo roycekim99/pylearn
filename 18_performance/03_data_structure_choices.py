@@ -61,13 +61,13 @@ note("'index of x' in a list is a scan; a dict value->position is a hash.",
 # ===========================================================================
 section("3. Set operations replace nested loops")
 
-up_yesterday = {"nas", "raspi", "hp2", "jetson"}
-up_today = {"nas", "hp2", "jetson", "pi-zero"}
+up_yesterday = {"storage-01", "gateway-01", "build-01", "app-01"}
+up_today = {"storage-01", "build-01", "app-01", "pi-zero"}
 demo("up_yesterday - up_today")                 # went down
 demo("up_today - up_yesterday")                 # came up
 demo("up_yesterday & up_today")                 # stable
 demo("up_yesterday ^ up_today")                 # changed either way
-demo("{'nas', 'hp2'} <= up_today")              # subset test
+demo("{'storage-01', 'build-01'} <= up_today")              # subset test
 note("Each of these is O(len) with C loops; the same with two Python for",
      "loops over lists is O(n*m) and 50-100x slower.")
 

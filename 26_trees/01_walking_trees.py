@@ -27,14 +27,14 @@ class Node:
 
 #            router
 #           /      \
-#       jetson      nas
+#       app-01    storage-01
 #       /    \
 #    camera  speaker
 #
 # The top node is the root. A node with no children is a leaf.
 root = Node("router",
-            Node("jetson", Node("camera"), Node("speaker")),
-            Node("nas"))
+            Node("app-01", Node("camera"), Node("speaker")),
+            Node("storage-01"))
 
 demo("root.val")
 demo("root.left.right.val")
@@ -160,7 +160,7 @@ def ex_contains(root: Node | None, val) -> bool:
 def ex_leaves(root: Node | None) -> list:
     """
     Return the values of the leaves (nodes with no children), left to right.
-    For the router tree above: ['camera', 'speaker', 'nas'].
+    For the router tree above: ['camera', 'speaker', 'storage-01'].
     """
     todo()
 
@@ -184,7 +184,7 @@ check("tree_sum", ex_tree_sum, 19, _nums)
 check("tree_sum empty", ex_tree_sum, 0, None)
 check("contains deep value", ex_contains, True, _nums, 1)
 check("contains missing value", ex_contains, False, _nums, 7)
-check("leaves", ex_leaves, ["camera", "speaker", "nas"], root)
+check("leaves", ex_leaves, ["camera", "speaker", "storage-01"], root)
 check("leaves of one node", ex_leaves, [2], Node(2))
 check("root_to_leaf_numbers", ex_root_to_leaf_numbers, [495, 491, 40], _nums)
 check("root_to_leaf_numbers empty", ex_root_to_leaf_numbers, [], None)

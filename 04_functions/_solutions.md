@@ -34,7 +34,7 @@ def ex_html(name, **attrs):
     inner = " ".join(f'{k}="{v}"' for k, v in attrs.items())
     return f"<{name} {inner}>"
 
-def ex_connect(host, *, port=22, user="royce"):   # the `*` is the whole point
+def ex_connect(host, *, port=22, user="admin"):   # the `*` is the whole point
     return f"{user}@{host}:{port}"
 
 def ex_call(fn, args, kwargs):

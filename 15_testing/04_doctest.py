@@ -72,7 +72,7 @@ section("3. Output is compared as text: the traps")
 def show_hosts():
     """
     >>> show_hosts()
-    ['nas', 'raspi']
+    ['storage-01', 'gateway-01']
     >>> {"b": 1, "a": 2}
     {'b': 1, 'a': 2}
     >>> 0.1 + 0.2
@@ -80,7 +80,7 @@ def show_hosts():
     >>> print("tabs\\tand   spaces")
     tabs	and   spaces
     """
-    return ["nas", "raspi"]
+    return ["storage-01", "gateway-01"]
 
 demo("run_doctests(show_hosts)")
 note("Quotes must match repr ('single'), dicts print in insertion order, floats",
@@ -99,7 +99,7 @@ def uptime_report():
     With ELLIPSIS, `...` in the expected output matches anything:
 
     >>> uptime_report()  # doctest: +ELLIPSIS
-    'nas up ... days'
+    'storage-01 up ... days'
 
     With NORMALIZE_WHITESPACE, any run of whitespace equals any other run:
 
@@ -111,7 +111,7 @@ def uptime_report():
     >>> object()  # doctest: +ELLIPSIS
     <object object at 0x...>
     """
-    return "nas up 137 days"
+    return "storage-01 up 137 days"
 
 demo("run_doctests(uptime_report)")
 # Flags can also be set globally for a run instead of per example:

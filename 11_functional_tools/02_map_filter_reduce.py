@@ -21,7 +21,7 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. map() is lazy")
 
-hosts = ["nas", "raspi", "jetson"]
+hosts = ["storage-01", "gateway-01", "app-01"]
 
 # map(fn, iterable) returns a map OBJECT, not a list. Nothing has run yet.
 upper = map(str.upper, hosts)
@@ -63,8 +63,8 @@ demo("list(map(lambda h: h + '.lan', hosts))")      # lambda inside map -> clunk
 demo("[h + '.lan' for h in hosts]")                 # comprehension wins
 
 # Combining map AND filter is where comprehensions really win:
-demo("list(map(str.upper, filter(lambda h: len(h) > 3, hosts)))")
-demo("[h.upper() for h in hosts if len(h) > 3]")
+demo("list(map(str.upper, filter(lambda h: len(h) > 6, hosts)))")
+demo("[h.upper() for h in hosts if len(h) > 6]")
 note("Rule of thumb: map(existing_function, xs) is fine.",
      "map(lambda ..., xs) or map+filter together -> write a comprehension.",
      "Need laziness? A generator expression (x for x in ...) is lazy too.")
@@ -85,8 +85,8 @@ demo("reduce(operator.add, [])")
 
 # Reduce can do anything a loop can — which is exactly the problem: the
 # reader has to mentally run the accumulator. Compare:
-packets = [{"host": "nas", "bytes": 120}, {"host": "raspi", "bytes": 80},
-           {"host": "nas", "bytes": 300}]
+packets = [{"host": "storage-01", "bytes": 120}, {"host": "gateway-01", "bytes": 80},
+           {"host": "storage-01", "bytes": 300}]
 
 def add_bytes(totals, pkt):
     totals[pkt["host"]] = totals.get(pkt["host"], 0) + pkt["bytes"]
@@ -135,7 +135,7 @@ demo("operator.mul(4, 5)")
 demo("reduce(operator.mul, range(1, 6))")
 
 # itemgetter(key) builds a function that does obj[key]. Perfect as key=.
-rows = [("nas", 71.5), ("jetson", 48.0), ("raspi", 55.2)]
+rows = [("storage-01", 71.5), ("app-01", 48.0), ("gateway-01", 55.2)]
 demo("sorted(rows, key=itemgetter(1))")
 demo("itemgetter(0)(rows[1])")
 demo("list(map(itemgetter('host'), packets))")
@@ -155,7 +155,7 @@ demo("attrgetter('__class__.__name__')(sensors[0])")
 # methodcaller calls a method by name, with fixed extra arguments.
 demo("list(map(methodcaller('label'), sensors))")
 demo("list(map(methodcaller('label', unit='F'), sensors))")
-demo("list(map(methodcaller('strip', '.'), ['.nas.', 'raspi.']))")
+demo("list(map(methodcaller('strip', '.'), ['.storage-01.', 'gateway-01.']))")
 
 # ===========================================================================
 # EXERCISES
@@ -168,7 +168,7 @@ exercises_block()
 
 def ex_lengths(words: list[str]) -> list[int]:
     """Return the length of each word, using map (not a comprehension).
-    ex_lengths(["nas", "jetson"]) -> [3, 6].  Empty input -> []."""
+    ex_lengths(["storage-01", "app-01"]) -> [10, 6].  Empty input -> []."""
     todo()
 
 
@@ -177,8 +177,8 @@ def ex_online_names(hosts: list[dict]) -> list[str]:
     Each host is {"name": str, "status": "up" | "down"}. Return the names of
     the hosts whose status is "up", in order, using filter + map or a
     comprehension — your call, but keep it one expression.
-    ex_online_names([{"name": "nas", "status": "up"},
-                     {"name": "raspi", "status": "down"}]) -> ["nas"]
+    ex_online_names([{"name": "storage-01", "status": "up"},
+                     {"name": "gateway-01", "status": "down"}]) -> ["storage-01"]
     """
     todo()
 
@@ -193,7 +193,7 @@ def ex_hottest(readings: list[tuple[str, float]]) -> str:
     """
     readings is a list of (host, temperature). Return the host with the
     highest temperature. Use max with an itemgetter key, then take the name.
-    ex_hottest([("nas", 71.5), ("jetson", 48.0)]) -> "nas".
+    ex_hottest([("storage-01", 71.5), ("app-01", 48.0)]) -> "storage-01".
     Empty list -> "" (hint: default=).
     """
     todo()
@@ -202,14 +202,14 @@ def ex_hottest(readings: list[tuple[str, float]]) -> str:
 # check(name, fn, expected, *args) calls fn(*args) and compares the result with
 # expected (a value, or a predicate function). summary() prints the score.
 
-check("lengths", ex_lengths, [3, 6], ["nas", "jetson"])
+check("lengths", ex_lengths, [10, 6], ["storage-01", "app-01"])
 check("lengths empty", ex_lengths, [], [])
-check("online_names", ex_online_names, ["nas", "jetson"],
-      [{"name": "nas", "status": "up"}, {"name": "raspi", "status": "down"},
-       {"name": "jetson", "status": "up"}])
+check("online_names", ex_online_names, ["storage-01", "app-01"],
+      [{"name": "storage-01", "status": "up"}, {"name": "gateway-01", "status": "down"},
+       {"name": "app-01", "status": "up"}])
 check("product", ex_product, 24, [2, 3, 4])
 check("product empty", ex_product, 1, [])
-check("hottest", ex_hottest, "nas", [("nas", 71.5), ("jetson", 48.0), ("raspi", 55.2)])
+check("hottest", ex_hottest, "storage-01", [("storage-01", 71.5), ("app-01", 48.0), ("gateway-01", 55.2)])
 check("hottest empty", ex_hottest, "", [])
 
 summary()

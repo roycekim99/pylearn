@@ -20,7 +20,7 @@ section("1. A class, an instance, and self")
 
 
 class Sensor:
-    """A temperature sensor on the homelab network."""
+    """A temperature sensor on the server room network."""
 
     # __init__ runs right after the object is created. Its job: set up the
     # instance's attributes. `self` IS the new object; Python passes it for you.
@@ -64,23 +64,23 @@ class Host:
         Host.created += 1         # update the SHARED counter via the class
 
 
-nas, raspi = Host("nas"), Host("raspi")
-demo("nas.domain, raspi.domain")  # found on the class
+storage_01, gateway_01 = Host("storage-01"), Host("gateway-01")
+demo("storage_01.domain, gateway_01.domain")  # found on the class
 demo("Host.created")
 # Lookup order: instance __dict__ first, then the class, then base classes.
-demo("'domain' in vars(nas)")     # not on the instance
+demo("'domain' in vars(storage_01)")     # not on the instance
 demo("'domain' in vars(Host)")
 # Changing the class attribute changes it for all instances that have not
 # shadowed it:
 Host.domain = "home.arpa"
-demo("nas.domain, raspi.domain")
+demo("storage_01.domain, gateway_01.domain")
 # But assigning THROUGH an instance creates a NEW instance attribute that
 # shadows the class one — only for that instance. Classic confusion.
-nas.domain = "nas.special"
-demo("nas.domain, raspi.domain, Host.domain")
-demo("vars(nas)")                 # now has its own 'domain'
-del nas.domain                    # remove the shadow; the class value shows again
-demo("nas.domain")
+storage_01.domain = "storage-01.special"
+demo("storage_01.domain, gateway_01.domain, Host.domain")
+demo("vars(storage_01)")                 # now has its own 'domain'
+del storage_01.domain                    # remove the shadow; the class value shows again
+demo("storage_01.domain")
 
 # ===========================================================================
 # 3. The mutable class attribute trap
@@ -125,7 +125,7 @@ section("4. __dict__ and vars(): objects are dicts with manners")
 demo("vars(cpu)")                 # vars(obj) returns obj.__dict__
 demo("cpu.__dict__ is vars(cpu)")
 # Attributes can be added or removed at any time (dynamic, like a dict):
-cpu.location = "jetson"
+cpu.location = "app-01"
 demo("vars(cpu)['location']")
 demo("getattr(cpu, 'missing', 'n/a')")
 demo("cpu.missing")               # AttributeError — shown, not crashed

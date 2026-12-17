@@ -24,38 +24,38 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. Build a package on disk")
 
-# Layout we are about to write (a tiny homelab toolkit):
+# Layout we are about to write (a tiny lab toolkit):
 #
-#     homelab/                 <- package  (folder + __init__.py)
-#         __init__.py          <- runs when you `import homelab`
-#         hosts.py             <- module    homelab.hosts
-#         net/                 <- subpackage homelab.net
+#     lab/                 <- package  (folder + __init__.py)
+#         __init__.py          <- runs when you `import lab`
+#         hosts.py             <- module    lab.hosts
+#         net/                 <- subpackage lab.net
 #             __init__.py
-#             scan.py          <- module    homelab.net.scan
+#             scan.py          <- module    lab.net.scan
 #
 root = Path(tempfile.mkdtemp(prefix="pylearn_pkg_"))
-(root / "homelab" / "net").mkdir(parents=True)
+(root / "lab" / "net").mkdir(parents=True)
 
 
 def write(rel: str, text: str) -> None:
     (root / rel).write_text(text)
 
 
-write("homelab/__init__.py", '''\
-"""homelab — toy package for the packages lesson."""
-print("    [homelab/__init__.py running]")
+write("lab/__init__.py", '''\
+"""lab — toy package for the packages lesson."""
+print("    [lab/__init__.py running]")
 __version__ = "0.1"
 
 # Re-export: lift a name from a submodule to the package top level so users
-# can write `homelab.Host` instead of `homelab.hosts.Host`.
+# can write `lab.Host` instead of `lab.hosts.Host`.
 from .hosts import Host, ping          # relative import: "from THIS package's hosts"
 
-# __all__ controls `from homelab import *` AND documents the public API.
+# __all__ controls `from lab import *` AND documents the public API.
 __all__ = ["Host", "ping", "__version__"]
 ''')
 
-write("homelab/hosts.py", '''\
-print("    [homelab/hosts.py running]")
+write("lab/hosts.py", '''\
+print("    [lab/hosts.py running]")
 class Host:
     def __init__(self, name, ip):
         self.name, self.ip = name, ip
@@ -67,16 +67,16 @@ def _internal():                       # underscore: private by convention
     return "not for export"
 ''')
 
-write("homelab/net/__init__.py", "")  # empty is fine; it just marks the folder
-write("homelab/net/scan.py", '''\
+write("lab/net/__init__.py", "")  # empty is fine; it just marks the folder
+write("lab/net/scan.py", '''\
 from ..hosts import Host               # two dots: go UP one package, then .hosts
-from . import __name__ as pkg_name     # one dot: this package (homelab.net)
+from . import __name__ as pkg_name     # one dot: this package (lab.net)
 def scan(subnet):
     return [Host(f"node{i}", f"{subnet}.{i}") for i in range(1, 3)]
 ''')
 
 # Make `root` importable. Anything directly under a sys.path entry is a
-# top-level name: `homelab` is, `hosts` is NOT (it is nested).
+# top-level name: `lab` is, `hosts` is NOT (it is nested).
 sys.path.insert(0, str(root))
 importlib.invalidate_caches()           # files created after startup -> refresh the finder's cache
 
@@ -85,18 +85,18 @@ importlib.invalidate_caches()           # files created after startup -> refresh
 # ===========================================================================
 section("2. Importing the package")
 
-import homelab                          # runs __init__.py, which imports .hosts
-demo("homelab.__version__")
-demo("homelab.Host('nas', '10.47.1.5')")  # re-exported name works
-demo("homelab.hosts.ping(homelab.Host('nas', '10.47.1.5'))")
-demo("homelab.__path__")                # packages have __path__: where to look for submodules
-demo("'homelab.hosts' in sys.modules")  # submodules are cached by DOTTED name
+import lab                          # runs __init__.py, which imports .hosts
+demo("lab.__version__")
+demo("lab.Host('storage-01', '10.20.1.5')")  # re-exported name works
+demo("lab.hosts.ping(lab.Host('storage-01', '10.20.1.5'))")
+demo("lab.__path__")                # packages have __path__: where to look for submodules
+demo("'lab.hosts' in sys.modules")  # submodules are cached by DOTTED name
 
 # Submodules are NOT loaded for free: __init__.py never imported .net
-demo("homelab.net")
-import homelab.net.scan                 # this imports homelab (cached), homelab.net, homelab.net.scan
-demo("homelab.net.scan.scan('10.47.1')")
-demo("homelab.net.scan.pkg_name")
+demo("lab.net")
+import lab.net.scan                 # this imports lab (cached), lab.net, lab.net.scan
+demo("lab.net.scan.scan('10.20.1')")
+demo("lab.net.scan.pkg_name")
 note("`import a.b.c` binds only `a`; a.b and a.b.c become attributes.")
 
 # ===========================================================================
@@ -106,11 +106,11 @@ section("3. __all__ and star imports")
 
 # Star-import into a scratch namespace so we can see what it binds
 # without polluting this lesson:
-ns = {}; exec("from homelab import *", ns)
+ns = {}; exec("from lab import *", ns)
 demo("sorted(k for k in ns if not k.startswith('__b'))")
 # Without __all__, star-import binds every non-underscore name, including
 # modules you merely imported — a common source of accidental exports.
-ns2 = {}; exec("from homelab.hosts import *", ns2)
+ns2 = {}; exec("from lab.hosts import *", ns2)
 demo("sorted(k for k in ns2 if not k.startswith('__'))")  # _internal is excluded
 
 # ===========================================================================
@@ -124,11 +124,11 @@ write("lonely.py", "from . import something\n")
 importlib.invalidate_caches()
 demo("importlib.import_module('lonely')")
 sys.modules.pop("lonely", None)
-note("This is also why `python homelab/net/scan.py` fails but",
-     "`python -m homelab.net.scan` works: -m sets __package__ correctly.")
+note("This is also why `python lab/net/scan.py` fails but",
+     "`python -m lab.net.scan` works: -m sets __package__ correctly.")
 
 # importlib.import_module understands relative names if you tell it the package:
-demo("importlib.import_module('.hosts', 'homelab').__name__")
+demo("importlib.import_module('.hosts', 'lab').__name__")
 
 # ===========================================================================
 # 5. Namespace packages (no __init__.py)
@@ -151,7 +151,7 @@ demo("len(list(tools.__path__))")       # 2 portions merged; also: no __file__
 note("Prefer a regular package (with __init__.py) for your own code.")
 
 # Clean up everything so the exercises start from a neutral state.
-for name in [n for n in sys.modules if n.split(".")[0] in ("homelab", "tools")]:
+for name in [n for n in sys.modules if n.split(".")[0] in ("lab", "tools")]:
     del sys.modules[name]
 sys.path[:] = [p for p in sys.path if not p.startswith(str(root))]
 shutil.rmtree(root)

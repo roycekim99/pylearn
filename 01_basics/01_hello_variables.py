@@ -24,7 +24,7 @@ print()                              # empty call -> blank line
 section("2. Assignment")
 
 # name = expression. Python evaluates the right side first, then binds the name.
-hostname = "jetson"
+hostname = "app-01"
 cpu_cores = 6
 ram_gb = 8.0
 is_online = True

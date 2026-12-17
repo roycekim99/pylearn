@@ -86,7 +86,7 @@ def parse_fast(line):
 def parse_slow(line):
     return [p for p in line.split(",")]
 
-line = "nas,10.47.1.5,up"
+line = "storage-01,10.20.1.5,up"
 demo("round(timeit.timeit(lambda: parse_fast(line), number=50_000), 4)")
 demo("round(timeit.timeit(lambda: parse_slow(line), number=50_000), 4)")
 

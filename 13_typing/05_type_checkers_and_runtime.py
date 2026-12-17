@@ -149,11 +149,11 @@ class Reading:
     temp: float
     unit: str = "C"
 
-r = Reading("nas", 71.5)
+r = Reading("storage-01", 71.5)
 demo("r")
 demo("[(f.name, f.type) for f in dataclasses.fields(Reading)]")
 demo("get_type_hints(Reading)")
-demo("Reading('nas', 'hot')")              # no enforcement -- a checker would catch it
+demo("Reading('storage-01', 'hot')")              # no enforcement -- a checker would catch it
 note("Tip: frozen=True + slots=True gives you immutable, memory-light records",
      "whose typed fields a checker can verify at every construction site.")
 

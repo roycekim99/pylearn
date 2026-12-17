@@ -26,7 +26,7 @@ print("  liftoff")
 demo("countdown")                 # the variable survives after the loop
 
 # Any truthy value works as a condition. Lists shrink to [] which is falsy:
-queue = ["nas", "raspi", "jetson"]
+queue = ["storage-01", "gateway-01", "app-01"]
 while queue:
     print(f"  backing up {queue.pop(0)}")   # pop(0) removes the FIRST item
 
@@ -64,20 +64,20 @@ section("3. Loop else: 'no break happened'")
 # A `while` (and `for`) can have an `else`. It runs when the loop finishes
 # NORMALLY — i.e. the condition became false. It does NOT run after `break`.
 # Think of it as "nobreak". It's perfect for searches.
-hosts = ["nas", "raspi", "hp2"]
+hosts = ["storage-01", "gateway-01", "build-01"]
 i = 0
 while i < len(hosts):
-    if hosts[i] == "jetson":
-        print("  found jetson")
+    if hosts[i] == "app-01":
+        print("  found app-01")
         break
     i += 1
 else:
-    print("  jetson not in list")     # runs because the loop exhausted
+    print("  app-01 not in list")     # runs because the loop exhausted
 
 i = 0
 while i < len(hosts):
-    if hosts[i] == "raspi":
-        print("  found raspi")
+    if hosts[i] == "gateway-01":
+        print("  found gateway-01")
         break
     i += 1
 else:
@@ -92,7 +92,7 @@ section("4. Sentinel loops")
 # is the standard Python shape when the stop test lives in the middle of
 # the body. Here the "input" is simulated with an iterator so the lesson
 # never blocks waiting for a keyboard.
-lines = iter(["ping nas", "ping raspi", "quit", "never reached"])
+lines = iter(["ping storage-01", "ping gateway-01", "quit", "never reached"])
 while True:
     line = next(lines, None)          # None when the iterator is exhausted
     if line is None or line == "quit":

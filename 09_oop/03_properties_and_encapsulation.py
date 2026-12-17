@@ -131,7 +131,7 @@ class Config:
         return MappingProxyType(self._values)   # live, read-only window
 
 
-cfg = Config(host="nas", port=22)
+cfg = Config(host="storage-01", port=22)
 demo("cfg.values['host']")
 demo("cfg.values['port'] = 2222")   # TypeError: a mappingproxy is read-only
 demo("dict(cfg.values)")              # want a mutable copy? make one explicitly
@@ -199,7 +199,7 @@ class Account:
 
 def ex_account_probe() -> tuple:
     """
-    Create Account("royce"), deposit 50, then try THREE things and record
+    Create Account("admin"), deposit 50, then try THREE things and record
     whether each raised:  a.balance = 100  (AttributeError: no setter),
     a.nickname = "r"  (AttributeError: slots), a.deposit(-5)  (ValueError).
     Return (a.balance, raised1, raised2, raised3) -> (50, True, True, True).

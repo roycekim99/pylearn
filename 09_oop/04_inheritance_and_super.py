@@ -110,7 +110,7 @@ class Reading(JSONMixin):             # mixins first, the "real" base last, by c
         self.host, self.temp = host, temp
 
 
-demo("Reading('nas', 41.5).to_json()")
+demo("Reading('storage-01', 41.5).to_json()")
 note("A mixin has no __init__ and no state of its own; it is named for what",
      "it ADDS (Comparable, Serializable) and is never instantiated directly.")
 
@@ -258,7 +258,7 @@ def ex_history(items: list, n: int) -> tuple[list, int, bool]:
 check("dog describe", ex_dog, "Rex says Woof and can sit", "Rex", "sit")
 check("mro_names diamond", ex_mro_names, ["App", "Logging", "Metrics", "Base", "object"], App)
 check("mro_names single", ex_mro_names, ["TLSService", "Service", "object"], TLSService)
-check("event_dict", ex_event_dict, {"host": "nas", "level": "warn"}, "nas", "warn")
+check("event_dict", ex_event_dict, {"host": "storage-01", "level": "warn"}, "storage-01", "warn")
 check("history", ex_history, ([2, 3], 3, False), [1, 2, 3], 2)
 check("history short", ex_history, ([1], 1, False), [1], 5)
 

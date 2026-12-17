@@ -13,11 +13,11 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. Why a tree of letters")
 
-# Say you have hostnames and you type "ras". Checking every name works, but the
+# Say you have hostnames and you type "gat". Checking every name works, but the
 # time grows with the number of names. In a tree you follow three letters and
 # you are already where all the matches are.
-hosts = ["rack", "raspi", "router"]
-demo("[h for h in hosts if h.startswith('ras')]")
+hosts = ["gallery", "gateway-01", "router"]
+demo("[h for h in hosts if h.startswith('gat')]")
 
 # ===========================================================================
 # 2. setdefault builds the path
@@ -44,7 +44,7 @@ section("3. Following a path that may not exist")
 
 # Folders work the same way: each level is a dict inside a dict. Reading must
 # not create anything, so use get() and give up when it returns None.
-disk = {"etc": {"nginx": {}, "ssh": {}}, "home": {"royce": {}}}
+disk = {"etc": {"nginx": {}, "ssh": {}}, "home": {"admin": {}}}
 
 
 def folder(path: list[str]) -> dict | None:
@@ -58,7 +58,7 @@ def folder(path: list[str]) -> dict | None:
 
 demo("folder(['etc'])")
 demo("folder(['var', 'log'])")
-demo("folder(['home', 'royce'])")     # an empty dict: it exists
+demo("folder(['home', 'admin'])")     # an empty dict: it exists
 note("{} is falsy, so test with `is None`, not with `if not here`.")
 
 # ===========================================================================

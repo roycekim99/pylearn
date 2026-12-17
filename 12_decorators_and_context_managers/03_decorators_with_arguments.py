@@ -104,7 +104,7 @@ class CountCalls:
 def poll(host):
     return f"{host} up"
 
-poll("nas"); poll("raspi"); poll("nas")
+poll("storage-01"); poll("gateway-01"); poll("storage-01")
 demo("poll.count")
 demo("poll.__name__")                       # thanks to update_wrapper
 demo("type(poll).__name__")                 # poll is now a CountCalls instance
@@ -127,7 +127,7 @@ def logged(fn):
         return fn(*args, **kwargs)
     return wrapper
 
-class Nas:
+class Storage01:
     def __init__(self, name):
         self.name = name
 
@@ -140,10 +140,10 @@ class Nas:
     @classmethod
     @logged
     def default(cls):
-        return cls("nas")
+        return cls("storage-01")
 
-demo("Nas('vault').mount('media')")
-demo("Nas.default().name")
+demo("Storage01('backup').mount('media')")
+demo("Storage01.default().name")
 
 # The wrong order: logged receives a classmethod OBJECT, which is not callable.
 def try_wrong_order():

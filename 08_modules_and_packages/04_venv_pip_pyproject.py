@@ -101,7 +101,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "labmon"
 version = "0.1.0"
-description = "Tiny homelab monitor"
+description = "Tiny server room monitor"
 requires-python = ">=3.12"
 dependencies = ["rich>=13", "httpx>=0.27"]
 

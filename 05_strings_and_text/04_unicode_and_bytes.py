@@ -44,7 +44,7 @@ demo("unicodedata.category('é'), unicodedata.category('\\u0301')")   # Ll lette
 # ===========================================================================
 section("2. bytes: integers 0-255, immutable; bytearray is the mutable twin")
 
-b = b"nas\n"
+b = b"storage-01\n"
 demo("b")
 demo("type(b), len(b)")
 demo("b[0]")                     # indexing gives an INT, not a 1-byte bytes
@@ -53,16 +53,16 @@ demo("list(b)")
 demo("bytes([104, 105])")        # construct from ints
 demo("b'caf\\xc3\\xa9'")          # non-ASCII in a bytes literal: \x escapes only
 demo("b'café'")                  # SyntaxError: literals may only contain ASCII
-demo("b.upper(), b.split(), b.startswith(b'na')")   # most str methods exist on bytes
+demo("b.upper(), b.split(), b.startswith(b'st')")   # most str methods exist on bytes
 demo("b'abc' + 'def'")           # TypeError: no silent mixing of bytes and str
 demo("str(b'abc')")              # NOT decoding! you get the repr "b'abc'" — classic bug
 demo("b'abc'.decode()")          # this is decoding
 
-ba = bytearray(b"nas")
-ba[0] = ord("N")                 # bytearray is mutable, element-wise ints
+ba = bytearray(b"storage")
+ba[0] = ord("S")                 # bytearray is mutable, element-wise ints
 ba.extend(b"-01")
 demo("ba, bytes(ba)")
-demo("bytes.fromhex('6e 61 73'), b'nas'.hex(), b'nas'.hex(':')")
+demo("bytes.fromhex('68 76'), b'hv-01'.hex(), b'hv-01'.hex(':')")
 
 # ===========================================================================
 # 3. encode and decode: the bridge, and why UTF-8
@@ -170,7 +170,7 @@ def ex_same_text(a: str, b: str) -> bool:
     """
     True if a and b are the same text ignoring case AND Unicode composition
     differences. ex_same_text('Café', 'cafe\\u0301') -> True;
-    ex_same_text('nas', 'nas2') -> False.
+    ex_same_text('storage-01', 'storage-02') -> False.
     Hint: unicodedata.normalize('NFC', ...) then casefold().
     """
     todo()
@@ -187,7 +187,7 @@ def ex_hexdump_line(data: bytes) -> str:
 
 def ex_strip_accents(s: str) -> str:
     """
-    Remove accents: 'crème brûlée' -> 'creme brulee', 'nas' -> 'nas'.
+    Remove accents: 'crème brûlée' -> 'creme brulee', 'storage-01' -> 'storage-01'.
     Hint: NFD decomposition splits 'è' into 'e' + a combining mark whose
     unicodedata.category() is 'Mn'. Drop those and you are done.
     """
@@ -205,12 +205,12 @@ check("safe_decode: bad byte", ex_safe_decode, "caf�", b"caf\xe9")
 check("safe_decode: valid", ex_safe_decode, "café", "café".encode("utf-8"))
 
 check("same_text: composed vs decomposed", ex_same_text, True, "Café", "café")
-check("same_text: different", ex_same_text, False, "nas", "nas2")
+check("same_text: different", ex_same_text, False, "storage-01", "storage-02")
 
 check("hexdump_line", ex_hexdump_line, "48 69 21", b"Hi!")
 check("hexdump_line: empty", ex_hexdump_line, "", b"")
 
 check("strip_accents", ex_strip_accents, "creme brulee", "crème brûlée")
-check("strip_accents: plain", ex_strip_accents, "nas", "nas")
+check("strip_accents: plain", ex_strip_accents, "storage-01", "storage-01")
 
 summary()

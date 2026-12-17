@@ -17,7 +17,7 @@ section("1. LEGB: Local, Enclosing, Global, Builtins")
 
 # When you USE a name, Python searches these scopes in order and takes the
 # first hit. Assigning inside a function always creates a LOCAL name.
-site = "homelab"                     # Global (module level)
+site = "lab"                         # Global (module level)
 
 def outer():
     site = "rack-1"                  # Enclosing (from inner's point of view)
@@ -102,7 +102,7 @@ def make_greeter():
     greeting = "hello"               # changed AFTER greet was defined
     return greet
 
-demo("make_greeter()('nas')")        # sees 'hello': looked up at CALL time
+demo("make_greeter()('storage-01')")        # sees 'hello': looked up at CALL time
 note("A closure captures the VARIABLE, not the value it had at def time.")
 
 # ===========================================================================

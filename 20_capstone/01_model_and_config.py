@@ -1,7 +1,7 @@
 """
 labmon 1/6: model and config (dataclasses, enum, tomllib)
 
-The capstone builds `labmon`, a tiny homelab monitor, in six steps. Each
+The capstone builds `labmon`, a tiny server monitor, in six steps. Each
 step file is the COMPLETE program at that point: copy forward, extend.
 Diff step N against N+1 and you see exactly what the step added. The
 program sits at the top of the file; the walkthrough (sections) and the
@@ -122,7 +122,7 @@ def print_plan(cfg: Config) -> None:
     print(f"  plan {cfg.name!r}: {len(cfg.hosts)} hosts, {len(cfg.checks)} checks")
     for host in cfg.hosts:
         tags = f"  [{', '.join(host.tags)}]" if host.tags else ""
-        print(f"    {host.name:<8} {host.address}{tags}")
+        print(f"    {host.name:<12} {host.address}{tags}")
         for spec in cfg.checks_for(host):
             print(f"      - {spec.label}")
 
@@ -136,10 +136,10 @@ section("1. A config file, loaded into frozen objects")
 # config see one host per block; the loader flattens checks into Config.checks.
 SAMPLE_TOML = """\
 [monitor]
-name = "roycelab"
+name = "mylab"
 
 [[hosts]]
-name = "nas"
+name = "storage-01"
 tags = ["storage", "nfs"]
 checks = [
   { kind = "tcp", port = 2049 },
@@ -147,17 +147,17 @@ checks = [
 ]
 
 [[hosts]]
-name = "jetson"
+name = "app-01"
 checks = [
   { kind = "tcp", port = 22 },
-  { kind = "file", path = "/run/ollama.pid" },
+  { kind = "file", path = "/run/monitor.pid" },
 ]
 """
 cfg_path = WORK / "labmon.toml"
 cfg_path.write_text(SAMPLE_TOML)
 cfg = load_config(cfg_path)
 print_plan(cfg)
-demo("cfg.host('nas').tags")
+demo("cfg.host('storage-01').tags")
 demo("cfg.checks[0]")
 demo("cfg.checks[1].label")
 
@@ -166,11 +166,11 @@ demo("cfg.checks[1].label")
 # ===========================================================================
 section("2. Why frozen + slots")
 
-nas = cfg.host("nas")
-demo("setattr(nas, 'name', 'nas2')")      # FrozenInstanceError: nobody mutates the plan mid-run
-demo("hasattr(nas, '__dict__')")          # slots: no per-instance dict, so no accidental attributes
-demo("hash(nas) == hash(Host('nas', tags=('storage', 'nfs')))")   # frozen => hashable
-demo("{nas, Host('nas', tags=('storage', 'nfs'))}")              # value semantics, like a tuple
+storage_01 = cfg.host("storage-01")
+demo("setattr(storage_01, 'name', 'storage-02')")      # FrozenInstanceError: nobody mutates the plan mid-run
+demo("hasattr(storage_01, '__dict__')")          # slots: no per-instance dict, so no accidental attributes
+demo("hash(storage_01) == hash(Host('storage-01', tags=('storage', 'nfs')))")   # frozen => hashable
+demo("{storage_01, Host('storage-01', tags=('storage', 'nfs'))}")              # value semantics, like a tuple
 note("Mutable state (counters, caches, connections) lives in *services*,",
      "never in model objects. That rule makes threads (step 03) boring.")
 
@@ -198,7 +198,7 @@ demo("[s.rank for s in Status]")
 demo("max([Status.OK, Status.FAIL, Status.WARN], key=lambda s: s.rank)")
 demo("Status('warn')")                    # round-trips from the string a DB will hold
 demo("f'{Status.FAIL}'")                  # StrEnum formats as its value
-demo("Result('nas', 'tcp(port=22)', Status.OK, 'open').ran_at.tzinfo")
+demo("Result('storage-01', 'tcp(port=22)', Status.OK, 'open').ran_at.tzinfo")
 
 # ===========================================================================
 # EXERCISES
@@ -221,7 +221,7 @@ def ex_worst(statuses: list[Status]) -> Status:
 def ex_hosts_with_tag(cfg: Config, tag: str) -> list[str]:
     """
     Names of hosts carrying `tag`, in config order.
-    ex_hosts_with_tag(cfg, 'storage') -> ['nas'];  unknown tag -> [].
+    ex_hosts_with_tag(cfg, 'storage') -> ['storage-01'];  unknown tag -> [].
     """
     todo()
 
@@ -239,7 +239,7 @@ def ex_to_dict(result: Result) -> dict:
     """
     JSON-ready dict of a Result: status as its string value, ran_at as an
     ISO-8601 string, everything else as-is. Hint: dataclasses.asdict, then
-    fix the two fields. E.g. {'host': 'nas', ..., 'status': 'ok',
+    fix the two fields. E.g. {'host': 'storage-01', ..., 'status': 'ok',
     'ran_at': '2026-01-01T00:00:00+00:00'}.
     """
     todo()
@@ -259,14 +259,14 @@ def raises(exc_type: type[BaseException], fn, *args) -> bool:
 
 check("worst picks FAIL", ex_worst, Status.FAIL, [Status.OK, Status.FAIL, Status.WARN])
 check("worst of empty is OK", ex_worst, Status.OK, [])
-check("hosts_with_tag storage", ex_hosts_with_tag, ["nas"], cfg, "storage")
+check("hosts_with_tag storage", ex_hosts_with_tag, ["storage-01"], cfg, "storage")
 check("hosts_with_tag unknown", ex_hosts_with_tag, [], cfg, "gpu")
 
 (WORK / "noport.toml").write_text('[[hosts]]\nname="a"\nchecks=[{kind="tcp"}]\n')
 (WORK / "bigport.toml").write_text('[[hosts]]\nname="a"\nchecks=[{kind="tcp", port=70000}]\n')
 check("strict: missing port", raises, True, ConfigError, ex_load_strict, WORK / "noport.toml")
 check("strict: port too big", raises, True, ConfigError, ex_load_strict, WORK / "bigport.toml")
-check("strict: good config passes", lambda: ex_load_strict(cfg_path).name, "roycelab")
+check("strict: good config passes", lambda: ex_load_strict(cfg_path).name, "mylab")
 
 fixed = datetime(2026, 1, 1, tzinfo=UTC)
 # Status is a StrEnum, so Status.OK == "ok"; the type() test makes sure you
@@ -274,8 +274,8 @@ fixed = datetime(2026, 1, 1, tzinfo=UTC)
 # round-trip through a non-JSON serializer would not).
 check("to_dict", ex_to_dict,
       lambda d: type(d["status"]) is str and d == {
-          "host": "nas", "check": "tcp(port=22)", "status": "ok", "message": "open",
+          "host": "storage-01", "check": "tcp(port=22)", "status": "ok", "message": "open",
           "duration_ms": 0.0, "ran_at": "2026-01-01T00:00:00+00:00"},
-      Result("nas", "tcp(port=22)", Status.OK, "open", ran_at=fixed))
+      Result("storage-01", "tcp(port=22)", Status.OK, "open", ran_at=fixed))
 
 summary()

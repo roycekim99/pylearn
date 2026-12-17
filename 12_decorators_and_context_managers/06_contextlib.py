@@ -88,7 +88,7 @@ section("3. ExitStack: a dynamic number of context managers")
 # You can't write `with a, b, c:` when you don't know how many files there
 # are. ExitStack collects them and exits all, in reverse order, even on error.
 with tempfile.TemporaryDirectory() as tmp:
-    paths = [os.path.join(tmp, f"{h}.log") for h in ("nas", "raspi", "jetson")]
+    paths = [os.path.join(tmp, f"{h}.log") for h in ("storage-01", "gateway-01", "app-01")]
     for p in paths:
         with open(p, "w") as f:
             f.write(f"{os.path.basename(p)} ok\n")

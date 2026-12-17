@@ -169,7 +169,7 @@ def ex_slugify(title: str) -> str:
     Make a URL slug: lowercase; runs of anything that is not a-z or 0-9 become
     ONE hyphen; no leading/trailing hyphens.
     ex_slugify("Hello, World!") -> 'hello-world'
-    ex_slugify("  Jetson   Orin  (2026) ") -> 'jetson-orin-2026'
+    ex_slugify("  App   Server  (2026) ") -> 'app-server-2026'
     ex_slugify("") -> ''
     """
     todo()
@@ -201,7 +201,7 @@ check("is_leap 1900 (century)", ex_is_leap, False, 1900)
 check("is_leap 2000 (400-century)", ex_is_leap, True, 2000)
 check("leap_test_cases cover all four kinds", ex_leap_test_cases, _covers_all_cases)
 check("slugify", ex_slugify, "hello-world", "Hello, World!")
-check("slugify messy", ex_slugify, "jetson-orin-2026", "  Jetson   Orin  (2026) ")
+check("slugify messy", ex_slugify, "app-server-2026", "  App   Server  (2026) ")
 check("slugify empty", ex_slugify, "", "")
 check("slugify only punctuation", ex_slugify, "", "!!!")
 

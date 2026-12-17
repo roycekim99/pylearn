@@ -43,7 +43,7 @@ section("2. Python 3.12: type parameters in square brackets")
 def first[T](items: Sequence[T]) -> T:
     return items[0]
 
-demo("first(['nas', 'raspi'])")
+demo("first(['storage-01', 'gateway-01'])")
 demo("first.__type_params__")         # the type parameters, as objects
 
 # Generic CLASS, new syntax. Pre-3.12 you would write class Box(Generic[T]).
@@ -91,15 +91,15 @@ def rename[N: Named](obj: N, new: str) -> N:    # returns the SAME subtype it go
     obj.name = new
     return obj
 
-demo("rename(Host('nas'), 'vault')")
-demo("rename(Host('nas'), 'vault').__class__.__name__")
+demo("rename(Host('storage-01'), 'backup')")
+demo("rename(Host('storage-01'), 'backup').__class__.__name__")
 demo("rename.__type_params__[0].__bound__")
 
 # CONSTRAINTS: T must be exactly one of a fixed set (not subclasses mixed).
 def concat[S: (str, bytes)](a: S, b: S) -> S:
     return a + b
 
-demo("concat('nas', '.lan')")
+demo("concat('storage-01', '.lan')")
 demo("concat(b'10.', b'47')")
 demo("concat.__type_params__[0].__constraints__")
 demo("concat('a', b'b')")             # runtime: TypeError; checker: rejects at write time
@@ -135,7 +135,7 @@ section("5. Variance, the intuition")
 def add_default(items: list[Named]) -> None:
     items.append(Named("default"))
 
-hosts: list[Host] = [Host("nas")]
+hosts: list[Host] = [Host("storage-01")]
 add_default(hosts)                    # Python runs it ...
 demo("[type(h).__name__ for h in hosts]")   # ... and now hosts lies about its contents
 note("That is why list is INVARIANT: list[Host] is not a list[Named].",
@@ -183,7 +183,7 @@ def ex_type_param_names(obj) -> tuple[str, ...]:
 def ex_longest[S: Sequence](seqs: Iterable[S]) -> S | None:
     """
     Return the longest sequence from an iterable of sequences, or None if
-    there are none. ex_longest(["nas", "jetson", "raspi"]) -> "jetson".
+    there are none. ex_longest(["app-01", "storage-01", "gateway-01"]) -> "storage-01".
     Must work on a one-shot iterator (a generator), so don't iterate twice.
     """
     todo()
@@ -195,7 +195,7 @@ def ex_longest[S: Sequence](seqs: Iterable[S]) -> S | None:
 def _stack_ok():
     Stack = ex_make_stack()
     s = Stack()
-    s.push("nas"); s.push("raspi")
+    s.push("storage-01"); s.push("gateway-01")
     popped = s.pop()
     names = tuple(p.__name__ for p in getattr(Stack, "__type_params__", ()))
     try:
@@ -203,7 +203,7 @@ def _stack_ok():
         return False
     except IndexError:
         pass
-    return names == ("T",) and popped == "raspi" and len(s) == 1
+    return names == ("T",) and popped == "gateway-01" and len(s) == 1
 
 
 check("last", ex_last, 2, [1, 2], 0)
@@ -212,7 +212,7 @@ check("make_stack is generic and works", _stack_ok, True)
 check("type_param_names Box", ex_type_param_names, ("T",), Box)
 check("type_param_names concat", ex_type_param_names, ("S",), concat)
 check("type_param_names len", ex_type_param_names, (), len)
-check("longest", ex_longest, "jetson", ["nas", "jetson", "raspi"])
+check("longest", ex_longest, "storage-01", ["app-01", "storage-01", "gateway-01"])
 check("longest from generator", ex_longest, (1, 2, 3), (t for t in [(1,), (1, 2, 3), (9,)]))
 check("longest empty", ex_longest, None, [])
 

@@ -52,10 +52,10 @@ try:
     libc = ctypes.CDLL(libc_name)
     libc.strlen.argtypes = [ctypes.c_char_p]           # ALWAYS declare types ...
     libc.strlen.restype = ctypes.c_size_t              # ... or you get garbage/segfaults
-    demo("libc.strlen(b'homelab')")
+    demo("libc.strlen(b'cluster')")
     demo("libc.abs(-42)")
     libc.strlen.argtypes = None                        # misuse: pass a str, get nonsense/error
-    demo("libc.strlen('homelab')")
+    demo("libc.strlen('cluster')")
 except (OSError, AttributeError) as exc:
     print(f"  (ctypes demo skipped on this platform: {exc})")
 note("ctypes is for calling EXISTING shared libraries (.so/.dylib/.dll):",
@@ -143,7 +143,7 @@ def ex_c_strlen(data: bytes) -> int:
     """
     Return the length of the NUL-terminated byte string `data` by calling
     libc's strlen through ctypes (not len()). Set argtypes/restype.
-    ex_c_strlen(b'homelab') -> 7; ex_c_strlen(b'ab\\x00cd') -> 2 (C stops at
+    ex_c_strlen(b'cluster') -> 7; ex_c_strlen(b'ab\\x00cd') -> 2 (C stops at
     the first NUL; Python's len would say 5). Hint: ctypes.CDLL(
     ctypes.util.find_library('c')).
     """
@@ -177,7 +177,7 @@ def ex_choose_tool(workload: str) -> str:
 # check(name, fn, expected, *args) calls fn(*args) and compares the result with
 # expected (a value, or a predicate function). summary() prints the score.
 
-check("c_strlen", ex_c_strlen, 7, b"homelab")
+check("c_strlen", ex_c_strlen, 7, b"cluster")
 check("c_strlen: stops at NUL", ex_c_strlen, 2, b"ab\x00cd")
 check("hot_set", ex_hot_set, ["a", "b"], {"a": 0.5, "b": 0.3, "c": 0.2})
 check("hot_set: threshold 0.5", ex_hot_set, ["a"], {"a": 0.5, "b": 0.3, "c": 0.2}, 0.5)

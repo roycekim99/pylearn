@@ -54,7 +54,7 @@ def shutdown(host: str, delay: int = 0) -> str:
 demo("shutdown.__name__")
 demo("shutdown.__doc__")
 demo("str(inspect.signature(shutdown))")  # the ORIGINAL signature appears
-demo("shutdown('nas', delay=5)")
+demo("shutdown('storage-01', delay=5)")
 
 # What exactly gets copied? These two tuples:
 demo("functools.WRAPPER_ASSIGNMENTS")    # replaced on the wrapper
@@ -63,7 +63,7 @@ demo("functools.WRAPPER_UPDATES")        # merged (the __dict__ of attributes)
 # Because __dict__ is merged, function attributes survive too:
 def tagged(host):
     return host
-tagged.owner = "royce"
+tagged.owner = "admin"
 demo("proper(tagged).owner")
 
 # ===========================================================================
@@ -74,7 +74,7 @@ section("3. __wrapped__: a pointer back to the original")
 # wraps also sets wrapper.__wrapped__ = fn. That is how tools reach through.
 demo("shutdown.__wrapped__")
 demo("shutdown.__wrapped__ is not shutdown")
-demo("shutdown.__wrapped__('nas')")      # call the undecorated version directly
+demo("shutdown.__wrapped__('storage-01')")      # call the undecorated version directly
 demo("hasattr(reboot, '__wrapped__')")   # the naive one has no breadcrumb
 
 # inspect.unwrap follows the chain of __wrapped__ to the very bottom.

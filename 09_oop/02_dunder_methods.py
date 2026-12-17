@@ -32,7 +32,7 @@ class Reading:
         return f"{self.host}: {self.celsius}°C"
 
 
-r = Reading("nas", 41.5)
+r = Reading("storage-01", 41.5)
 demo("repr(r)")
 demo("str(r)")
 demo("f'{r}  {r!r}'")          # f-strings/print use __str__ unless you ask for !r
@@ -55,9 +55,9 @@ class IPv4:
         return self.octets == other.octets
 
 
-a, b = IPv4("10.47.1.5"), IPv4("10.47.1.5")
+a, b = IPv4("10.20.1.5"), IPv4("10.20.1.5")
 demo("a == b, a is b")         # value equality now works ...
-demo("a == '10.47.1.5'")       # NotImplemented both ways -> identity fallback -> False
+demo("a == '10.20.1.5'")       # NotImplemented both ways -> identity fallback -> False
 demo("{a, b}")                 # ... but defining __eq__ silently set __hash__ = None!
 note("Rule: objects that compare equal MUST hash equal. Python protects you by",
      "making the class unhashable; add a __hash__ built from the same fields.")

@@ -16,17 +16,17 @@ section("1. Creating lists")
 
 demo("[1, 2, 3]")
 demo("[]")
-demo("list('nas')")                  # any iterable -> list of its items
+demo("list('storage-01')")                  # any iterable -> list of its items
 demo("list(range(4))")
 demo("[0] * 4")                      # repetition (careful with nested lists — see 6)
-demo("['nas', 3.2, True, None]")     # mixed types are allowed, usually unwise
+demo("['storage-01', 3.2, True, None]")     # mixed types are allowed, usually unwise
 
 # ===========================================================================
 # 2. Indexing and slicing
 # ===========================================================================
 section("2. Indexing and slicing")
 
-hosts = ["nas", "raspi", "hp2", "jetson", "tcon"]
+hosts = ["storage-01", "gateway-01", "build-01", "app-01", "kiosk"]
 demo("hosts[0]")
 demo("hosts[-1]")                    # negative: count from the end
 demo("hosts[1:3]")                   # slice: start included, stop EXCLUDED
@@ -44,18 +44,18 @@ note("Lesson 06 is a whole deep dive on slicing.")
 section("3. Mutating")
 
 # Lists are mutable: these methods change the list IN PLACE and return None.
-hosts.append("pve")
+hosts.append("hv-01")
 demo("hosts")
 hosts.extend(["kvm", "sw1"])         # add each item of an iterable
 demo("hosts[-3:]")
 hosts.append(["x", "y"])             # append adds ONE item — the whole list
 demo("hosts[-1]")
 hosts.pop()                          # pop() removes and RETURNS the last item
-hosts.insert(1, "nas-backup")        # insert(index, item)
+hosts.insert(1, "storage-backup")        # insert(index, item)
 demo("hosts[:3]")
 demo("hosts.pop(1)")                 # pop(index)
-demo("hosts.remove('hp2')")          # remove(value): first occurrence, returns None
-demo("hosts.remove('hp2')")          # gone now -> ValueError
+demo("hosts.remove('build-01')")          # remove(value): first occurrence, returns None
+demo("hosts.remove('build-01')")          # gone now -> ValueError
 del hosts[0]                         # del by index (or slice)
 demo("hosts")
 demo("hosts.append('x')")            # the classic: mutators return None!
@@ -79,7 +79,7 @@ demo("sorted(loads)")                # returns a NEW list
 demo("loads")                        # original untouched
 demo("loads.sort()")                 # in place, returns None (the trap again)
 demo("loads")
-names = ["jetson", "NAS", "hp2", "raspi"]
+names = ["app-01", "STORAGE-01", "build-01", "gateway-01"]
 demo("sorted(names)")                # uppercase sorts before lowercase (ASCII)
 demo("sorted(names, key=str.lower)") # key= transforms each item for comparison
 demo("sorted(names, key=len, reverse=True)")
@@ -91,15 +91,15 @@ note("Both sorts are *stable*: equal keys keep their original order.")
 # ===========================================================================
 section("5. Copies vs aliases")
 
-original = ["nas", "raspi"]
+original = ["storage-01", "gateway-01"]
 alias = original                     # SAME object
 copy1 = original.copy()              # new list (also: list(original), original[:])
-original.append("hp2")
+original.append("build-01")
 demo("alias")                        # sees the change
 demo("copy1")                        # doesn't
 
 # But .copy() is SHALLOW: the inner objects are shared, not duplicated.
-config = [["nas", 22], ["raspi", 22]]
+config = [["storage-01", 22], ["gateway-01", 22]]
 shallow = config.copy()
 shallow[0][1] = 2222                 # mutates the inner list both share
 demo("config[0]")

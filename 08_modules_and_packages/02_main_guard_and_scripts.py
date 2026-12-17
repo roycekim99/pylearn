@@ -61,11 +61,11 @@ importlib.invalidate_caches()
 
 print("-- importing greeter:")
 import greeter                      # body prints its __name__, main block skipped
-demo("greeter.greet('nas')")
+demo("greeter.greet('storage-01')")
 
-print("-- running greeter as a script (python greeter.py raspi):")
+print("-- running greeter as a script (python greeter.py gateway-01):")
 # subprocess.run launches a brand-new interpreter, exactly like your shell would.
-run(PY, str(greeter_py), "raspi")
+run(PY, str(greeter_py), "gateway-01")
 
 # ===========================================================================
 # 2. python -m module  vs  python path/to/file.py
@@ -78,7 +78,7 @@ section("2. python -m module  vs  python path/to/file.py")
 #   * it works for modules inside packages: python -m pkg.tool
 #   * relative imports inside the module work (they don't for a bare file)
 print("-- python -m greeter  (cwd = temp dir):")
-run(PY, "-m", "greeter", "jetson", cwd=tmp)
+run(PY, "-m", "greeter", "app-01", cwd=tmp)
 
 # Lots of the stdlib is runnable this way. json.tool pretty-prints JSON:
 out = run(PY, "-m", "json.tool", input='{"up": true, "load": 0.4}',
@@ -123,11 +123,11 @@ tool.write_text(
     "if __name__ == '__main__':\n"
     "    sys.exit(main())\n"
 )
-demo("run(PY, str(tool), 'nas').returncode")
+demo("run(PY, str(tool), 'storage-01').returncode")
 demo("run(PY, str(tool), stderr=subprocess.DEVNULL).returncode")
 importlib.invalidate_caches()
 import tool                         # import: nothing runs, but main() is callable
-demo("tool.main(['hp2'])")
+demo("tool.main(['build-01'])")
 note("sys.exit(int) sets the process exit status your shell sees in $?.",
      "sys.exit('message') prints the message to stderr and exits with 1.")
 

@@ -17,8 +17,8 @@ section("1. Storing a graph")
 
 # Your cables are a list of pairs. To ask "what is plugged into the switch?"
 # you want a dict from each machine to its neighbours (an adjacency list).
-cables = [("router", "switch"), ("switch", "jetson"), ("switch", "nas"),
-          ("nas", "router")]
+cables = [("router", "switch"), ("switch", "app-01"), ("switch", "storage-01"),
+          ("storage-01", "router")]
 
 net: dict[str, list[str]] = defaultdict(list)
 for a, b in cables:
@@ -33,7 +33,7 @@ demo("net['router']")
 # ===========================================================================
 section("2. Walking without going in circles")
 
-# router -> switch -> nas -> router is a loop. A `seen` set makes sure each
+# router -> switch -> storage-01 -> router is a loop. A `seen` set makes sure each
 # machine is pushed onto the stack only once.
 seen = {"router"}
 stack = ["router"]
@@ -54,8 +54,8 @@ section("3. Fewest steps: breadth-first search")
 
 # Take from the front of a queue and you visit everything 1 step away, then
 # everything 2 steps away, and so on. A dict of distances doubles as `seen`.
-hops = {"jetson": 0}
-queue = deque(["jetson"])
+hops = {"app-01": 0}
+queue = deque(["app-01"])
 while queue:
     here = queue.popleft()
     for other in net[here]:

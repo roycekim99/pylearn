@@ -50,11 +50,11 @@ demo("a == c, a is c")      # == compares VALUE, `is` compares IDENTITY
 # ===========================================================================
 section("3. Immutable objects can't be changed, only replaced")
 
-s = "jetson"
+s = "app-01"
 demo("s.upper()")           # returns a NEW string
 demo("s")                   # original untouched
 demo("s[0]")
-demo("s[0] = 'J'")          # strings are immutable -> TypeError (caught by demo)
+demo("s[0] = 'A'")          # strings are immutable -> TypeError (caught by demo)
 note("int, float, str, tuple, bool, None, frozenset are immutable.",
      "list, dict, set, and most user classes are mutable.")
 
@@ -62,7 +62,7 @@ note("int, float, str, tuple, bool, None, frozenset are immutable.",
 # algebra, but no add()/remove(). Being immutable makes it *hashable*, so it
 # can be a dict key or an element of another set, which a plain set cannot.
 # Typical uses: a fixed allow-list, or "set of sets". Chapter 03 has more.
-admins = frozenset({"royce", "root"})
+admins = frozenset({"admin", "root"})
 demo("'root' in admins")
 demo("{admins: 'can sudo'}")                 # a set as a dict KEY: only works frozen
 demo("{ {'a'}: 1 }")                         # a normal set can't: TypeError (unhashable)

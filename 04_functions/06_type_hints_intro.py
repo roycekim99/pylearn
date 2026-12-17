@@ -23,7 +23,7 @@ section("1. Annotations are metadata, not enforcement")
 def ping(host: str, count: int = 3) -> str:
     return f"ping -c {count} {host}"
 
-demo("ping('nas')")
+demo("ping('storage-01')")
 demo("ping(12345, count='many')")    # wrong types, no error — hints don't check
 demo("ping.__annotations__")         # where the hints live (a plain dict)
 note("Nothing checks hints at runtime unless YOU do. Tools like mypy and",
@@ -40,16 +40,16 @@ def mean(values: list[float]) -> float:
     return sum(values) / len(values)
 
 def ip_table(hosts: list[str]) -> dict[str, str]:
-    return {h: f"10.47.1.{i}" for i, h in enumerate(hosts, start=10)}
+    return {h: f"10.20.1.{i}" for i, h in enumerate(hosts, start=10)}
 
 def endpoint() -> tuple[str, int]:            # fixed-shape tuple
-    return "nas", 22
+    return "storage-01", 22
 
 def all_ports() -> tuple[int, ...]:           # variable-length tuple
     return (22, 80, 443)
 
 demo("mean([1, 2, 3])")
-demo("ip_table(['nas', 'hp2'])")
+demo("ip_table(['storage-01', 'build-01'])")
 demo("endpoint.__annotations__")
 demo("all_ports.__annotations__['return']")
 
@@ -71,8 +71,8 @@ section("3. Optional values: X | None")
 def find_ip(hosts: dict[str, str], name: str) -> str | None:
     return hosts.get(name)
 
-demo("find_ip({'nas': '10.47.1.5'}, 'nas')")
-demo("find_ip({'nas': '10.47.1.5'}, 'pve')")
+demo("find_ip({'storage-01': '10.20.1.5'}, 'storage-01')")
+demo("find_ip({'storage-01': '10.20.1.5'}, 'hv-01')")
 demo("find_ip.__annotations__['return']")
 demo("int | None")                   # the union is itself an object (types.UnionType)
 demo("isinstance(None, int | None)") # and isinstance understands it
@@ -121,7 +121,7 @@ section("6. Aliases, and what is coming")
 # 3.12+: the `type` statement names a complex hint.
 type HostMap = dict[str, list[int]]          # Python 3.12+ syntax
 # Pre-3.12 you'd write:  HostMap = dict[str, list[int]]
-open_ports: HostMap = {"nas": [22, 443]}
+open_ports: HostMap = {"storage-01": [22, 443]}
 demo("open_ports")
 demo("HostMap")                      # a TypeAliasType object, lazily evaluated
 demo("HostMap.__value__")
@@ -154,7 +154,7 @@ def ex_first_or_none(items):
     """
     Return the first item of a list of strings, or None when empty.
     Hint the parameter as list[str] and the return as str | None.
-    ex_first_or_none(['nas', 'hp2']) -> 'nas'; ex_first_or_none([]) -> None.
+    ex_first_or_none(['storage-01', 'build-01']) -> 'storage-01'; ex_first_or_none([]) -> None.
     """
     todo()
 
@@ -184,7 +184,7 @@ def ex_parse_port(text):
 check("annotated_add value", ex_annotated_add, 5, 2, 3)
 check("annotated_add hints", lambda: (ex_annotated_add(1, 1), ex_annotated_add.__annotations__)[1],
       {"a": int, "b": int, "return": int})
-check("first_or_none", ex_first_or_none, "nas", ["nas", "hp2"])
+check("first_or_none", ex_first_or_none, "storage-01", ["storage-01", "build-01"])
 check("first_or_none empty", ex_first_or_none, None, [])
 check("first_or_none hints", lambda: (ex_first_or_none([]), ex_first_or_none.__annotations__)[1],
       {"items": list[str], "return": str | None})

@@ -74,7 +74,7 @@ note("If you need a catch-all use `except Exception:` — it excludes",
 section("3. The exception object: as e, args, str(e)")
 
 try:
-    {"nas": 1}["jetson"]
+    {"storage-01": 1}["app-01"]
 except KeyError as e:
     demo("e")
     demo("e.args")                       # the constructor arguments, as a tuple

@@ -17,11 +17,11 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. Creating and reading")
 
-ips = {"nas": "10.47.1.5", "raspi": "10.47.1.3"}
-demo("ips['nas']")
-demo("ips['hp2']")                   # missing key -> KeyError
-demo("'hp2' in ips")                 # membership tests KEYS (fast)
-demo("dict(nas='10.47.1.5')")        # keyword form (keys must be identifiers)
+ips = {"storage-01": "10.20.1.5", "gateway-01": "10.20.1.3"}
+demo("ips['storage-01']")
+demo("ips['build-01']")                   # missing key -> KeyError
+demo("'build-01' in ips")                 # membership tests KEYS (fast)
+demo("dict(storage_01='10.20.1.5')")        # keyword form (keys must be identifiers)
 demo("dict([('a', 1), ('b', 2)])")   # from pairs
 demo("dict(zip(['a', 'b'], [1, 2]))")
 demo("{}")                           # empty DICT (not an empty set!)
@@ -32,16 +32,16 @@ demo("len(ips)")
 # ===========================================================================
 section("2. get and setdefault: missing keys without crashes")
 
-demo("ips.get('hp2')")               # None instead of KeyError
-demo("ips.get('hp2', 'unknown')")    # or your own default
+demo("ips.get('build-01')")               # None instead of KeyError
+demo("ips.get('build-01', 'unknown')")    # or your own default
 demo("ips")                          # get() never modifies the dict
 
 # setdefault(key, default) RETURNS the value, inserting default first if
 # the key was missing. It's the basis of the grouping pattern below.
 groups = {}
-groups.setdefault("lan", []).append("nas")
-groups.setdefault("lan", []).append("raspi")
-groups.setdefault("wifi", []).append("tcon")
+groups.setdefault("lan", []).append("storage-01")
+groups.setdefault("lan", []).append("gateway-01")
+groups.setdefault("wifi", []).append("kiosk")
 demo("groups")
 
 # ===========================================================================
@@ -49,14 +49,14 @@ demo("groups")
 # ===========================================================================
 section("3. Adding, changing, removing")
 
-ips["hp2"] = "10.47.1.30"            # insert
-ips["nas"] = "10.47.1.50"            # overwrite
+ips["build-01"] = "10.20.1.30"            # insert
+ips["storage-01"] = "10.20.1.50"            # overwrite
 demo("ips")
-demo("ips.pop('hp2')")               # remove and return
-demo("ips.pop('hp2', None)")         # safe pop with default
-demo("ips.pop('hp2')")               # no default -> KeyError
-del ips["raspi"]
-ips.update({"jetson": "10.47.1.31", "nas": "10.47.1.5"})   # merge in place
+demo("ips.pop('build-01')")               # remove and return
+demo("ips.pop('build-01', None)")         # safe pop with default
+demo("ips.pop('build-01')")               # no default -> KeyError
+del ips["gateway-01"]
+ips.update({"app-01": "10.20.1.31", "storage-01": "10.20.1.5"})   # merge in place
 demo("ips")
 demo("ips.popitem()")                # removes the LAST inserted pair
 demo("ips")
@@ -66,7 +66,7 @@ demo("ips")
 # ===========================================================================
 section("4. Iteration, order and views")
 
-loads = {"nas": 0.4, "raspi": 1.7, "jetson": 3.2}
+loads = {"storage-01": 0.4, "gateway-01": 1.7, "app-01": 3.2}
 for name in loads:                   # iterating a dict yields KEYS
     print(f"  key: {name}")
 for name, load in loads.items():     # (key, value) tuples, unpacked
@@ -78,9 +78,9 @@ note("Since 3.7 dicts keep INSERTION order. Not sorted order — insertion.")
 
 # .keys()/.values()/.items() are live VIEWS, not copies:
 keys = loads.keys()
-loads["hp2"] = 0.1
-demo("keys")                         # already contains 'hp2'
-demo("loads.keys() & {'nas', 'pve'}")   # key views support set operations
+loads["build-01"] = 0.1
+demo("keys")                         # already contains 'build-01'
+demo("loads.keys() & {'storage-01', 'hv-01'}")   # key views support set operations
 
 # Changing the SIZE of a dict while iterating it is an error:
 def delete_while_iterating(d):
@@ -95,7 +95,7 @@ demo("{k: v for k, v in loads.items() if v <= 1}")   # build a new one instead
 # ===========================================================================
 section("5. Merging")
 
-defaults = {"port": 22, "user": "royce", "timeout": 5}
+defaults = {"port": 22, "user": "admin", "timeout": 5}
 override = {"port": 2222, "timeout": 30}
 demo("defaults | override")          # 3.9+: new dict, RIGHT side wins
 demo("override | defaults")          # order matters
@@ -110,7 +110,7 @@ demo("defaults")                     # untouched by | (but update() would change
 # ===========================================================================
 section("6. Nested dicts")
 
-config = {"net": {"dns": ["1.1.1.1", "8.8.8.8"], "mtu": 1500}, "name": "nas"}
+config = {"net": {"dns": ["1.1.1.1", "8.8.8.8"], "mtu": 1500}, "name": "storage-01"}
 demo("config['net']['dns'][0]")
 demo("config['net'].get('gateway', 'n/a')")
 demo("config.get('wifi', {}).get('ssid')")   # chained get survives missing levels
@@ -121,7 +121,7 @@ demo("config['wifi']['ssid']")               # chained [] does not
 # ===========================================================================
 section("7. Counting, and the fromkeys sharing trap")
 
-words = "nas raspi nas hp2 nas raspi".split()
+words = "storage-01 gateway-01 storage-01 build-01 storage-01 gateway-01".split()
 counts = {}
 for w in words:
     counts[w] = counts.get(w, 0) + 1 # the manual counting idiom
@@ -132,11 +132,11 @@ demo("Counter(words).most_common(1)")
 # dict.fromkeys(keys, value) gives every key the SAME value object.
 # Fine for immutables, a trap for lists:
 buckets = dict.fromkeys(["lan", "wifi"], [])
-buckets["lan"].append("nas")
+buckets["lan"].append("storage-01")
 demo("buckets")                      # wifi got it too — one shared list
 demo("buckets['lan'] is buckets['wifi']")
 buckets = {k: [] for k in ["lan", "wifi"]}   # a fresh list per key
-buckets["lan"].append("nas")
+buckets["lan"].append("storage-01")
 demo("buckets")
 
 # Keys must be hashable: strings, numbers, tuples yes; lists, dicts no.
@@ -160,8 +160,8 @@ def ex_invert(d: dict) -> dict:
 def ex_word_count(text: str) -> dict:
     """
     Count words (split on whitespace, case-insensitive) with the get()
-    counting idiom — don't import Counter here. ex_word_count('Nas nas hp2')
-    -> {'nas': 2, 'hp2': 1}. Empty string -> {}.
+    counting idiom — don't import Counter here. ex_word_count('Storage-01 storage-01 build-01')
+    -> {'storage-01': 2, 'build-01': 1}. Empty string -> {}.
     """
     todo()
 
@@ -169,8 +169,8 @@ def ex_word_count(text: str) -> dict:
 def ex_group_by_first_letter(words: list) -> dict:
     """
     Group words by their first letter, keeping input order inside each
-    group. ex_group_by_first_letter(['nas', 'hp2', 'nvr']) ->
-    {'n': ['nas', 'nvr'], 'h': ['hp2']}. Use setdefault — and NOT
+    group. ex_group_by_first_letter(['storage-01', 'build-01', 'switch']) ->
+    {'s': ['storage-01', 'switch'], 'b': ['build-01']}. Use setdefault — and NOT
     dict.fromkeys(..., []).
     """
     todo()
@@ -191,10 +191,10 @@ def ex_deep_get(d: dict, path: list, default=None):
 
 check("invert", ex_invert, {1: "a", 2: "b"}, {"a": 1, "b": 2})
 check("invert empty", ex_invert, {}, {})
-check("word_count", ex_word_count, {"nas": 2, "hp2": 1}, "Nas nas hp2")
+check("word_count", ex_word_count, {"storage-01": 2, "build-01": 1}, "Storage-01 storage-01 build-01")
 check("word_count empty", ex_word_count, {}, "")
 check("group_by_first_letter", ex_group_by_first_letter,
-      {"n": ["nas", "nvr"], "h": ["hp2"]}, ["nas", "hp2", "nvr"])
+      {"s": ["storage-01", "switch"], "b": ["build-01"]}, ["storage-01", "build-01", "switch"])
 check("group_by_first_letter independent lists",
       lambda: ex_group_by_first_letter(["a1", "b1"])["a"] is not ex_group_by_first_letter(["a1", "b1"])["b"],
       True)

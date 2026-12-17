@@ -63,12 +63,12 @@ fib.cache_clear()                     # forget everything
 # @cache (3.9+) is lru_cache(maxsize=None): unbounded, slightly faster.
 @cache
 def slow_lookup(host):
-    return f"{host} -> 10.47.1.x"
+    return f"{host} -> 10.20.1.x"
 
-demo("slow_lookup('nas')")
+demo("slow_lookup('storage-01')")
 
 # Arguments become dict keys, so they must be hashable:
-demo("slow_lookup(['nas', 'raspi'])")
+demo("slow_lookup(['storage-01', 'gateway-01'])")
 note("Only cache PURE functions (same args -> same result). Caching a sensor",
      "read would freeze it forever. maxsize evicts Least Recently Used entries.")
 
@@ -118,8 +118,8 @@ def _(obj: str):
     return f"str {obj!r} ({len(obj)} chars)"
 
 demo("describe(255)")
-demo("describe(['nas', 'raspi'])")
-demo("describe('jetson')")
+demo("describe(['storage-01', 'gateway-01'])")
+demo("describe('app-01')")
 demo("describe(3.5)")                 # no float handler -> falls back to the base
 demo("describe(True)")                # bool subclasses int -> int handler
 demo("sorted(t.__name__ for t in describe.registry)")
@@ -172,7 +172,7 @@ def ex_make_greeter(greeting: str):
     """
     Use functools.partial to build a one-argument function from `template`
     (defined below) with `greeting` pre-filled, and return that partial.
-    ex_make_greeter("Hi")("Royce") -> "Hi, Royce!"
+    ex_make_greeter("Hi")("Admin") -> "Hi, Admin!"
     The check verifies the result really IS a functools.partial object.
     """
     todo()
@@ -216,7 +216,7 @@ def ex_sort_versions(versions: list[str]) -> list[str]:
 check("make_greeter is a partial",
       lambda: isinstance(ex_make_greeter("Hi"), functools.partial), True)
 check("make_greeter result",
-      lambda: ex_make_greeter("Hi")("Royce"), "Hi, Royce!")
+      lambda: ex_make_greeter("Hi")("Admin"), "Hi, Admin!")
 
 
 def _cached_ok():

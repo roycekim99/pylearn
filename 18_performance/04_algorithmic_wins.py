@@ -28,13 +28,13 @@ def lookup_owner(host):
     global calls
     calls += 1
     time.sleep(0.001)                  # pretend this is a DNS / DB round trip
-    return {"nas": "royce", "raspi": "royce"}.get(host, "unknown")
+    return {"storage-01": "admin", "gateway-01": "admin"}.get(host, "unknown")
 
 @lru_cache(maxsize=128)
 def lookup_owner_cached(host):
     return lookup_owner(host)
 
-hosts = ["nas", "raspi", "nas", "nas", "raspi", "hp2"] * 20
+hosts = ["storage-01", "gateway-01", "storage-01", "storage-01", "gateway-01", "build-01"] * 20
 t0 = time.perf_counter(); [lookup_owner(h) for h in hosts]; t_plain = time.perf_counter() - t0
 calls = 0
 t0 = time.perf_counter(); [lookup_owner_cached(h) for h in hosts]; t_cached = time.perf_counter() - t0

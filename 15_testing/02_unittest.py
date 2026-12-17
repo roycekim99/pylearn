@@ -51,8 +51,8 @@ section("1. TestCase and the assert methods")
 class TestStack(unittest.TestCase):
     def test_push_then_pop_returns_last_item(self):
         s = Stack()
-        s.push("nas"); s.push("raspi")
-        self.assertEqual(s.pop(), "raspi")
+        s.push("storage-01"); s.push("gateway-01")
+        self.assertEqual(s.pop(), "gateway-01")
 
     def test_len_counts_items(self):
         s = Stack()
@@ -61,13 +61,13 @@ class TestStack(unittest.TestCase):
         self.assertTrue(s)              # truthy because __len__ > 0
 
     def test_many_assert_flavours(self):
-        self.assertIn("a", "nas")
+        self.assertIn("a", "storage-01")
         self.assertIsNone(None)
         self.assertIs(True, True)
         self.assertAlmostEqual(0.1 + 0.2, 0.3)          # 7 decimal places by default
         self.assertCountEqual([1, 2, 2], [2, 1, 2])     # same items, any order
         self.assertGreater(10, 2)
-        self.assertRegex("jetson-orin", r"^jetson")
+        self.assertRegex("app-01", r"^app-01")
         self.assertDictEqual({"a": 1}, {"a": 1})
 
 result = run(TestStack)
@@ -91,7 +91,7 @@ class TestWithTempDir(unittest.TestCase):
 
     def setUp(self):                    # before EACH test: a clean file
         self.path = Path(self.tmp.name) / "hosts.txt"
-        self.path.write_text("nas\nraspi\n", encoding="utf-8")
+        self.path.write_text("storage-01\ngateway-01\n", encoding="utf-8")
 
     def tearDown(self):                 # after EACH test, even if it failed
         self.path.unlink(missing_ok=True)
@@ -101,7 +101,7 @@ class TestWithTempDir(unittest.TestCase):
 
     def test_append_does_not_see_other_test(self):
         with self.path.open("a") as f:
-            f.write("jetson\n")
+            f.write("app-01\n")
         self.assertEqual(len(self.path.read_text().splitlines()), 3)
 
 run(TestWithTempDir)
@@ -163,7 +163,7 @@ class TestErrors(unittest.TestCase):
 
     def test_assertRaisesRegex(self):
         with self.assertRaisesRegex(ValueError, r"invalid literal"):
-            int("nas")
+            int("storage-01")
 
     def test_broken_stack_is_caught(self):             # the bug from the top of the file
         s = BrokenStack()

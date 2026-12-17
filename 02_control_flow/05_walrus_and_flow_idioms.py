@@ -21,7 +21,7 @@ section("1. The walrus: assign AND use in one expression")
 
 # `name := value` assigns like `=` but is an EXPRESSION, so it can live
 # inside a condition. Classic use: test a result you also need afterwards.
-log_line = "2026-12-02 10:37 nas  disk 91%"
+log_line = "2026-12-02 10:37 storage-01  disk 91%"
 
 # Without walrus: two statements, the match is computed then tested.
 m = re.search(r"(\d+)%", log_line)
@@ -33,7 +33,7 @@ if (m := re.search(r"(\d+)%", log_line)):
     print(f"  usage {m.group(1)}% (walrus)")
 
 # Also handy when a length/count is used both for the test and the message:
-hosts = ["nas", "raspi", "jetson", "hp2", "tcon"]
+hosts = ["storage-01", "gateway-01", "app-01", "build-01", "kiosk"]
 if (n := len(hosts)) > 3:
     print(f"  {n} hosts is a lot for one person")
 
@@ -51,7 +51,7 @@ section("2. Walrus in while: the read-until-empty loop")
 #     while chunk:
 #         ...
 #         chunk = stream.read(4)   # duplicated line = classic bug source
-stream = io.StringIO("nas,raspi,jetson")      # an in-memory file
+stream = io.StringIO("storage-01,gateway-01,app-01")      # an in-memory file
 while chunk := stream.read(4):
     print(f"  chunk {chunk!r}")
 
@@ -68,7 +68,7 @@ demo("total")
 section("3. Walrus in comprehensions: compute once, use twice")
 
 def disk_usage(host):              # pretend this is slow (ssh + df)
-    return {"nas": 91, "raspi": 40, "jetson": 78}.get(host, 0)
+    return {"storage-01": 91, "gateway-01": 40, "app-01": 78}.get(host, 0)
 
 # Without walrus the expensive call runs twice per item:
 demo("{h: disk_usage(h) for h in hosts if disk_usage(h) > 50}")
@@ -91,7 +91,7 @@ def pick_backup_target(hosts, free_gb):
             return h               # found one — leave immediately
     return None                    # the happy path falls through to the default
 
-demo("pick_backup_target(['raspi', 'nas'], {'raspi': 20, 'nas': 800})")
+demo("pick_backup_target(['gateway-01', 'storage-01'], {'gateway-01': 20, 'storage-01': 800})")
 demo("pick_backup_target([], {})")
 
 # ===========================================================================
@@ -169,7 +169,7 @@ def ex_first_long_word(words: list, n: int) -> str | None:
     """
     Return the first word longer than n characters, or None. No flag
     variable — use next() with a default, or for/else.
-    ex_first_long_word(['nas', 'jetson', 'raspi'], 4) -> 'jetson'.
+    ex_first_long_word(['app-01', 'storage-01', 'gateway-01'], 6) -> 'storage-01'.
     """
     todo()
 
@@ -187,7 +187,7 @@ def ex_lengths_over(words: list, n: int) -> dict:
     """
     Dict of word -> len(word) for words whose length is > n, computed in
     ONE dict comprehension that calls len() only once per word (walrus).
-    ex_lengths_over(['nas', 'jetson'], 3) -> {'jetson': 6}.
+    ex_lengths_over(['app-01', 'storage-01'], 6) -> {'storage-01': 10}.
     """
     todo()
 
@@ -204,12 +204,12 @@ def ex_port_report(ports: list) -> str:
 # check(name, fn, expected, *args) calls fn(*args) and compares the result with
 # expected (a value, or a predicate function). summary() prints the score.
 
-check("first_long_word", ex_first_long_word, "jetson", ["nas", "jetson", "raspi"], 4)
+check("first_long_word", ex_first_long_word, "storage-01", ["app-01", "storage-01", "gateway-01"], 6)
 check("first_long_word none", ex_first_long_word, None, ["a", "bb"], 5)
 check("squares_below 10", ex_squares_below, [0, 1, 4, 9], 10)
 check("squares_below 0", ex_squares_below, [], 0)
 check("squares_below 1", ex_squares_below, [0], 1)
-check("lengths_over", ex_lengths_over, {"jetson": 6}, ["nas", "jetson"], 3)
+check("lengths_over", ex_lengths_over, {"storage-01": 10}, ["app-01", "storage-01"], 6)
 check("lengths_over empty", ex_lengths_over, {}, [], 0)
 check("port_report mixed", ex_port_report, "mixed", [22, 80, 8080])
 check("port_report privileged", ex_port_report, "all privileged", [22, 80])

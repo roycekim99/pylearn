@@ -18,7 +18,7 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. Cleaning: strip, lstrip, rstrip, removeprefix/removesuffix")
 
-raw = "   nas.local  \n"
+raw = "   storage-01.local  \n"
 demo("raw.strip()")                 # both ends, whitespace by default
 demo("raw.lstrip()")                # left only
 demo("raw.rstrip()")                # right only — the usual choice for lines
@@ -36,7 +36,7 @@ demo("'backup.tar.gz'.removesuffix('.gz')")
 # ===========================================================================
 section("2. Cutting and gluing: split, join, splitlines")
 
-line = "jetson  10.47.1.31   online"
+line = "app-01  10.20.1.31   online"
 demo("line.split()")                # no argument: any run of whitespace, no empties
 demo("line.split(' ')")             # explicit separator: EVERY space counts -> empties
 demo("'a,b,,c'.split(',')")         # empty fields are preserved with a separator
@@ -44,7 +44,7 @@ demo("'k=v=w'.split('=', 1)")       # maxsplit: stop after one cut
 demo("'k=v=w'.rsplit('=', 1)")      # same, from the right
 
 # join is a method of the SEPARATOR, and every element must be a str.
-hosts = ["nas", "raspi", "jetson"]
+hosts = ["storage-01", "gateway-01", "app-01"]
 demo("', '.join(hosts)")
 demo("'-'.join('abc')")             # any iterable of strings works
 demo("', '.join([1, 2, 3])")        # TypeError: ints are not strings
@@ -83,7 +83,7 @@ demo("name.endswith(('.gz', '.zst', '.xz'))")   # a TUPLE of options is allowed
 demo("'42'.isdigit()")
 demo("'-42'.isdigit()")             # the sign is not a digit -> False
 demo("'²'.isdigit(), '²'.isdecimal()")   # superscript 2 is a digit but not decimal
-demo("'nas01'.isalnum(), 'nas-01'.isalnum()")
+demo("'storage01'.isalnum(), 'storage-01'.isalnum()")
 demo("'   '.isspace(), ''.isspace()")    # empty string -> False for every is*()
 
 # ===========================================================================
@@ -104,7 +104,7 @@ demo("'archive.tar.gz'.rpartition('.')")    # from the right: last suffix
 # ===========================================================================
 section("6. Case: upper, lower, casefold, title, capitalize")
 
-demo("'NAS'.lower() == 'nas'")
+demo("'STORAGE-01'.lower() == 'storage-01'")
 demo("'straße'.lower() == 'STRASSE'.lower()")      # False: ß stays ß
 demo("'straße'.casefold() == 'STRASSE'.casefold()")  # True: casefold is for comparing
 note("Use casefold() for case-insensitive comparison, lower() for display.")
@@ -120,8 +120,8 @@ section("7. Padding: zfill, center, ljust, rjust")
 
 demo("'7'.zfill(3)")
 demo("'-7'.zfill(4)")               # zfill is sign-aware
-demo("'nas'.ljust(8) + '|'")
-demo("'nas'.rjust(8, '.') + '|'")
+demo("'storage-01'.ljust(14) + '|'")
+demo("'storage-01'.rjust(14, '.') + '|'")
 demo("' cpu '.center(20, '=')")
 note("Chapter 05/02 shows f-string alignment, which usually reads better.")
 
@@ -131,21 +131,21 @@ note("Chapter 05/02 shows f-string alignment, which usually reads better.")
 section("8. Chaining, and the immutability reminder")
 
 # Every method returns a NEW string, so you can chain them left to right.
-ugly = "  Jetson-Orin.LOCAL. "
+ugly = "  App-01.LOCAL. "
 demo("ugly.strip().rstrip('.').casefold().replace('-', '_')")
 
-s = "nas"
+s = "storage-01"
 s.upper()                           # result thrown away — s is unchanged!
 demo("s")
 s = s.upper()                       # rebind the name to the new string
 demo("s")
 
 # A str is not a list of characters. Convert when you need to mutate.
-chars = list("jetson")
-chars[0] = "J"
+chars = list("app-01")
+chars[0] = "A"
 demo("chars")
 demo("''.join(chars)")
-demo("'jetson'[::-1]")              # slicing reverses without a list detour
+demo("'app-01'[::-1]")              # slicing reverses without a list detour
 note("Building a long string with += in a loop is O(n^2)-ish in spirit;",
      "collect pieces in a list and ''.join(pieces) once at the end.")
 
@@ -162,7 +162,7 @@ def ex_clean_hostname(raw: str) -> str:
     """
     Normalise a hostname: strip surrounding whitespace, drop ONE trailing
     dot if present, and lowercase it (casefold).
-    ex_clean_hostname(' NAS.Local. ') -> 'nas.local'
+    ex_clean_hostname(' STORAGE-01.Local. ') -> 'storage-01.local'
     """
     todo()
 
@@ -209,8 +209,8 @@ def ex_split_suffix(filename: str) -> tuple:
 # check(name, fn, expected, *args) calls fn(*args) and compares the result with
 # expected (a value, or a predicate function). summary() prints the score.
 
-check("clean_hostname", ex_clean_hostname, "nas.local", " NAS.Local. ")
-check("clean_hostname: already clean", ex_clean_hostname, "raspi", "raspi")
+check("clean_hostname", ex_clean_hostname, "storage-01.local", " STORAGE-01.Local. ")
+check("clean_hostname: already clean", ex_clean_hostname, "gateway-01", "gateway-01")
 
 check("split_kv", ex_split_kv, ("url", "http://x/?a=b"), "url = http://x/?a=b")
 check("split_kv: no equals", ex_split_kv, ("comment", None), "  comment ")

@@ -22,16 +22,16 @@ for track in playlist:
     print(f"  now playing: {track}")
 
 # Strings iterate character by character:
-for ch in "nas":
+for ch in "storage-01":
     print(f"  [{ch}]", end="")
 print()
 
 # Iterating a dict gives its KEYS. Ask for .items() to get key AND value.
-loads = {"nas": 0.4, "raspi": 1.7, "jetson": 3.2}
+loads = {"storage-01": 0.4, "gateway-01": 1.7, "app-01": 3.2}
 for name in loads:
     print(f"  key only: {name}")
 for name, load in loads.items():          # this is tuple *unpacking* per item
-    print(f"  {name:<8} load {load}")
+    print(f"  {name:<12} load {load}")
 demo("list(loads.values())")
 
 # ===========================================================================
@@ -63,11 +63,11 @@ for n, track in enumerate(playlist, start=1):
     print(f"  {n}. {track}")
 
 # zip walks several sequences in lockstep and STOPS at the shortest one.
-names = ["nas", "raspi", "jetson", "hp2"]
-ips = ["10.47.1.5", "10.47.1.3", "10.47.1.31"]
+names = ["storage-01", "gateway-01", "app-01", "build-01"]
+ips = ["10.20.1.5", "10.20.1.3", "10.20.1.31"]
 for name, ip in zip(names, ips):
     print(f"  {name} -> {ip}")
-demo("len(list(zip(names, ips)))")            # hp2 silently dropped!
+demo("len(list(zip(names, ips)))")            # build-01 silently dropped!
 demo("list(zip(names, ips, strict=True))")    # 3.10+: raise instead of drop
 demo("dict(zip(names, ips))")                 # the classic way to build a dict
 
@@ -97,7 +97,7 @@ for row in range(1, 4):
 
 # `break` only leaves the INNERMOST loop. To escape both, put the loops in a
 # function and `return`, or use a flag (lesson 05 shows nicer options).
-note("itertools.product(a, b) flattens two nested loops into one — chapter 14.")
+note("itertools.product(a, b) flattens two nested loops into one — chapter 10.")
 
 # ===========================================================================
 # 6. for ... else
@@ -166,8 +166,8 @@ def ex_pair_up(names: list, ips: list) -> list:
 def ex_first_missing(expected: list, present: list) -> str:
     """
     Return the first item of `expected` that is NOT in `present`, or the
-    string 'all present'. Use a for/else. ex_first_missing(['nas', 'hp2'],
-    ['nas']) -> 'hp2'.
+    string 'all present'. Use a for/else. ex_first_missing(['storage-01', 'build-01'],
+    ['storage-01']) -> 'build-01'.
     """
     todo()
 
@@ -189,9 +189,9 @@ check("total_load empty", ex_total_load, 0, {})
 check("index_of_max", ex_index_of_max, 1, [3, 9, 2, 9])
 check("index_of_max empty", ex_index_of_max, None, [])
 check("pair_up", ex_pair_up, ["a=1"], ["a", "b"], ["1"])
-check("pair_up equal", ex_pair_up, ["nas=5", "hp2=30"], ["nas", "hp2"], ["5", "30"])
-check("first_missing", ex_first_missing, "hp2", ["nas", "hp2"], ["nas"])
-check("first_missing all", ex_first_missing, "all present", ["nas"], ["nas", "hp2"])
+check("pair_up equal", ex_pair_up, ["storage-01=5", "build-01=30"], ["storage-01", "build-01"], ["5", "30"])
+check("first_missing", ex_first_missing, "build-01", ["storage-01", "build-01"], ["storage-01"])
+check("first_missing all", ex_first_missing, "all present", ["storage-01"], ["storage-01", "build-01"])
 check("transpose", ex_transpose, [[1, 4], [2, 5], [3, 6]], [[1, 2, 3], [4, 5, 6]])
 check("transpose empty", ex_transpose, [], [])
 

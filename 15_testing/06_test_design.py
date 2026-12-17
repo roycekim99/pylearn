@@ -32,7 +32,7 @@ note("For every input ask: empty? one item? many? the boundary value and one",
 def first_word(s: str) -> str:
     return s.split()[0]
 
-demo("first_word('nas raspi')")
+demo("first_word('storage-01 gateway-01')")
 demo("first_word('')")                  # IndexError: the empty case was never considered
 demo("first_word('   ')")               # same bug, less obvious input
 
@@ -78,13 +78,13 @@ section("3. Doubles for files: StringIO and tempfile")
 def count_nonblank(lines_source) -> int:
     return sum(1 for line in lines_source if line.strip())
 
-demo("count_nonblank(io.StringIO('nas\\n\\nraspi\\n   \\n'))")   # no disk touched
+demo("count_nonblank(io.StringIO('storage-01\\n\\ngateway-01\\n   \\n'))")   # no disk touched
 demo("count_nonblank(['a', '', 'b'])")                          # a list works too
 
 # When the code insists on a path, tempfile gives a real file that vanishes.
 with tempfile.TemporaryDirectory() as tmp:
     p = Path(tmp) / "hosts.txt"
-    p.write_text("nas\nraspi\n\njetson\n", encoding="utf-8")
+    p.write_text("storage-01\ngateway-01\n\napp-01\n", encoding="utf-8")
     with p.open(encoding="utf-8") as f:
         demo("count_nonblank(f)")
 demo("p.exists()")                      # gone with the directory
@@ -258,7 +258,7 @@ check("count_lines list with blanks", ex_count_lines, 1, ["", "  ", "\t", "x"])
 check("count_lines empty", ex_count_lines, 0, [])
 with tempfile.TemporaryDirectory() as _tmp:
     _p = Path(_tmp) / "f.txt"
-    _p.write_text("nas\n\nraspi\n", encoding="utf-8")
+    _p.write_text("storage-01\n\ngateway-01\n", encoding="utf-8")
     with _p.open(encoding="utf-8") as _f:
         check("count_lines real file", ex_count_lines, 2, _f)
 check("format_size bytes", lambda: [ex_format_size(n) for n in (0, 512)], ["0B", "512B"])

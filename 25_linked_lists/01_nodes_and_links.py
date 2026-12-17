@@ -25,8 +25,8 @@ class Node:
 
 # Build it from the back, because each node needs the one after it.
 third = Node("router")
-second = Node("nas", third)
-head = Node("jetson", second)        # the first node is usually called head
+second = Node("storage-01", third)
+head = Node("app-01", second)        # the first node is usually called head
 
 demo("head.val")
 demo("head.next.val")

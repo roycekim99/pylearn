@@ -38,7 +38,7 @@ readings = [21.5, 19.0, 23.8, 18.2]
 
 # sorted() takes a function through `key`. You already used this; now notice
 # that `key=len` passes the len FUNCTION OBJECT, not a call to it.
-demo("sorted(['jetson', 'nas', 'raspi'], key=len)")
+demo("sorted(['app-01', 'storage-01', 'gateway-01'], key=len)")
 
 # Your own function can accept a function too. This is a *higher-order
 # function*: a function that takes or returns functions.
@@ -78,9 +78,9 @@ def run_command(cmd, host):
     handler = COMMANDS.get(cmd, lambda h: f"unknown command {cmd!r}")
     return handler(host)
 
-demo("run_command('ping', 'nas')")
-demo("run_command('status', 'raspi')")
-demo("run_command('dance', 'nas')")
+demo("run_command('ping', 'storage-01')")
+demo("run_command('status', 'gateway-01')")
+demo("run_command('dance', 'storage-01')")
 demo("sorted(COMMANDS)")            # bonus: you get the list of commands for free
 note("Look up `match` (Chapter 02) for the third option; dispatch tables",
      "win when the set of handlers grows or is built at runtime.")
@@ -98,8 +98,8 @@ def make_suffixer(suffix):
     return add_suffix
 
 lan = make_suffixer(".lan")
-demo("lan('jetson')")
-demo("make_suffixer('.local')('nas')")   # build and call in one go
+demo("lan('app-01')")
+demo("make_suffixer('.local')('storage-01')")   # build and call in one go
 demo("lan.__name__")                     # it's the inner def's name
 
 # ===========================================================================

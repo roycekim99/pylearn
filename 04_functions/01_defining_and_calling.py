@@ -16,12 +16,12 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 section("1. def creates a function object")
 
 # `def` binds a name to a function object. Nothing inside runs until you
-# CALL it with parentheses. `host` is a PARAMETER; 'nas' is an ARGUMENT.
+# CALL it with parentheses. `host` is a PARAMETER; 'storage-01' is an ARGUMENT.
 def ping(host):
     return f"PING {host} ... ok"
 
 demo("ping")                         # the function object itself
-demo("ping('nas')")                  # calling it
+demo("ping('storage-01')")                  # calling it
 demo("type(ping)")
 demo("ping.__name__")
 
@@ -97,13 +97,13 @@ section("5. Positional and keyword arguments")
 def connect(host, port, user):
     return f"{user}@{host}:{port}"
 
-demo("connect('nas', 22, 'royce')")                 # positional: by order
-demo("connect(host='nas', user='royce', port=22)")  # keyword: by name, any order
-demo("connect('nas', user='royce', port=22)")       # mix: positional first
-demo("connect('nas', 22)")                          # missing -> TypeError
-demo("connect('nas', 22, 'royce', 'x')")            # too many -> TypeError
-demo("connect('nas', 22, usr='royce')")             # typo -> TypeError
-# connect(host='nas', 22, 'royce') is a SyntaxError: positional after keyword.
+demo("connect('storage-01', 22, 'admin')")                 # positional: by order
+demo("connect(host='storage-01', user='admin', port=22)")  # keyword: by name, any order
+demo("connect('storage-01', user='admin', port=22)")       # mix: positional first
+demo("connect('storage-01', 22)")                          # missing -> TypeError
+demo("connect('storage-01', 22, 'admin', 'x')")            # too many -> TypeError
+demo("connect('storage-01', 22, usr='admin')")             # typo -> TypeError
+# connect(host='storage-01', 22, 'admin') is a SyntaxError: positional after keyword.
 note("Keywords make calls self-documenting: open(path, 'r', encoding='utf-8').")
 
 # ===========================================================================
@@ -113,12 +113,12 @@ section("6. Default values")
 
 # Parameters with defaults are optional at the call site. Defaults must
 # come AFTER parameters without defaults.
-def connect2(host, port=22, user="royce"):
+def connect2(host, port=22, user="admin"):
     return f"{user}@{host}:{port}"
 
-demo("connect2('nas')")
-demo("connect2('nas', 2222)")
-demo("connect2('nas', user='admin')")   # skip port, set user by keyword
+demo("connect2('storage-01')")
+demo("connect2('storage-01', 2222)")
+demo("connect2('storage-01', user='admin')")   # skip port, set user by keyword
 
 # Defaults are evaluated ONCE, when `def` runs — not on each call. That's
 # harmless for numbers/strings and a famous trap for lists (lesson 03).
@@ -135,8 +135,8 @@ def tags_for(host, extra=None):
         tags.extend(extra)
     return tags
 
-demo("tags_for('nas')")
-demo("tags_for('nas', ['nfs'])")
+demo("tags_for('storage-01')")
+demo("tags_for('storage-01', ['nfs'])")
 
 # ===========================================================================
 # EXERCISES
@@ -156,8 +156,8 @@ def ex_c_to_f(celsius: float) -> float:
 def ex_describe(name: str, role: str = "worker") -> str:
     """
     Return '<name> (<role>)'. role defaults to 'worker'.
-    ex_describe('nas') -> 'nas (worker)'; ex_describe('pve', role='hypervisor')
-    -> 'pve (hypervisor)'.
+    ex_describe('storage-01') -> 'storage-01 (worker)'; ex_describe('hv-01', role='hypervisor')
+    -> 'hv-01 (hypervisor)'.
     """
     todo()
 
@@ -172,8 +172,8 @@ def ex_make_url(host: str, port: int = 80, scheme: str = "http") -> str:
     """
     Return '<scheme>://<host>:<port>', but omit ':<port>' when the port is
     the scheme's default (80 for http, 443 for https).
-    ex_make_url('nas') -> 'http://nas'; ex_make_url('nas', 8080) ->
-    'http://nas:8080'; ex_make_url('nas', 443, 'https') -> 'https://nas'.
+    ex_make_url('storage-01') -> 'http://storage-01'; ex_make_url('storage-01', 8080) ->
+    'http://storage-01:8080'; ex_make_url('storage-01', 443, 'https') -> 'https://storage-01'.
     """
     todo()
 
@@ -183,13 +183,13 @@ def ex_make_url(host: str, port: int = 80, scheme: str = "http") -> str:
 
 check("c_to_f 100", ex_c_to_f, 212.0, 100)
 check("c_to_f -40", ex_c_to_f, -40.0, -40)
-check("describe default", ex_describe, "nas (worker)", "nas")
-check("describe keyword", ex_describe, "pve (hypervisor)", "pve", role="hypervisor")
+check("describe default", ex_describe, "storage-01 (worker)", "storage-01")
+check("describe keyword", ex_describe, "hv-01 (hypervisor)", "hv-01", role="hypervisor")
 check("stats", ex_stats, (2, 9, 5.0), [2, 4, 9])
 check("stats single", ex_stats, (7, 7, 7.0), [7])
-check("make_url default", ex_make_url, "http://nas", "nas")
-check("make_url port", ex_make_url, "http://nas:8080", "nas", 8080)
-check("make_url https default", ex_make_url, "https://nas", "nas", 443, "https")
-check("make_url https 8443", ex_make_url, "https://nas:8443", "nas", scheme="https", port=8443)
+check("make_url default", ex_make_url, "http://storage-01", "storage-01")
+check("make_url port", ex_make_url, "http://storage-01:8080", "storage-01", 8080)
+check("make_url https default", ex_make_url, "https://storage-01", "storage-01", 443, "https")
+check("make_url https 8443", ex_make_url, "https://storage-01:8443", "storage-01", scheme="https", port=8443)
 
 summary()

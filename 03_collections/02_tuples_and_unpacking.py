@@ -17,7 +17,7 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. Tuples are immutable sequences")
 
-endpoint = ("nas", 22)
+endpoint = ("storage-01", 22)
 demo("endpoint[0]")
 demo("endpoint[-1]")
 demo("len(endpoint)")
@@ -31,7 +31,7 @@ demo("endpoint * 2")
 
 # Immutable means the tuple's SLOTS can't be rebound. An object INSIDE
 # can still be mutated if it is itself mutable:
-record = ("nas", [22, 443])
+record = ("storage-01", [22, 443])
 record[1].append(8080)
 demo("record")
 note("A tuple is a fixed-length record; a list is a growable collection.",
@@ -56,7 +56,7 @@ demo("tuple('ab')")                  # tuple() converts any iterable
 # ===========================================================================
 section("3. Packing and unpacking")
 
-pair = "jetson", "10.47.1.31"        # packing: commas build a tuple
+pair = "app-01", "10.20.1.31"        # packing: commas build a tuple
 host, ip = pair                      # unpacking: one name per item
 demo("host")
 demo("ip")
@@ -72,7 +72,7 @@ lo, hi = hi, lo
 demo("(lo, hi)")
 
 # Any iterable unpacks, not just tuples:
-first, second, third = "nas"
+first, second, third = "web"
 demo("(first, second, third)")
 k, v = {"cpu": 0.4}.popitem()
 demo("(k, v)")
@@ -100,9 +100,9 @@ note("Only ONE starred name per assignment target.")
 # ===========================================================================
 section("5. Nested unpacking")
 
-sensors = [("nas", ("10.47.1.5", 22)), ("raspi", ("10.47.1.3", 22))]
+sensors = [("storage-01", ("10.20.1.5", 22)), ("gateway-01", ("10.20.1.3", 22))]
 for name, (addr, port) in sensors:       # the shape mirrors the data
-    print(f"  {name:<6} {addr}:{port}")
+    print(f"  {name:<10} {addr}:{port}")
 
 for i, (name, _) in enumerate(sensors, start=1):   # `_` = "I don't need this"
     print(f"  #{i} {name}")
@@ -118,11 +118,11 @@ temps = {(0, 0): 21.5, (0, 1): 22.0}
 demo("temps[(0, 1)]")
 demo("temps[0, 1]")                  # the parens are optional in a subscript
 demo("{[0, 0]: 21.5}")               # list key -> TypeError: unhashable
-demo("hash(('nas', [22]))")          # a tuple holding a list isn't hashable either
+demo("hash(('storage-01', [22]))")          # a tuple holding a list isn't hashable either
 
 # namedtuple: a tuple whose fields also have names. Full treatment ch 09/14.
 Endpoint = namedtuple("Endpoint", ["host", "port"])
-ep = Endpoint("nas", 22)
+ep = Endpoint("storage-01", 22)
 demo("ep.host")
 demo("ep[1]")                        # still a tuple
 demo("ep")
@@ -138,7 +138,7 @@ demo("t.count(3)")
 demo("t.index(2)")
 demo("(1, 2, 3) < (1, 2, 4)")        # lexicographic: compare item by item
 demo("('b', 0) < ('a', 99)")
-demo("sorted([('nas', 3), ('hp2', 3), ('hp2', 1)])")
+demo("sorted([('storage-01', 3), ('build-01', 3), ('build-01', 1)])")
 note("Lexicographic comparison is why `key=lambda h: (h.priority, h.name)` works.")
 
 # ===========================================================================
@@ -159,7 +159,7 @@ def ex_min_max(nums: list) -> tuple:
 def ex_first_and_rest(items: list) -> tuple:
     """
     Return (first_item, list_of_the_rest) using star unpacking.
-    ex_first_and_rest(['nas', 'hp2', 'pve']) -> ('nas', ['hp2', 'pve']).
+    ex_first_and_rest(['storage-01', 'build-01', 'hv-01']) -> ('storage-01', ['build-01', 'hv-01']).
     Single item -> (item, []).
     """
     todo()
@@ -175,8 +175,8 @@ def ex_index_by_coord(cells: list) -> dict:
     """
     cells is a list of (x, y, label) tuples. Return a dict mapping the
     (x, y) tuple to its label. Later duplicates overwrite earlier ones.
-    ex_index_by_coord([(0, 0, 'nas'), (1, 0, 'hp2')])
-    -> {(0, 0): 'nas', (1, 0): 'hp2'}.
+    ex_index_by_coord([(0, 0, 'storage-01'), (1, 0, 'build-01')])
+    -> {(0, 0): 'storage-01', (1, 0): 'build-01'}.
     """
     todo()
 
@@ -195,12 +195,12 @@ def ex_column_sums(rows: list) -> tuple:
 
 check("min_max", ex_min_max, (1, 9), [4, 1, 9])
 check("min_max single", ex_min_max, (7, 7), [7])
-check("first_and_rest", ex_first_and_rest, ("nas", ["hp2", "pve"]), ["nas", "hp2", "pve"])
-check("first_and_rest single", ex_first_and_rest, ("nas", []), ["nas"])
+check("first_and_rest", ex_first_and_rest, ("storage-01", ["build-01", "hv-01"]), ["storage-01", "build-01", "hv-01"])
+check("first_and_rest single", ex_first_and_rest, ("storage-01", []), ["storage-01"])
 check("swap_pairs", ex_swap_pairs, [(1, "a"), (2, "b")], [("a", 1), ("b", 2)])
 check("swap_pairs empty", ex_swap_pairs, [], [])
-check("index_by_coord", ex_index_by_coord, {(0, 0): "nas", (1, 0): "hp2"},
-      [(0, 0, "nas"), (1, 0, "hp2")])
+check("index_by_coord", ex_index_by_coord, {(0, 0): "storage-01", (1, 0): "build-01"},
+      [(0, 0, "storage-01"), (1, 0, "build-01")])
 check("index_by_coord overwrite", ex_index_by_coord, {(0, 0): "b"}, [(0, 0, "a"), (0, 0, "b")])
 check("column_sums", ex_column_sums, (11, 22, 33), [(1, 2, 3), (10, 20, 30)])
 check("column_sums one row", ex_column_sums, (5, 6), [(5, 6)])

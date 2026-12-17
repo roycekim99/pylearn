@@ -136,7 +136,7 @@ def ex_chunk(items, size):
 def ex_replace_range(items, start, stop, new):
     return items[:start] + list(new) + items[stop:]
 
-DATE, TIME, HOST, STATUS = slice(0, 10), slice(11, 16), slice(17, 24), slice(24, 28)
+DATE, TIME, HOST, STATUS = slice(0, 10), slice(11, 16), slice(17, 31), slice(31, 35)
 
 def ex_parse_fixed(line):
     return {

@@ -27,9 +27,9 @@ class Host(TypedDict):
     ip: str
     port: NotRequired[int]          # may be absent (3.11+)
 
-nas: Host = {"name": "nas", "ip": "10.47.1.5"}
-demo("nas")
-demo("type(nas)")                   # just dict
+storage_01: Host = {"name": "storage-01", "ip": "10.20.1.5"}
+demo("storage_01")
+demo("type(storage_01)")                   # just dict
 demo("Host.__required_keys__")
 demo("Host.__optional_keys__")
 demo("Host(name='x', ip='y')")      # calling it builds a dict, nothing more
@@ -55,8 +55,8 @@ Status = Literal["up", "down", "degraded"]
 def set_status(host: str, status: Status) -> str:
     return f"{host} -> {status}"
 
-demo("set_status('nas', 'up')")
-demo("set_status('nas', 'UP')")     # runtime happily accepts; checker rejects
+demo("set_status('storage-01', 'up')")
+demo("set_status('storage-01', 'UP')")     # runtime happily accepts; checker rejects
 # get_args() turns the Literal into a tuple you can validate against:
 demo("get_args(Status)")
 demo("'UP' in get_args(Status)")
@@ -96,8 +96,8 @@ forgot_impl = normalise             # what the name holds if you stop here (a du
 def normalise(host):
     return host.strip().lower()
 
-demo("normalise('  NAS ')")
-demo("normalise(b' RASPI')")
+demo("normalise('  STORAGE-01 ')")
+demo("normalise(b' GATEWAY-01')")
 demo("len(get_overloads(normalise))")     # the stubs are kept (3.11+)
 demo("[str(o.__annotations__['host']) for o in get_overloads(normalise)]")
 
@@ -159,8 +159,8 @@ except ImportError:                          # pragma: no cover (3.12)
 def is_str_list(val: list[object]) -> TypeGuard[list[str]]:
     return all(isinstance(x, str) for x in val)
 
-demo("is_str_list(['nas', 'raspi'])")
-demo("is_str_list(['nas', 5])")
+demo("is_str_list(['storage-01', 'gateway-01'])")
+demo("is_str_list(['storage-01', 5])")
 demo("TypeIs is not None")
 
 # ===========================================================================
@@ -182,8 +182,8 @@ def ex_is_status(value) -> bool:
 def ex_make_host(name: str, ip: str, port: int | None = None) -> Host:
     """
     Build a Host TypedDict. Include the "port" key ONLY when port is given.
-    ex_make_host("nas", "10.47.1.5") -> {"name": "nas", "ip": "10.47.1.5"}
-    ex_make_host("nas", "10.47.1.5", 2049) -> {..., "port": 2049}
+    ex_make_host("storage-01", "10.20.1.5") -> {"name": "storage-01", "ip": "10.20.1.5"}
+    ex_make_host("storage-01", "10.20.1.5", 2049) -> {..., "port": 2049}
     """
     todo()
 
@@ -210,8 +210,8 @@ def ex_unit_of(fn, param: str) -> str | None:
 check("is_status up", ex_is_status, True, "up")
 check("is_status wrong case", ex_is_status, False, "UP")
 check("is_status non-str", ex_is_status, False, 1)
-check("make_host without port", ex_make_host, {"name": "nas", "ip": "10.47.1.5"}, "nas", "10.47.1.5")
-check("make_host with port", ex_make_host, {"name": "nas", "ip": "10.47.1.5", "port": 2049}, "nas", "10.47.1.5", 2049)
+check("make_host without port", ex_make_host, {"name": "storage-01", "ip": "10.20.1.5"}, "storage-01", "10.20.1.5")
+check("make_host with port", ex_make_host, {"name": "storage-01", "ip": "10.20.1.5", "port": 2049}, "storage-01", "10.20.1.5", 2049)
 check("overload_count normalise", ex_overload_count, 2, normalise)
 check("overload_count plain", ex_overload_count, 0, set_status)
 check("unit_of timeout", ex_unit_of, "unit:s", wait, "timeout")

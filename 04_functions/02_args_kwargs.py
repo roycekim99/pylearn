@@ -27,7 +27,7 @@ demo("mean(4)")
 def log(level, *parts):              # normal params first, then *args
     return f"[{level}] " + " ".join(str(p) for p in parts)
 
-demo("log('INFO', 'nas', 'up', 99.9)")
+demo("log('INFO', 'storage-01', 'up', 99.9)")
 demo("log('INFO')")                  # parts is an empty tuple
 
 # ===========================================================================
@@ -138,7 +138,7 @@ exercises_block()
 
 def ex_longest(*words: str) -> str:
     """Return the longest of any number of words ('' if none given; first
-    wins ties). ex_longest('nas', 'jetson', 'hp2') -> 'jetson'."""
+    wins ties). ex_longest('hv-01', 'storage-01', 'app-01') -> 'storage-01'."""
     todo()
 
 
@@ -150,11 +150,11 @@ def ex_html(name: str, **attrs) -> str:
     todo()
 
 
-def ex_connect(host: str, *, port: int = 22, user: str = "royce") -> str:
+def ex_connect(host: str, *, port: int = 22, user: str = "admin") -> str:
     """
     Return 'user@host:port'. port and user must be KEYWORD-ONLY: calling
-    ex_connect('nas', 2222) must raise TypeError. ex_connect('nas') ->
-    'royce@nas:22'. (The checks call it positionally to make sure.)
+    ex_connect('storage-01', 2222) must raise TypeError. ex_connect('storage-01') ->
+    'admin@storage-01:22'. (The checks call it positionally to make sure.)
     """
     todo()
 
@@ -177,14 +177,14 @@ def _raises(exc_type, fn, *args, **kwargs):
     return False
 
 
-check("longest", ex_longest, "jetson", "nas", "jetson", "hp2")
+check("longest", ex_longest, "storage-01", "hv-01", "storage-01", "app-01")
 check("longest tie -> first", ex_longest, "abc", "abc", "xyz")
 check("longest none", ex_longest, "")
 check("html attrs", ex_html, '<a href="/x" id="l">', "a", href="/x", id="l")
 check("html bare", ex_html, "<br>", "br")
-check("connect default", ex_connect, "royce@nas:22", "nas")
-check("connect keywords", ex_connect, "admin@nas:2222", "nas", port=2222, user="admin")
-check("connect rejects positional port", lambda: (ex_connect("nas"), _raises(TypeError, ex_connect, "nas", 2222))[1], True)
+check("connect default", ex_connect, "admin@storage-01:22", "storage-01")
+check("connect keywords", ex_connect, "admin@storage-01:2222", "storage-01", port=2222, user="admin")
+check("connect rejects positional port", lambda: (ex_connect("storage-01"), _raises(TypeError, ex_connect, "storage-01", 2222))[1], True)
 check("call max", ex_call, 5, max, [1, 5, 2], {})
 check("call sorted reverse", ex_call, [3, 1], sorted, [[3, 1]], {"reverse": True})
 

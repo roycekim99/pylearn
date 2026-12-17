@@ -23,7 +23,7 @@ section("1. Annotating parameters, returns and variables")
 def ping(host: str, count: int = 3) -> bool:
     return count > 0 and host != ""
 
-demo("ping('nas')")
+demo("ping('storage-01')")
 # The annotations are stored on the function object as a dict:
 demo("ping.__annotations__")
 # (3.14+: this dict is built lazily on first access -- see lesson 05.)
@@ -65,7 +65,7 @@ def load(readings: dict[str, float]) -> list[tuple[str, float]]:
     return sorted(readings.items(), key=lambda kv: kv[1])
 
 demo("mean([71.5, 48.0])")
-demo("load({'nas': 71.5, 'jetson': 48.0})")
+demo("load({'storage-01': 71.5, 'app-01': 48.0})")
 
 # tuple is special: fixed shape vs any length of the same type.
 coords: tuple[float, float] = (37.5, 127.0)       # exactly two floats
@@ -85,10 +85,10 @@ section("4. Optional values: X | None")
 # "Either a str or None". Since 3.10 write it with |. Optional[str] is the
 # older spelling and means exactly the same (it is NOT 'optional argument').
 def find_ip(host: str) -> str | None:
-    table = {"nas": "10.47.1.5", "raspi": "10.47.1.3"}
+    table = {"storage-01": "10.20.1.5", "gateway-01": "10.20.1.3"}
     return table.get(host)
 
-demo("find_ip('nas')")
+demo("find_ip('storage-01')")
 demo("find_ip('toaster')")
 demo("Optional[str] == (str | None)")
 demo("str | None")             # a types.UnionType object at runtime
@@ -121,7 +121,7 @@ type Reading = tuple[str, float]                      # 3.12+ `type` statement
 def open_ports(table: HostTable, host: str) -> list[int]:
     return table.get(host, [])
 
-demo("open_ports({'nas': [22, 2049]}, 'nas')")
+demo("open_ports({'storage-01': [22, 2049]}, 'storage-01')")
 demo("HostTable")
 demo("Reading")                # a TypeAliasType object
 demo("Reading.__value__")      # evaluated on demand
@@ -171,7 +171,7 @@ def ex_annotations_of(fn) -> dict[str, Any]:
 
 check("mean", ex_mean, 3.0, [1.0, 2.0, 6.0])
 check("mean empty", ex_mean, 0.0, [])
-check("first_or_none", ex_first_or_none, "nas", ["nas", "raspi"])
+check("first_or_none", ex_first_or_none, "storage-01", ["storage-01", "gateway-01"])
 check("first_or_none empty", ex_first_or_none, None, [])
 check("parse_kv", ex_parse_kv, {"a": 1, "b": 2}, "a=1,b=2")
 check("parse_kv spaces", ex_parse_kv, {"x": 5}, "x = 5")

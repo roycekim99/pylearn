@@ -105,7 +105,7 @@ note("A Python-level call costs ~50-100 ns (frame, args). Pushing the loop",
 # ===========================================================================
 section("4. Comprehension vs loop vs map")
 
-words = ["nas", "raspi", "jetson", "hp2"] * 25_000
+words = ["storage-01", "gateway-01", "app-01", "build-01"] * 25_000
 
 def upper_loop():
     out = []

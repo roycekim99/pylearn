@@ -40,10 +40,10 @@ demo("[round(r) for r in readings if r > 1 if r < 3]")   # two filters = `and`
 # ===========================================================================
 section("2. Dict and set comprehensions")
 
-hosts = ["nas", "raspi", "jetson"]
+hosts = ["storage-01", "gateway-01", "app-01"]
 demo("{h: len(h) for h in hosts}")                     # dict: key: value
 demo("{h.upper(): i for i, h in enumerate(hosts)}")
-ips = {"nas": "10.47.1.5", "raspi": "10.47.1.3"}
+ips = {"storage-01": "10.20.1.5", "gateway-01": "10.20.1.3"}
 demo("{ip: host for host, ip in ips.items()}")         # invert a dict
 demo("{len(h) for h in hosts}")                        # set: no duplicates
 demo("{h[0] for h in hosts}")
@@ -84,7 +84,7 @@ demo("max(len(h) for h in hosts)")
 gen = (h.upper() for h in hosts)
 demo("gen")                                            # not a list — a generator
 demo("next(gen)")
-demo("list(gen)")                                      # the REST (already past 'NAS')
+demo("list(gen)")                                      # the REST (already past 'STORAGE-01')
 demo("list(gen)")                                      # exhausted: one pass only
 note("Chapter 10 covers generators fully. For now: use () when the result",
      "is consumed once, [] when you need to index, reuse or print it.")
@@ -110,7 +110,7 @@ demo("[print('  side effect', h) for h in hosts[:1]]")
 #    Write the loop. Reviewers will thank you.
 
 # 2. When it stops being one readable line. Compare:
-demo("[(h, i) for h in hosts if 'a' in h for i in range(3) if i % 2 == 0 if h != 'raspi']")
+demo("[(h, i) for h in hosts if 'a' in h for i in range(3) if i % 2 == 0 if h != 'gateway-01']")
 #    vs two loops with named intermediates. If you need to break it over
 #    more than two lines, or you need `break`, use a loop.
 
@@ -138,7 +138,7 @@ def ex_squares_of_evens(nums: list) -> list:
 
 def ex_name_lengths(names: list) -> dict:
     """Dict comprehension: name -> its length, lowercased keys.
-    ex_name_lengths(['NAS', 'raspi']) -> {'nas': 3, 'raspi': 5}."""
+    ex_name_lengths(['STORAGE-01', 'gateway-01']) -> {'storage-01': 10, 'gateway-01': 10}."""
     todo()
 
 
@@ -150,7 +150,7 @@ def ex_flatten(grid: list) -> list:
 
 def ex_initials(names: list) -> set:
     """Set of uppercase first letters of the non-empty names.
-    ex_initials(['nas', 'raspi', '', 'nvr']) -> {'N', 'R'}."""
+    ex_initials(['storage-01', 'gateway-01', '', 'nvr']) -> {'S', 'G', 'N'}."""
     todo()
 
 
@@ -168,10 +168,10 @@ def ex_pairs_summing_to(nums: list, target: int) -> set:
 
 check("squares_of_evens", ex_squares_of_evens, [4, 16], [1, 2, 3, 4])
 check("squares_of_evens empty", ex_squares_of_evens, [], [])
-check("name_lengths", ex_name_lengths, {"nas": 3, "raspi": 5}, ["NAS", "raspi"])
+check("name_lengths", ex_name_lengths, {"storage-01": 10, "gateway-01": 10}, ["STORAGE-01", "gateway-01"])
 check("flatten", ex_flatten, [1, 2, 3], [[1, 2], [], [3]])
 check("flatten empty", ex_flatten, [], [])
-check("initials", ex_initials, {"N", "R"}, ["nas", "raspi", "", "nvr"])
+check("initials", ex_initials, {"S", "G", "N"}, ["storage-01", "gateway-01", "", "nvr"])
 check("pairs_summing_to", ex_pairs_summing_to, {(1, 4), (2, 3)}, [1, 2, 3, 4], 5)
 check("pairs_summing_to duplicates", ex_pairs_summing_to, {(2, 3)}, [2, 3, 2, 3], 5)
 check("pairs_summing_to none", ex_pairs_summing_to, set(), [1, 1], 5)

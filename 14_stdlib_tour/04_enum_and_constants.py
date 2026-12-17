@@ -204,7 +204,7 @@ def ex_make_enum(name: str, members: list):
     Build and return a NEW Enum class called `name` whose members are the
     given strings with values 1, 2, 3... (hint: the functional API
     Enum(name, members) does exactly this).
-    ex_make_enum("Host", ["nas", "raspi"]) -> an Enum with Host.nas.value == 1
+    ex_make_enum("Host", ["storage_01", "gateway_01"]) -> an Enum with Host.storage_01.value == 1
     """
     todo()
 
@@ -218,7 +218,7 @@ check("next_weekday", ex_next_weekday, Weekday.SAT, Weekday.FRI)
 check("next_weekday wraps", ex_next_weekday, Weekday.MON, Weekday.SUN)
 check("permissions", ex_permissions, Perm.READ | Perm.WRITE, ["read", "WRITE"])
 check("permissions empty", ex_permissions, Perm(0), [])
-check("make_enum names", lambda: [m.name for m in ex_make_enum("Host", ["nas", "raspi"])], ["nas", "raspi"])
-check("make_enum values", lambda: ex_make_enum("Host", ["nas", "raspi"])["raspi"].value, 2)
+check("make_enum names", lambda: [m.name for m in ex_make_enum("Host", ["storage_01", "gateway_01"])], ["storage_01", "gateway_01"])
+check("make_enum values", lambda: ex_make_enum("Host", ["storage_01", "gateway_01"])["gateway_01"].value, 2)
 
 summary()

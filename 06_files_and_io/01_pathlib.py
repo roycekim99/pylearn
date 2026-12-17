@@ -24,7 +24,7 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. Building paths with / and taking them apart")
 
-p = Path("/mnt/vault/logs") / "butler" / "2026-12-02.log"
+p = Path("/mnt/data/logs") / "monitor" / "2026-12-02.log"
 demo("p")                        # a PosixPath (WindowsPath on Windows)
 demo("str(p)")                   # the plain string when an old API wants one
 demo("p.name")                   # last component
@@ -38,7 +38,7 @@ demo("p.with_suffix('.gz')")     # swap the suffix
 demo("p.with_name('today.log')")
 demo("p.with_stem('archive')")   # 3.9+
 # Surprise: joining an ABSOLUTE path throws away everything before it.
-demo("Path('/mnt/vault') / '/etc/hosts'")
+demo("Path('/mnt/data') / '/etc/hosts'")
 demo("Path('a') / 'b' == 'a/b'")      # Paths never equal strings
 demo("Path('a') / 'b' == Path('a/b')")  # Paths equal Paths
 
@@ -64,7 +64,7 @@ section("3. Create, test, read, write")
 # Everything written in this lesson goes in a temporary directory that is
 # deleted at the end. Lesson 05 explains TemporaryDirectory in detail.
 tmp = Path(tempfile.mkdtemp(prefix="pylearn_"))
-logs = tmp / "logs" / "butler"
+logs = tmp / "logs" / "monitor"
 demo("logs.exists()")
 # mkdir alone fails if the parent is missing, and fails if it already exists:
 demo("logs.mkdir()")                                  # FileNotFoundError (no parent)
@@ -129,7 +129,7 @@ note("os.path.join(a, b)         ->  Path(a) / b",
      "os.listdir(d)              ->  [x.name for x in Path(d).iterdir()]",
      "os.makedirs(d, exist_ok=1) ->  Path(d).mkdir(parents=True, exist_ok=True)",
      "open(os.path.join(d, f))   ->  open(Path(d) / f)   # open accepts Path")
-demo("os.path.join('/mnt', 'vault', 'x.log')")
+demo("os.path.join('/mnt', 'data', 'x.log')")
 demo("os.fspath(Path('/tmp/x'))")       # the protocol: any os.PathLike -> str
 note("Most stdlib functions accept Path objects directly (they call os.fspath).",
      "A few third-party libraries still want str(path).")

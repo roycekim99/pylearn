@@ -22,7 +22,7 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. Expressions, conversions and the = specifier")
 
-host, load = "jetson", 1.8375
+host, load = "app-01", 1.8375
 demo("f'{host} load {load}'")
 demo("f'{host.upper()} {load * 100:.0f}%'")     # any expression; spec after the colon
 demo("f'{host!r}'")             # !r -> repr(), quotes included; !s -> str() (default)
@@ -61,7 +61,7 @@ demo("f'[{host:*^10}]'")        # fill character goes BEFORE the align char
 demo("f'[{42:10}]'")            # numbers right-align by default
 demo("f'[{host:.3}]'")          # precision on a string TRUNCATES it
 
-rows = [("nas", 4.2, 91.0), ("raspi", 0.6, 44.5), ("jetson-orin", 1.8, 12.25)]
+rows = [("storage-01", 4.2, 91.0), ("gateway-01", 0.6, 44.5), ("app-01", 1.8, 12.25)]
 print(f"{'host':<12} {'load':>6} {'disk%':>7}")
 for name, ld, disk in rows:
     print(f"{name:<12} {ld:>6.2f} {disk:>6.1f}%")
@@ -98,16 +98,16 @@ section("6. Reading old code: str.format and %-formatting")
 # str.format (2008-2016 style). Same spec language, braces filled by position
 # or name. You still see it when the template is built separately from the
 # values — e.g. a format string loaded from config.
-demo("'{} is at {}'.format(host, '10.47.1.31')")
+demo("'{} is at {}'.format(host, '10.20.1.31')")
 demo("'{1} <- {0}'.format('a', 'b')")             # explicit positions, reusable
 demo("'{h:>8}|{l:.1f}'.format(h=host, l=load)")   # keywords with specs
-demo("'{0[0]}.{0[1]}'.format(('nas', 'local'))")  # indexing inside a field
-tmpl = "{name:<8} {pct:>5.1f}%"                   # a reusable template string
-demo("tmpl.format(name='nas', pct=91)")
+demo("'{0[0]}.{0[1]}'.format(('storage-01', 'local'))")  # indexing inside a field
+tmpl = "{name:<12} {pct:>5.1f}%"                   # a reusable template string
+demo("tmpl.format(name='storage-01', pct=91)")
 
 # %-formatting (C printf heritage). Still common in logging calls, because
 # logging defers the formatting: logging.info('host %s', host).
-demo("'%s is at %s' % (host, '10.47.1.31')")
+demo("'%s is at %s' % (host, '10.20.1.31')")
 demo("'%-8s|%6.2f' % (host, load)")
 demo("'%(h)s has %(n)d disks' % {'h': host, 'n': 2}")
 demo("'%d%%' % 91")                                # literal percent is %%
@@ -123,9 +123,9 @@ section("7. string.Template: safe for templates you did not write")
 # f-strings evaluate ARBITRARY code, so never build one from user input.
 # Template only substitutes $name placeholders — nothing can execute.
 t = Template("Hello $user, $host is at ${pct}% disk")
-demo("t.substitute(user='Royce', host='nas', pct=91)")
-demo("t.substitute(user='Royce')")                 # KeyError: missing names
-demo("t.safe_substitute(user='Royce')")            # leaves unknown placeholders alone
+demo("t.substitute(user='Admin', host='storage-01', pct=91)")
+demo("t.substitute(user='Admin')")                 # KeyError: missing names
+demo("t.safe_substitute(user='Admin')")            # leaves unknown placeholders alone
 demo("Template('cost: $$5').substitute()")         # $$ is a literal dollar
 
 # ===========================================================================
@@ -178,7 +178,7 @@ def ex_table_row(name: str, value: float, width: int = 12) -> str:
     Return `name` left-aligned in `width` columns, then '|', then `value`
     right-aligned in 8 columns with one decimal.
     ex_table_row('cpu', 42.5) -> 'cpu         |    42.5'
-    ex_table_row('nas', 7, width=4) -> 'nas |     7.0'
+    ex_table_row('hv-01', 7, width=8) -> 'hv-01   |     7.0'
     Hint: nested fields for the width.
     """
     todo()
@@ -219,7 +219,7 @@ check("money: zero", ex_money, "$0.00", 0)
 check("money: millions", ex_money, "$1,000,000.00", 1_000_000)
 
 check("table_row", ex_table_row, "cpu         |    42.5", "cpu", 42.5)
-check("table_row: custom width", ex_table_row, "nas |     7.0", "nas", 7, 4)
+check("table_row: custom width", ex_table_row, "hv-01   |     7.0", "hv-01", 7, 8)
 
 check("percent", ex_percent, "66.7%", 2, 3)
 check("percent: whole", ex_percent, "100.0%", 5, 5)

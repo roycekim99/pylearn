@@ -41,7 +41,7 @@ section("2. defaultdict and the factory trap")
 
 # The argument is a FACTORY: a zero-arg callable that builds the default.
 by_rack = defaultdict(list)
-for host, rack in [("nas", "A"), ("raspi", "A"), ("jetson", "B")]:
+for host, rack in [("storage-01", "A"), ("gateway-01", "A"), ("app-01", "B")]:
     by_rack[rack].append(host)          # no 'if rack not in by_rack' needed
 demo("dict(by_rack)")
 
@@ -50,8 +50,8 @@ demo("defaultdict([])")
 
 # Trap 2: merely READING a missing key creates it. Membership tests lie afterwards.
 hits = defaultdict(int)
-demo("hits['nas']")                     # 0 ... and now 'nas' is in the dict
-demo("'nas' in hits")
+demo("hits['storage-01']")                     # 0 ... and now 'storage-01' is in the dict
+demo("'storage-01' in hits")
 note("Use d.get(key) or 'key in d' BEFORE touching d[key] if you only want to peek.")
 
 # ===========================================================================
@@ -66,7 +66,7 @@ for reading in [21.5, 21.7, 22.0, 22.4]:
 demo("recent")                          # 21.5 is gone
 demo("recent.maxlen")
 
-dq = deque(["nas", "raspi", "jetson", "hp2"])
+dq = deque(["storage-01", "gateway-01", "app-01", "build-01"])
 dq.appendleft("router")
 demo("dq.popleft()")
 dq.rotate(1)                            # positive: items move right, last wraps to front
@@ -99,7 +99,7 @@ note("Prefer @dataclass (Chapter 09) when you need mutation or methods;",
 section("5. ChainMap: layered lookup")
 
 # Lookup walks the maps left to right; the first hit wins. No copying happens.
-defaults = {"port": 22, "user": "royce", "timeout": 5}
+defaults = {"port": 22, "user": "admin", "timeout": 5}
 cli_args = {"port": 2222}
 cfg = ChainMap(cli_args, defaults)
 demo("cfg['port']")
@@ -148,7 +148,7 @@ def ex_group_by_first_letter(words: list) -> dict:
     """
     Group words by their first letter, keeping order inside each group.
     Return a PLAIN dict (hint: build with defaultdict, convert at the end).
-    ex_group_by_first_letter(["nas", "node", "raspi"]) -> {'n': ['nas', 'node'], 'r': ['raspi']}
+    ex_group_by_first_letter(["storage-01", "switch", "gateway-01"]) -> {'s': ['storage-01', 'switch'], 'g': ['gateway-01']}
     ex_group_by_first_letter([]) -> {}
     """
     todo()
@@ -166,8 +166,8 @@ def ex_last_n_lines(lines: list, n: int) -> list:
 def ex_rotate_schedule(hosts: list, k: int) -> list:
     """
     Rotate the list right by k (negative k rotates left), returning a new list.
-    ex_rotate_schedule(["nas", "raspi", "jetson"], 1) -> ['jetson', 'nas', 'raspi']
-    ex_rotate_schedule(["nas", "raspi", "jetson"], -1) -> ['raspi', 'jetson', 'nas']
+    ex_rotate_schedule(["storage-01", "gateway-01", "app-01"], 1) -> ['app-01', 'storage-01', 'gateway-01']
+    ex_rotate_schedule(["storage-01", "gateway-01", "app-01"], -1) -> ['gateway-01', 'app-01', 'storage-01']
     ex_rotate_schedule([], 3) -> []
     """
     todo()
@@ -188,14 +188,14 @@ def ex_merge_settings(defaults: dict, user: dict) -> dict:
 check("top_words", ex_top_words, [("a", 3), ("b", 2)], "a b A c b a", 2)
 check("top_words empty", ex_top_words, [], "", 3)
 check("group_by_first_letter", ex_group_by_first_letter,
-      {"n": ["nas", "node"], "r": ["raspi"]}, ["nas", "node", "raspi"])
+      {"s": ["storage-01", "switch"], "g": ["gateway-01"]}, ["storage-01", "switch", "gateway-01"])
 check("group_by_first_letter is plain dict",
       lambda: type(ex_group_by_first_letter(["x"])) is dict, True)
 check("last_n_lines", ex_last_n_lines, ["c", "d"], ["a", "b", "c", "d"], 2)
 check("last_n_lines n too big", ex_last_n_lines, ["a", "b"], ["a", "b"], 5)
 check("last_n_lines zero", ex_last_n_lines, [], ["a", "b"], 0)
-check("rotate right", ex_rotate_schedule, ["jetson", "nas", "raspi"], ["nas", "raspi", "jetson"], 1)
-check("rotate left", ex_rotate_schedule, ["raspi", "jetson", "nas"], ["nas", "raspi", "jetson"], -1)
+check("rotate right", ex_rotate_schedule, ["app-01", "storage-01", "gateway-01"], ["storage-01", "gateway-01", "app-01"], 1)
+check("rotate left", ex_rotate_schedule, ["gateway-01", "app-01", "storage-01"], ["storage-01", "gateway-01", "app-01"], -1)
 check("rotate empty", ex_rotate_schedule, [], [], 3)
 base = {"port": 22, "tls": False}
 check("merge_settings", ex_merge_settings, {"port": 443, "tls": False}, base, {"port": 443})

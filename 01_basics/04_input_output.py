@@ -20,7 +20,7 @@ print("a", "b", "c", sep="")          # no separator
 print("no newline here...", end=" ")  # end replaces the trailing newline
 print("same line")
 print("col1", "col2", sep="\t")       # tabs make rough columns
-print(*["nas", "raspi", "jetson"], sep=" | ")   # * unpacks a list into args
+print(*["storage-01", "gateway-01", "app-01"], sep=" | ")   # * unpacks a list into args
 print(1, 2.5, None, True, [1, 2])     # print calls str() on anything
 
 # ===========================================================================
@@ -81,11 +81,11 @@ else:
 # ===========================================================================
 section("5. Building output lines the readable way")
 
-rows = [("nas", "10.0.0.5", 99.1), ("raspi", "10.0.0.3", 100.0), ("jetson", "10.0.0.31", 97.25)]
-print(f"{'HOST':<8}{'IP':<14}{'UPTIME':>8}")
-print("-" * 30)
+rows = [("storage-01", "10.0.0.5", 99.1), ("gateway-01", "10.0.0.3", 100.0), ("app-01", "10.0.0.31", 97.25)]
+print(f"{'HOST':<12}{'IP':<14}{'UPTIME':>8}")
+print("-" * 34)
 for host, ip, up in rows:             # a for loop (chapter 02) over tuples (chapter 03)
-    print(f"{host:<8}{ip:<14}{up:>7.1f}%")
+    print(f"{host:<12}{ip:<14}{up:>7.1f}%")
 
 # ===========================================================================
 # EXERCISES

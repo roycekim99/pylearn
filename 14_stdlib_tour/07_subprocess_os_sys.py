@@ -35,7 +35,7 @@ demo("type(result)")
 # Without capture_output the child writes straight to YOUR terminal:
 subprocess.run([PY, "-c", "print('  (this line came from a child process)')"])
 # Feed stdin with input=:
-demo("subprocess.run([PY, '-c', 'print(input().upper())'], input='nas', capture_output=True, text=True).stdout")
+demo("subprocess.run([PY, '-c', 'print(input().upper())'], input='storage-01', capture_output=True, text=True).stdout")
 
 # ===========================================================================
 # 2. Exit codes, check=, timeout=
@@ -63,7 +63,7 @@ note("The second call executed the attacker's 'echo INJECTED'. With rm -rf",
      "instead of echo you'd be restoring from backup. Use lists; if you truly",
      "need the shell, quote with shlex.quote() and never trust the input.")
 import shlex
-demo("shlex.split('ssh -p 2222 royce@nas \"ls -la\"')")   # the reverse: string -> safe list
+demo("shlex.split('ssh -p 2222 admin@storage-01 \"ls -la\"')")   # the reverse: string -> safe list
 
 # ===========================================================================
 # 4. os: environment and directories
@@ -73,7 +73,7 @@ section("4. os: environment and directories")
 demo("os.environ.get('HOME') is not None")
 demo("os.environ.get('PYLEARN_DEMO', 'unset')")
 # Children inherit the environment. Pass a modified COPY, don't mutate os.environ.
-child_env = {**os.environ, "PYLEARN_DEMO": "jetson"}
+child_env = {**os.environ, "PYLEARN_DEMO": "app-01"}
 demo("subprocess.run([PY, '-c', 'import os; print(os.environ[\"PYLEARN_DEMO\"])'], env=child_env, capture_output=True, text=True).stdout.strip()")
 demo("'PYLEARN_DEMO' in os.environ")    # the parent is untouched
 demo("os.getcwd() == os.path.abspath('.')")

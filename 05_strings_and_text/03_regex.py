@@ -33,7 +33,7 @@ note("Rule: every regex pattern is an r-string. No exceptions, no thinking.")
 # ===========================================================================
 section("2. search, match, fullmatch — and the Match object")
 
-line = "nas: disk 91% used, inode 12% used"
+line = "storage01: disk 91% used, inode 12% used"
 demo("re.search(r'\\d+%', line)")        # first hit anywhere -> Match object
 demo("re.match(r'\\d+%', line)")         # anchored at position 0 -> None here
 demo("re.match(r'\\w+:', line)")         # match = 'does the string START with'
@@ -83,8 +83,8 @@ demo("m.groups()[:2]")           # all groups as a tuple
 #   ?  *  +  {n}  {n,m}                   quantifiers: 0-1, 0+, 1+, exactly, range
 #   (...)  capture   (?:...) non-capture  (?P<name>...) named capture
 #   \b     word boundary                  \.  \[ \(   escaped literals
-demo("re.findall(r'\\b(?:nas|raspi|jetson)\\b', 'nas raspi2 jetson nasty')")
-demo("re.findall(r'[A-Z][a-z]+', 'Jetson Orin on the Home LAN')")
+demo("re.findall(r'\\b(?:storage-01|gateway-01|app-01)\\b', 'storage-01 gateway-012 app-01 storage-01x')")
+demo("re.findall(r'[A-Z][a-z]+', 'App Server on the Office LAN')")
 demo("re.search(r'(\\w)\\1', 'bookkeeper').group()")   # \1 backreference: a doubled letter
 
 # ===========================================================================
@@ -94,11 +94,11 @@ section("5. sub and split")
 
 demo("re.sub(r'\\d', '#', 'card 4242 pin 1234')")
 demo("re.sub(r'\\d', '#', 'card 4242 pin 1234', count=4)")
-demo("re.sub(r'(\\w+)@(\\w+)', r'\\2 at \\1', 'royce@nas')")          # \1 in the replacement
-demo("re.sub(r'(?P<u>\\w+)@(?P<h>\\w+)', r'\\g<h>:\\g<u>', 'royce@nas')")  # named: \g<name>
+demo("re.sub(r'(\\w+)@(\\w+)', r'\\2 at \\1', 'admin@storage01')")          # \1 in the replacement
+demo("re.sub(r'(?P<u>\\w+)@(?P<h>\\w+)', r'\\g<h>:\\g<u>', 'admin@storage01')")  # named: \g<name>
 # A FUNCTION as the replacement gets the Match and returns the text:
 demo("re.sub(r'\\d+', lambda m: str(int(m.group()) * 2), 'load 3 of 8')")
-demo("re.split(r'[,;]\\s*', 'nas, raspi;jetson,  hp2')")   # split on a pattern
+demo("re.split(r'[,;]\\s*', 'storage-01, gateway-01;app-01,  build-01')")   # split on a pattern
 demo("re.split(r'(\\d+)', 'eth0 wlan1')")                  # capture group -> separators kept
 
 # ===========================================================================
@@ -120,7 +120,7 @@ IPV4 = re.compile(r"""
     \d{1,3}             # the last group
     \b
 """, re.VERBOSE)
-demo("IPV4.findall('nas=10.47.1.5 pi=10.47.1.3 bad=999.1.1.1')")
+demo("IPV4.findall('storage-01=10.20.1.5 pi=10.20.1.3 bad=999.1.1.1')")
 note("Note the catch: \\d{1,3} happily matches 999. Validate ranges in Python",
      "(int(part) <= 255) instead of growing the regex to 100 characters.")
 note("compile() once at module level when you reuse a pattern; re caches",
@@ -131,7 +131,7 @@ note("compile() once at module level when you reuse a pattern; re caches",
 # ===========================================================================
 section("7. Greedy vs lazy quantifiers")
 
-html = "<b>nas</b> and <b>raspi</b>"
+html = "<b>storage-01</b> and <b>gateway-01</b>"
 demo("re.findall(r'<b>.*</b>', html)")     # greedy: .* grabs as much as possible
 demo("re.findall(r'<b>.*?</b>', html)")    # lazy ?: as little as possible
 demo("re.findall(r'<b>[^<]*</b>', html)")  # often better: 'anything but <'
@@ -144,10 +144,10 @@ note("Greedy is the default for * + ? {}. Add ? to make them lazy.",
 section("8. Patterns you will actually reuse")
 
 HOSTNAME = re.compile(r"^(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))*$", re.I)
-demo("bool(HOSTNAME.match('jetson-orin.local'))")
+demo("bool(HOSTNAME.match('app-01.local'))")
 demo("bool(HOSTNAME.match('-bad.local'))")      # (?!-) lookahead: must not start with -
 KV = re.compile(r"(\w+)=(\"[^\"]*\"|\S+)")      # key=value or key="quoted value"
-demo("KV.findall('user=royce msg=\"disk full\" level=warn')")
+demo("KV.findall('user=admin msg=\"disk full\" level=warn')")
 DURATION = re.compile(r"(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?")
 demo("DURATION.fullmatch('1h30m').groups()")     # optional groups -> None when absent
 
@@ -175,7 +175,7 @@ exercises_block()
 def ex_extract_ips(text: str) -> list:
     """
     Return every IPv4-looking address in text, in order of appearance.
-    ex_extract_ips('nas 10.47.1.5, pi 10.47.1.3') -> ['10.47.1.5', '10.47.1.3']
+    ex_extract_ips('storage-01 10.20.1.5, pi 10.20.1.3') -> ['10.20.1.5', '10.20.1.3']
     No addresses -> []. Do not worry about octets above 255.
     """
     todo()
@@ -215,7 +215,7 @@ def ex_camel_to_snake(name: str) -> str:
 # check(name, fn, expected, *args) calls fn(*args) and compares the result with
 # expected (a value, or a predicate function). summary() prints the score.
 
-check("extract_ips", ex_extract_ips, ["10.47.1.5", "10.47.1.3"], "nas 10.47.1.5, pi 10.47.1.3")
+check("extract_ips", ex_extract_ips, ["10.20.1.5", "10.20.1.3"], "storage-01 10.20.1.5, pi 10.20.1.3")
 check("extract_ips: none", ex_extract_ips, [], "no addresses here, 1.2 is not one")
 
 check("parse_log_line", ex_parse_log_line,

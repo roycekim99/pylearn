@@ -34,7 +34,7 @@ Host2 = type("Host2", (object,), {"role": "generic", "ping": ping})
 demo("type(Host) is type(Host2) is type")
 demo("Host2.__name__, Host2.__mro__")
 h = Host2()
-h.name = "nas"
+h.name = "storage-01"
 demo("h.ping()")
 
 # Build classes from data. This is how namedtuple / enum factories work.

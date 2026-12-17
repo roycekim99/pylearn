@@ -23,17 +23,17 @@ section("1. Mock: an object that accepts anything and remembers everything")
 
 m = Mock()
 demo("m.anything")                      # attributes spring into existence
-demo("m.connect('nas', port=22)")       # calls return another Mock...
+demo("m.connect('storage-01', port=22)")       # calls return another Mock...
 demo("m.connect.called")                # ...and are recorded
 demo("m.connect.call_args")
 demo("m.connect.call_count")
-m.connect.assert_called_once_with("nas", port=22)
+m.connect.assert_called_once_with("storage-01", port=22)
 print("  assert_called_once_with passed")
-demo("m.connect.assert_called_with('raspi')")     # AssertionError with a diff
+demo("m.connect.assert_called_with('gateway-01')")     # AssertionError with a diff
 
 # return_value: what a call gives back.
 fetch = Mock(return_value={"ok": True})
-demo("fetch('http://nas/health')")
+demo("fetch('http://storage-01/health')")
 demo("fetch.return_value")
 
 # ===========================================================================
@@ -156,7 +156,7 @@ def ex_fetch_status(fetch, host: str) -> str:
     """
     Call fetch(host) exactly once; it returns a dict with an 'ok' bool.
     Return 'UP' if ok else 'DOWN'. (The checker passes a Mock as fetch and
-    verifies the call.)  ex_fetch_status(lambda h: {"ok": True}, "nas") -> 'UP'
+    verifies the call.)  ex_fetch_status(lambda h: {"ok": True}, "storage-01") -> 'UP'
     """
     todo()
 
@@ -195,8 +195,8 @@ def ex_make_fake_clock(start: int):
 
 def _fetch_status_check():
     fetch = Mock(return_value={"ok": True})
-    result = ex_fetch_status(fetch, "nas")
-    fetch.assert_called_once_with("nas")
+    result = ex_fetch_status(fetch, "storage-01")
+    fetch.assert_called_once_with("storage-01")
     return result
 
 
@@ -215,7 +215,7 @@ def _retry_exhausted():
 
 
 check("fetch_status UP and called once", _fetch_status_check, "UP")
-check("fetch_status DOWN", ex_fetch_status, "DOWN", Mock(return_value={"ok": False}), "raspi")
+check("fetch_status DOWN", ex_fetch_status, "DOWN", Mock(return_value={"ok": False}), "gateway-01")
 check("retry succeeds on third call", _retry_counts, ("ok", 3))
 check("retry re-raises after attempts", _retry_exhausted, ("always", 3))
 check("with_fixed_time", ex_with_fixed_time, 1234.5, lambda: time.time(), 1234.5)

@@ -74,7 +74,7 @@ def make_logger():
     return record
 
 record = make_logger()
-record("boot"); record("mount /vault")
+record("boot"); record("mount /data")
 demo("record('start docker')")
 
 # ===========================================================================

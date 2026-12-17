@@ -18,8 +18,8 @@ from toolkit import section, note, demo, todo, check, summary, exercises_block
 # ===========================================================================
 section("1. Duck typing, the informal version")
 
-class Nas:
-    def ping(self) -> str: return "nas: 1 ms"
+class Storage01:
+    def ping(self) -> str: return "storage-01: 1 ms"
 
 class Printer:                      # unrelated class, same method
     def ping(self) -> str: return "printer: 40 ms"
@@ -30,7 +30,7 @@ class Rock:
 def check_all(devices):
     return [d.ping() for d in devices]
 
-demo("check_all([Nas(), Printer()])")
+demo("check_all([Storage01(), Printer()])")
 demo("check_all([Rock()])")         # AttributeError at the point of use
 note("Works, but nothing TELLS the reader or a checker what `devices` needs.")
 
@@ -48,9 +48,9 @@ class Pingable(Protocol):
 def check_typed(devices: Iterable[Pingable]) -> list[str]:
     return [d.ping() for d in devices]
 
-demo("check_typed([Nas(), Printer()])")
+demo("check_typed([Storage01(), Printer()])")
 note("A checker now rejects check_typed([Rock()]) before you run it.",
-     "Nas never mentions Pingable -- that is the point.")
+     "Storage01 never mentions Pingable -- that is the point.")
 
 # ===========================================================================
 # 3. runtime_checkable: isinstance against a Protocol
@@ -65,9 +65,9 @@ class Closable(Protocol):
 
 import io
 demo("isinstance(io.StringIO(), Closable)")
-demo("isinstance(Nas(), Closable)")
+demo("isinstance(Storage01(), Closable)")
 demo("isinstance(Pingable, type)")
-demo("isinstance(Nas(), Pingable)")        # TypeError: not runtime_checkable
+demo("isinstance(Storage01(), Pingable)")        # TypeError: not runtime_checkable
 
 # It only checks presence. This 'close' takes an argument: still passes.
 class Sloppy:
@@ -79,8 +79,8 @@ demo("isinstance(Sloppy(), Closable)")
 class HasName(Protocol):
     name: str
 
-demo("isinstance(Nas, HasName)")           # the class object has no .name
-demo("issubclass(Nas, HasName)")           # TypeError for non-method protocols
+demo("isinstance(Storage01, HasName)")           # the class object has no .name
+demo("issubclass(Storage01, HasName)")           # TypeError for non-method protocols
 demo("isinstance(type('X', (), {'name': 'x'})(), HasName)")
 
 # ===========================================================================
@@ -94,7 +94,7 @@ Handler = Callable[[str, int], bool]
 def run(handler: Handler, host: str) -> bool:
     return handler(host, 3)
 
-demo("run(lambda h, n: len(h) > n, 'jetson')")
+demo("run(lambda h, n: len(h) > n, 'app-01')")
 # Callable[..., bool] means 'any arguments'. Callable alone means any callable.
 
 # Pick the least demanding input type:
@@ -186,8 +186,8 @@ def ex_apply_all(funcs: Iterable[Callable[[int], int]], x: int) -> list[int]:
 def ex_implements(obj, *names: str) -> bool:
     """
     Structural check by hand: True if obj has ALL the given attribute names
-    and each one is callable. ex_implements(Nas(), "ping") -> True;
-    ex_implements(Nas(), "ping", "close") -> False; no names -> True.
+    and each one is callable. ex_implements(Storage01(), "ping") -> True;
+    ex_implements(Storage01(), "ping", "close") -> False; no names -> True.
     """
     todo()
 
@@ -207,8 +207,8 @@ check("total mixed", ex_total, 4.0, [1, 2.5, Celsius(0.5)])
 check("total generator", ex_total, 3.0, (x for x in [1, 2]))
 check("total empty", ex_total, 0.0, [])
 check("apply_all", ex_apply_all, [3, -6], [abs, lambda v: v * 2], -3)
-check("implements one", ex_implements, True, Nas(), "ping")
-check("implements missing", ex_implements, False, Nas(), "ping", "close")
+check("implements one", ex_implements, True, Storage01(), "ping")
+check("implements missing", ex_implements, False, Storage01(), "ping", "close")
 check("implements non-callable attr", ex_implements, False, Celsius(1), "c")
 check("implements no names", ex_implements, True, Rock())
 
