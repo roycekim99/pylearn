@@ -1,5 +1,5 @@
 """
-The FDE track (chapters 38-47) and the main quest / side quest order.
+The FDE track (chapters 38-49) and the main quest / side quest order.
 
 Run from the repo root:  python3.12 -m unittest -v tests.test_fde_track
 
@@ -27,7 +27,7 @@ import learn
 
 ROOT = Path(__file__).resolve().parent.parent
 CHAPTERS = [c for c in learn.chapters() if int(c.name[:2]) >= 38]
-PACKAGES = ["anthropic", "fastapi", "httpx", "numpy", "opentelemetry", "psycopg",
+PACKAGES = ["anthropic", "fastapi", "httpx", "mcp", "numpy", "opentelemetry", "psycopg",
             "pydantic", "redis"]
 MAX_SECONDS = 20.0
 # lesson -> most threads it may start; unlisted: 0. The HTTP lessons start one
@@ -42,7 +42,11 @@ THREADS = {
     "41_fastapi/02_models_and_validation": 3,
     "41_fastapi/03_dependencies_and_errors": 8,
     "46_logging_and_tracing/03_tracing": 4,
+    "48_mcp_server/02_your_first_server": 4,     # worker threads; 1 to 3 seen
 }
+# lesson -> most subprocesses; unlisted: 0. Lesson 48/02 starts its own server,
+# the way an MCP host does.
+PROCESSES = {"48_mcp_server/02_your_first_server": 1}
 
 # Runs a lesson in-process, optionally hiding packages, and counts what it starts.
 WRAPPER = """
@@ -104,7 +108,8 @@ class Lessons(unittest.TestCase):
         threads, popen, remote = map(int, report.read_text().split())
         key = f"{folder.name}/{Path(path).stem}"
         self.assertLessEqual(threads, THREADS.get(key, 0), f"{key}: threads")
-        self.assertEqual((popen, remote), (0, 0), f"{key}: subprocesses, remote connections")
+        self.assertLessEqual(popen, PROCESSES.get(key, 0), f"{key}: subprocesses")
+        self.assertEqual(remote, 0, f"{key}: remote connections")
 
     def check_all(self, blocked):
         with tempfile.TemporaryDirectory() as tmp:
@@ -121,12 +126,12 @@ class Lessons(unittest.TestCase):
         self.check_all(PACKAGES)
 
     @unittest.skipUnless(installed(), "no optional package installed: pip install " +
-                         "anthropic fastapi httpx numpy opentelemetry-sdk psycopg redis")
+                         "anthropic fastapi httpx mcp numpy opentelemetry-sdk psycopg redis")
     def test_with_the_installed_packages(self):
         self.check_all([])
 
-    def test_ten_chapters_of_three_lessons(self):
-        self.assertEqual([c.name[:2] for c in CHAPTERS], [str(n) for n in range(38, 48)])
+    def test_twelve_chapters_of_three_lessons(self):
+        self.assertEqual([c.name[:2] for c in CHAPTERS], [str(n) for n in range(38, 50)])
         for chapter in CHAPTERS:
             self.assertEqual(len(learn.lessons(chapter)), 3, chapter.name)
             self.assertIn("Feeds:", (chapter / "README.md").read_text(encoding="utf-8"))
@@ -156,7 +161,7 @@ class QuestOrder(unittest.TestCase):
         listed = lambda part: [int(n) for n in re.findall(r"^  (\d\d)  ", part, re.M)]
         self.assertEqual(listed(side), list(range(21, 38)))
         self.assertFalse(set(listed(main)) & set(range(21, 38)))
-        self.assertEqual(listed(main)[-11:], [20, *range(38, 48)])
+        self.assertEqual(listed(main)[-13:], [20, *range(38, 50)])
 
     def test_next_goes_from_20_to_38_and_never_into_the_side_quest(self):
         visited = []

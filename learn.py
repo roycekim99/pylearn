@@ -9,7 +9,7 @@ learn.py — the chapter runner for pylearn.
     python learn.py next            run the first lesson with unfinished exercises
     python learn.py progress        scoreboard across the whole course
 
-The main quest is chapters 00-20, then 38-47. Chapters 21-37 are an optional
+The main quest is chapters 00-20, then 38-49. Chapters 21-37 are an optional
 side quest: interview practice that `next` never sends you into.
 
 Interview problems:

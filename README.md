@@ -86,7 +86,7 @@ minutes before you print one.
 ## The map
 
 The course has a main quest and a side quest. The main quest is chapters 00 to
-20 and then 38 to 47, and `python3 learn.py next` follows it. The side quest is
+20 and then 38 to 49, and `python3 learn.py next` follows it. The side quest is
 chapters 21 to 37, interview practice you can do whenever you like or not at all.
 
 ### Main quest
@@ -124,9 +124,11 @@ chapters 21 to 37, interview practice you can do whenever you like or not at all
 | 45 | Embeddings with numpy | cosine similarity, search over chunks |
 | 46 | Logging and OpenTelemetry | JSON logs, request ids, spans |
 | 47 | Packaging with Docker | pyproject, Dockerfile, settings and health |
+| 48 | Your first MCP server | tools over stdio, a client, Claude Desktop config |
+| 49 | A simple RAG system | chunk, embed, store, retrieve, answer with sources |
 
 Chapters 00 to 08 are the basics. Do them in order. After that, pick the chapters
-you need. Chapter 20 is a project that uses what you learned. Chapters 38 to 47
+you need. Chapter 20 is a project that uses what you learned. Chapters 38 to 49
 are the FDE track: the Python a forward deployed engineer uses to build and run
 services around a model. Each chapter's README says which goal of the FDE
 roadmap it feeds.
