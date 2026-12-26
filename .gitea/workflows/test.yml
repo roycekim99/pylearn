@@ -1,0 +1,30 @@
+# Offline tests on every PR and on main. Nothing is deployed from here.
+# The tests run in a Python 3.12 container.
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.12-bookworm
+    steps:
+      - name: Checkout
+        run: |
+          server="${{ github.server_url }}"
+          git init -q . && git fetch -q --depth 1 "${server%%://*}://ci:${{ github.token }}@${server#*://}/${{ github.repository }}.git" "${{ github.sha }}"
+          git checkout -qf FETCH_HEAD
+      - name: Install the optional packages of chapters 38 and up
+        run: pip install -q --disable-pip-version-check httpx fastapi "psycopg[binary]" redis anthropic numpy opentelemetry-sdk "mcp>=2"
+      - name: Tests (the lessons call no network and need no API key)
+        run: python3 -m unittest -v
+      - name: Public-safe scan
+        run: python3 tests/test_public_safe.py
+      - name: New chapter checks
+        run: python3 tests/test_new_chapters.py
+      - name: Setup lesson and course counts
+        run: python3 tests/test_setup_lesson.py

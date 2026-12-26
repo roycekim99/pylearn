@@ -20,7 +20,13 @@ PYTHONPATH=. python3 NN_chapter/01_x.py   # exit 0, ends with the exercises box
 python3 learn.py NN                       # titles render
 python3 learn.py progress                 # whole course still lists
 python3.12 -m unittest -v                 # worked solutions pass, problem counts hold
+python3.12 tests/test_public_safe.py      # no private details in tracked files
+python3.12 tests/test_new_chapters.py     # chapters 10, 16 and 19
+python3.12 tests/test_setup_lesson.py     # setup lesson and course counts (needs the optional packages)
 ```
+
+`.gitea/workflows/test.yml` runs the tests on every PR and on `main`, with the optional
+packages installed. Add a new optional package to its `pip install` line.
 
 ## Known gaps
 

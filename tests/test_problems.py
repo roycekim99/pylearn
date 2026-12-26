@@ -10,6 +10,7 @@ import json
 import os
 import runpy
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -111,14 +112,73 @@ class Scoreboard(unittest.TestCase):
             "input": "def f():\n    input()\n" + tail,
             "syntax": "def f():\n    # todo\n" + tail,
         }
-        with mock.patch.object(learn, "PROBLEM_CPU_SECONDS", 0.1):
+        with mock.patch.object(learn, "PROBLEM_SECONDS", 1.0, create=True):
             for name, body in bodies.items():
                 with self.subTest(name):
                     path = self.problem(body)
-                    started = time.process_time()
+                    started = time.perf_counter()
                     self.assertFalse(learn.solved(path))
-                    self.assertLess(time.process_time() - started, 1.0)
+                    self.assertLess(time.perf_counter() - started, 3.0)
                     self.assertEqual(learn.problem_pattern(path), "Stack")
+
+    TAIL = "def tests(solve):\n    check('a', solve, 1)\nrun_problem(tests, f)\n"
+
+    def test_a_sleeping_answer_is_stopped_by_the_clock_with_one_subprocess(self):
+        path = self.problem("import time\ndef f():\n    time.sleep(30)\n" + self.TAIL)
+        with mock.patch.object(learn, "PROBLEM_SECONDS", 2.0, create=True), \
+                mock.patch.object(subprocess, "Popen", wraps=subprocess.Popen) as popen:
+            started = time.perf_counter()
+            self.assertFalse(learn.solved(path))
+        self.assertLess(time.perf_counter() - started, 4.0)
+        self.assertEqual(popen.call_count, 1)
+
+    def test_a_solved_problem_counts_and_its_globals_stay_in_its_own_process(self):
+        path = self.problem("import sys\nsys.setrecursionlimit(5000)\n"
+                            "sys.modules['leaked_by_problem'] = sys\n"
+                            "def f():\n    return 1\n" + self.TAIL)
+        limit = sys.getrecursionlimit()
+        self.addCleanup(sys.setrecursionlimit, limit)
+        self.addCleanup(sys.modules.pop, "leaked_by_problem", None)
+        self.assertTrue(learn.solved(path))
+        self.assertEqual(sys.getrecursionlimit(), limit)
+        self.assertNotIn("leaked_by_problem", sys.modules)
+
+
+class Next(unittest.TestCase):
+    def test_a_sleeping_lesson_is_unfinished_after_one_subprocess(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        lesson = Path(folder.name) / "01_sleeps.py"
+        lesson.write_text("import time\ntime.sleep(30)\n"
+                          "print('exercises: 1/1 passing')\n")
+        with mock.patch.object(learn, "LESSON_SECONDS", 1.0), \
+                mock.patch.object(subprocess, "Popen", wraps=subprocess.Popen) as popen:
+            started = time.perf_counter()
+            self.assertEqual(learn.score(lesson), (0, 1))
+        self.assertLess(time.perf_counter() - started, 3.0)
+        self.assertEqual(popen.call_count, 1)
+
+    def test_next_stops_at_a_lesson_that_crashes_before_its_scoreboard(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        (root / "00_start").mkdir()
+        broken = root / "00_start" / "01_broken.py"
+        broken.write_text("def oops(:\n")
+        (root / "00_start" / "02_next.py").write_text(
+            "print('exercises: 0/1 passing')\n")
+        real, shown = learn.run_lesson, []
+
+        def run_lesson(lesson, quiet=False):
+            if quiet:
+                return real(lesson, quiet=True)
+            shown.append(lesson.name)
+            return ""
+
+        with mock.patch.object(learn, "ROOT", root), \
+                mock.patch.object(learn, "run_lesson", run_lesson):
+            learn.cmd_next()
+        self.assertEqual(shown, [broken.name])
 
 
 if __name__ == "__main__":

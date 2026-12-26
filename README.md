@@ -38,6 +38,10 @@ python3 learn.py next       # first unsolved lesson of the main quest
 python3 learn.py progress   # scoreboard for the whole course
 ```
 
+`next` and `progress` run lessons quietly to read their scoreboards. A lesson
+that crashes before its scoreboard prints, or runs longer than 30 seconds,
+counts as one unfinished exercise, so `next` stops there and runs it for you.
+
 To run a lesson file directly (without the runner) do it from this folder:
 
 ```bash
@@ -65,8 +69,9 @@ Each problem is one file in the chapter's `problems/` folder. Read the
 statement, replace `todo()`, and run the tests until they all pass. Some tests
 use a large input with a time limit, so a slow answer fails and says so.
 `python3 learn.py progress` counts the problems you solved after the lesson
-scores. The number in each title is the LeetCode number, if you want to read
-the original.
+scores. It and `problems` give each problem 10 seconds, and one that is still
+running after that (a stuck loop, a long `sleep`) counts as unsolved. The number
+in each title is the LeetCode number, if you want to read the original.
 
 The worked solutions are in each chapter's `solutions/` folder. Try for 20
 minutes before you print one.
@@ -185,7 +190,17 @@ problems with no lessons.
 ## Running the course's own tests
 
 `python3.12 -m unittest` (or any newer Python) checks that every worked
-solution passes its problem's tests.
+solution passes its problem's tests, and runs the other tests in `tests/`,
+such as the checks on the lessons from chapter 38 up. Three checks are plain
+scripts that you run on their own. The last one needs the optional packages of
+chapters 38 and up (the `pip install` line in `.gitea/workflows/test.yml`),
+because skipped checks leave its exercise total short:
+
+```bash
+python3 tests/test_public_safe.py    # no private details in tracked files
+python3 tests/test_new_chapters.py   # chapters 10, 16 and 19
+python3 tests/test_setup_lesson.py   # setup lesson and course counts
+```
 
 ## Adding your own lessons
 

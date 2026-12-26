@@ -32,9 +32,9 @@ import io
 import os
 import re
 import runpy
-import signal
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -143,19 +143,26 @@ def quests() -> list[tuple[str, list[Path]]]:
 
 # ------------------------------------------------------------- running ---
 
+LESSON_SECONDS = 30.0          # quiet runs only; running a lesson yourself has no limit
+
+
 def run_lesson(lesson: Path, quiet: bool = False) -> str:
     """
     Run one lesson in a fresh interpreter so lessons can't leak state into
     each other. PYTHONPATH=ROOT makes `from toolkit import ...` work.
-    Returns the captured output when quiet, else streams it live.
+    Returns the captured output when quiet, else streams it live. A quiet run
+    that outlasts LESSON_SECONDS is stopped and returns nothing.
     """
     env = {**os.environ, "PYTHONPATH": str(ROOT)}
     if quiet:
         # stdin=DEVNULL: lessons that *would* call input() see a non-tty
         # and fall back to defaults instead of hanging the scoreboard.
-        proc = subprocess.run([sys.executable, str(lesson)], env=env,
-                              capture_output=True, text=True,
-                              stdin=subprocess.DEVNULL)
+        try:
+            proc = subprocess.run([sys.executable, str(lesson)], env=env,
+                                  capture_output=True, text=True,
+                                  stdin=subprocess.DEVNULL, timeout=LESSON_SECONDS)
+        except subprocess.TimeoutExpired:
+            return ""
         return proc.stdout + proc.stderr
     print(f"\n>>> {lesson.relative_to(ROOT)}  —  {lesson_title(lesson)}")
     subprocess.run([sys.executable, str(lesson)], env=env)
@@ -166,19 +173,23 @@ SCORE_RE = re.compile(r"exercises: (\d+)/(\d+) passing")
 
 
 def score(lesson: Path) -> tuple[int, int]:
-    """(passed, total) for a lesson, by running it quietly and parsing."""
+    """
+    (passed, total) for a lesson, by running it quietly and parsing. A lesson
+    that dies or times out before its scoreboard counts as one unfinished exercise.
+    """
     out = run_lesson(lesson, quiet=True)
     m = SCORE_RE.search(out)
-    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 1)
 
 
 # ------------------------------------------------------------ problems ---
 #
-# Problems run inside this process (runpy), unlike lessons: there are 150 of
-# them and starting an interpreter for each would make progress crawl.
+# The scoreboard runs each problem in its own interpreter, so one that sleeps,
+# loops or patches something global cannot hold up or change the others.
 
 CHALLENGE = "challenge"        # the chapter folder suffix for the optional 75
-PROBLEM_CPU_SECONDS = 10.0     # scoreboard only; a stuck loop counts as unsolved
+PROBLEM_SECONDS = 10.0         # scoreboard only; a stuck problem counts as unsolved
+SOLVED_EXIT = 10               # not 0, so an early exit(0) does not count
 
 
 def problems(chapter: Path) -> list[Path]:
@@ -213,44 +224,33 @@ def run_tests(tests, solve) -> list[tuple[str, str]]:
     return list(toolkit._results)
 
 
-class OutOfTime(BaseException):
-    """Not an Exception, so neither check() nor the solution catches it."""
-
-
-def _out_of_time(signum, frame):
-    raise OutOfTime
-
-
-@contextlib.contextmanager
-def cpu_limit(seconds: float):
-    """
-    Raise OutOfTime after this much CPU time. It uses the virtual timer because
-    check_fast() owns the real one. Windows has neither, so no limit there.
-    """
-    if not hasattr(signal, "SIGVTALRM"):
-        yield
-        return
-    previous = signal.signal(signal.SIGVTALRM, _out_of_time)
-    signal.setitimer(signal.ITIMER_VIRTUAL, seconds, seconds)
+def passes(problem: Path) -> bool:
+    """The child's half of solved(): run the tests here, quietly."""
+    quiet = io.StringIO()
     try:
-        yield
-    finally:
-        signal.setitimer(signal.ITIMER_VIRTUAL, 0)
-        signal.signal(signal.SIGVTALRM, previous)
+        with contextlib.redirect_stdout(quiet), contextlib.redirect_stderr(quiet):
+            results = run_tests(*load_problem(problem))
+    except (Exception, SystemExit):  # unfinished work is not solved
+        return False
+    return bool(results) and all(status == "PASS" for _, status in results)
 
 
 def solved(problem: Path) -> bool:
-    quiet = io.StringIO()
-    stdin, sys.stdin = sys.stdin, io.StringIO()
+    """Run passes() in a fresh interpreter, with a wall-clock limit."""
     try:
-        with contextlib.redirect_stdout(quiet), contextlib.redirect_stderr(quiet), \
-                cpu_limit(PROBLEM_CPU_SECONDS):
-            results = run_tests(*load_problem(problem))
-    except (Exception, SystemExit, OutOfTime):  # unfinished work is not solved
+        proc = subprocess.run([sys.executable, str(ROOT / "learn.py"), "_solved", str(problem)],
+                              stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL, timeout=PROBLEM_SECONDS)
+    except subprocess.TimeoutExpired:
         return False
-    finally:
-        sys.stdin = stdin
-    return bool(results) and all(status == "PASS" for _, status in results)
+    return proc.returncode == SOLVED_EXIT
+
+
+def solved_all(found: list[Path]) -> list[bool]:
+    """solved() for each problem, a few at a time. Threads only wait here."""
+    # half the cores, so check_fast() in one child is not slowed by the others
+    with ThreadPoolExecutor(max(1, (os.cpu_count() or 2) // 2)) as pool:
+        return list(pool.map(solved, found))
 
 
 def problem_title(problem: Path) -> str:
@@ -270,11 +270,12 @@ def cmd_problems(wanted: list[Path]) -> None:
             continue
         print(f"\n{ch.name[:2]}  {chapter_title(ch)}")
         group = None
-        for pr in sorted(found, key=lambda p: (problem_pattern(p), p.name)):
+        found = sorted(found, key=lambda p: (problem_pattern(p), p.name))
+        for pr, done in zip(found, solved_all(found)):
             if ch.name.endswith(CHALLENGE) and problem_pattern(pr) != group:
                 group = problem_pattern(pr)
                 print(f"\n  {group}")
-            mark = "x" if solved(pr) else " "
+            mark = "x" if done else " "
             print(f"  [{mark}] {pr.stem:<48} {problem_title(pr)}")
     print("\nRun one: python learn.py test <nn> <name>")
 
@@ -301,7 +302,7 @@ def problem_progress() -> None:
         found = problems(ch)
         if not found:
             continue
-        done = sum(solved(pr) for pr in found)
+        done = sum(solved_all(found))
         key = list(totals)[ch.name.endswith(CHALLENGE)]
         totals[key][0] += done
         totals[key][1] += len(found)
@@ -375,6 +376,8 @@ def cmd_next() -> None:
 def main(argv: list[str]) -> None:
     if not argv:
         cmd_list_chapters()
+    elif argv[0] == "_solved":           # used by solved(), not by people
+        sys.exit(SOLVED_EXIT if passes(Path(argv[1])) else 1)
     elif argv[0] == "progress":
         cmd_progress()
     elif argv[0] == "next":
